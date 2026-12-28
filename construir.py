@@ -107,9 +107,42 @@ def body(lines):
         elif s:out+='<p>'+fmt(s)+'</p>'
         group=tag
     return out
+def indice_videos():
+    cards=[]
+    total=0
+    for i,(slug,nav,_,_,_) in enumerate(chapters[:12],1):
+        code=f'{i:02}'
+        item=json.loads(read('docs/videos/'+code+'.json'))
+        dur=round(item['duration'])
+        total+=item['duration']
+        cards.append(f'''<div class="vitem"><a class="openVid" href="#{slug}"><img width="1280" height="720" loading="lazy" src="videos/{code}.jpg" alt=""><span>{code} · {esc(nav)} · {dur//60}:{dur%60:02}</span><b>{esc(item['title'])}</b></a><div><a download="Gemma-Ubuntu-{code}.mp4" href="videos/{code}.mp4" aria-label="Descargar vídeo {code} en MP4">MP4</a><a href="videos/{code}.vtt" download="Gemma-Ubuntu-{code}.vtt" aria-label="Descargar subtítulos del vídeo {code}">Subtítulos</a></div></div>''')
+    return f'''<article id="videos"><div class="eyebrow">Ubuntu 22.04.5 · 12 vídeos · {round(total/60)} min</div><h1>Videoclases de Gemma Chat</h1><p>Elige una lección para abrir el vídeo junto a las instrucciones. Puedes repetir un paso, activar la pausa automática o leer la transcripción. Para ver una clase sin conexión, guarda el MP4 y sus subtítulos en la misma carpeta.</p><div class="vgrid">'''+''.join(cards)+'</div></article>'
+
+def video(index):
+    code=f'{index+1:02}'
+    prefix='videos/'+code
+    m=json.loads(read('docs/'+prefix+'.json'))
+    def reloj(t):return f'{int(t)//60}:{int(t)%60:02}'
+    t=esc(m['title'])
+    for ext in ('.jpg','.mp4','.vtt'):
+        assert (docs/(prefix+ext)).stat().st_size>100
+    items=''.join(f'<button type="button" data-time="{start}"><span>{reloj(start)}</span>{esc(step)}</button>' for start,step,_ in m['chapters'])
+    paragraphs=''.join(f'<p><b>{esc(step)}. </b>{esc(words)}</p>' for _,step,words in m['chapters'])
+    return f'''<section class="lesson" aria-label="Videoclase {code} en Ubuntu">
+    <div class="lessonTop"><div><div class="eyebrow">Vídeo {code} · Ubuntu 22.04.5 · {reloj(round(m['duration']))}</div><h2>{t}</h2></div>
+    <a class="saveMP" href="{prefix}.mp4" download="Gemma-Ubuntu-{code}.mp4">{ico('download')}Descargar MP4</a></div>
+    <div class="lessonBody"><video aria-label="{t}" controls playsinline preload="none" width="1280" height="720" poster="{prefix}.jpg" src="{prefix}.mp4">
+    <track kind="captions" label="Español" srclang="es" src="{prefix}.vtt">Puedes descargar el vídeo en formato MP4.</video>
+    <div class="moments" role="group" aria-label="Ir a un paso de la videoclase">{items}</div></div>
+    <div class="lessonFoot"><label><input type="checkbox" class="stepPause"> Pausar al terminar cada paso</label><a href="{prefix}.vtt" download="Gemma-Ubuntu-{code}.vtt">Subtítulos en español</a></div>
+    <details><summary>Leer la transcripción</summary>{paragraphs}</details>
+    <small>Guía con pantallas recreadas y voz femenina sintética. La interfaz puede variar con la versión instalada.</small>
+    </section>'''
+
+
 save('assets/logo.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1255dc" rx="8"/><path d="M5 11 16 6l11 5-11 5zm0 5 11 5 11-5M5 21l11 5 11-5" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>')
-page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css?v=ubuntu2"><script defer src="assets/manual.js?v=ubuntu2"></script></head><body>
-<a class="skip" href="#contenido">Saltar al contenido</a><header><div class="top"><button id="menu" aria-label="Abrir itinerario" aria-expanded="false">'''+ico('menu')+'''</button><a class="brand" href="#intro">'''+ico('book')+'''Aula IA</a><span class="school">IES Ataulfo Argenta</span><nav><a href="#intro">Guía</a><a href="#glosario">Glosario</a><a href="#ayuda">Ayuda</a><button id="print" aria-label="Imprimir todo el manual" title="Imprimir todo el manual">'''+ico('printer')+'</button><a class="github" href="'+repo+'" target="_blank" rel="noopener">'+ico('code')+'''GitHub</a></nav></div></header>
+page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css?v=video2"><script defer src="assets/manual.js?v=video1"></script></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a><header><div class="top"><button id="menu" aria-label="Abrir itinerario" aria-expanded="false">'''+ico('menu')+'''</button><a class="brand" href="#intro">'''+ico('book')+'''Aula IA</a><span class="school">IES Ataulfo Argenta</span><nav><a href="#intro">Guía</a><a href="#videos">Vídeos</a><a href="#glosario">Glosario</a><a href="#ayuda">Ayuda</a><button id="print" aria-label="Imprimir todo el manual" title="Imprimir todo el manual">'''+ico('printer')+'</button><a class="github" href="'+repo+'" target="_blank" rel="noopener">'+ico('code')+'''GitHub</a></nav></div></header>
 <div id="layout"><button id="shade" aria-label="Cerrar itinerario"></button><aside><div class="eyebrow">Itinerario</div><div class="count">Progreso del manual <b id="percent">0 %</b></div><progress id="progress" value="0" max="12" aria-label="Progreso"></progress><small id="state">0 de 12 capítulos</small><nav aria-label="Capítulos">'''
 for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
     if minutes:page+=f'<a href="#{slug}"><span>{i+1}</span>{nav}'+ico('next')+'</a>'
@@ -117,12 +150,15 @@ page+='</nav><div class="sideSys">Sistema operativo'+osbuttons+'</div><button id
 for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
     page+='<article id="'+slug+'">'
     if i:page+='<div class="eyebrow">'+(f'Capítulo {i+1:02d} de 12 &nbsp; / &nbsp; {minutes} min' if minutes else 'Referencia')+'</div><h1>'+title+'</h1>'
-    page+=body(lines)+'<div class="bottom">'
+    if i==0:page+=body(lines[:1])+video(i)+body(lines[1:])
+    elif i<12:page+=video(i)+body(lines)
+    else:page+=body(lines)
+    page+='<div class="bottom">'
     if i:page+='<a href="#'+chapters[i-1][0]+'">← '+chapters[i-1][1]+'</a>'
     if i<11:page+='<a class="btn primary" href="#'+chapters[i+1][0]+'">'+chapters[i+1][1]+ico('go')+'</a>'
     else:page+='<a class="btn" href="#intro">Volver a la guía</a>'
     page+='</div></article>'
-page+='</main></div></body></html>'
+page+=indice_videos()+'</main></div></body></html>'
 save('index.html',page)
 files=['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:

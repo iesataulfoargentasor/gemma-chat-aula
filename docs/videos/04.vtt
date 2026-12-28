@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:03.168
+Ya puedes hablar con Gemma desde LM Studio.
+
+00:00:03.168 --> 00:00:06.066
+¿Cómo podría hacerle una pregunta otro programa?
+
+00:00:06.066 --> 00:00:07.611
+Para eso existe la API.
+
+00:00:07.881 --> 00:00:11.191
+Es un acuerdo sobre qué dirección usar, cómo enviar los datos
+
+00:00:11.191 --> 00:00:13.205
+y dónde buscar la respuesta.
+
+00:00:13.205 --> 00:00:16.075
+Primero la comprobaremos dentro del portátil.
+
+00:00:17.065 --> 00:00:18.812
+Abre la sección Developer.
+
+00:00:18.812 --> 00:00:22.727
+Si no la encuentras, revisa el nivel de interfaz de LM Studio.
+
+00:00:22.727 --> 00:00:25.942
+Detén el servidor si ya está activo en otro puerto.
+
+00:00:26.212 --> 00:00:27.412
+Escribe 8080.
+
+00:00:27.412 --> 00:00:31.968
+Deja desactivadas las dos opciones de red que aparecen en la imagen.
+
+00:00:31.968 --> 00:00:35.025
+Inicia el servidor y mantén cargado el modelo.
+
+00:00:36.015 --> 00:00:38.998
+La primera parte identifica este mismo equipo.
+
+00:00:38.998 --> 00:00:43.462
+El número después de los dos puntos indica a qué programa queremos llegar.
+
+00:00:43.732 --> 00:00:45.519
+La última parte es la ruta.
+
+00:00:45.519 --> 00:00:48.534
+En este ejemplo pedimos el inventario de modelos.
+
+00:00:48.534 --> 00:00:52.822
+Desde el móvil, esa misma dirección apuntaría al propio teléfono.
+
+00:00:53.812 --> 00:00:55.610
+Pega la orden en la terminal.
+
+00:00:55.610 --> 00:00:58.015
+Recibirás datos con nombres y valores.
+
+00:00:58.015 --> 00:01:01.544
+Localiza el identificador de tu modelo, el contexto máximo
+
+00:01:01.544 --> 00:01:03.414
+y la capacidad de visión.
+
+00:01:03.684 --> 00:01:05.997
+Busca ahora las instancias cargadas.
+
+00:01:05.997 --> 00:01:10.663
+Si la lista está vacía, el archivo está descargado, pero falta cargarlo.
+
+00:01:10.663 --> 00:01:13.969
+En cada instancia puedes consultar el contexto real.
+
+00:01:14.959 --> 00:01:18.360
+Antes de continuar, comprueba el puerto con esta orden.
+
+00:01:18.360 --> 00:01:20.601
+Busca la columna de dirección local.
+
+00:01:20.601 --> 00:01:24.475
+La primera dirección de ejemplo limita el servicio al ordenador.
+
+00:01:24.745 --> 00:01:28.385
+Si ves los otros casos o un asterisco como dirección local,
+
+00:01:28.385 --> 00:01:30.961
+para el servidor y revisa la opción de red.
+
+00:01:30.961 --> 00:01:33.750
+No necesitas abrir ningún puerto del rúter.
+
+00:01:34.740 --> 00:01:39.051
+Consultar una lista y enviar una pregunta son operaciones distintas.
+
+00:01:39.051 --> 00:01:40.935
+La primera solicita datos.
+
+00:01:40.935 --> 00:01:45.067
+La segunda incluye el modelo y los mensajes que tiene que procesar.
+
+00:01:45.337 --> 00:01:48.739
+Si no obtienes respuesta, comprueba que el puerto coincida
+
+00:01:48.739 --> 00:01:50.772
+y que el servidor esté encendido.
+
+00:01:50.772 --> 00:01:55.131
+Si pide credenciales, conserva la protección y sigue la sección de ayuda.

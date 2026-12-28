@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:03.682
+Vamos a publicar una segunda entrada al mismo chat.
+
+00:00:03.682 --> 00:00:07.137
+GitHub Pages entregará la interfaz y el navegador enviará
+
+00:00:07.137 --> 00:00:10.022
+las consultas al túnel que ya probaste.
+
+00:00:10.292 --> 00:00:13.799
+Necesitas una cuenta propia de GitHub y tu dominio de ngrok.
+
+00:00:13.799 --> 00:00:18.849
+Si tu equipo se apaga, la página puede abrirse, pero Gemma no podrá responder.
+
+00:00:19.839 --> 00:00:24.114
+Si antes dejaste el usuario vacío, detén el túnel y repite vincular.
+
+00:00:24.114 --> 00:00:27.435
+Escribe el mismo dominio, añade tu usuario y pulsa intro al
+
+00:00:27.435 --> 00:00:30.443
+pedir la credencial para conservarla.
+
+00:00:30.713 --> 00:00:32.609
+Inicia otra vez el servicio.
+
+00:00:32.609 --> 00:00:35.864
+Así la pasarela reconocerá el origen de tu página.
+
+00:00:35.864 --> 00:00:39.099
+Seguirá exigiendo un token válido a cada persona.
+
+00:00:40.089 --> 00:00:44.221
+Abre una segunda terminal en el kit y ejecuta la orden de publicación.
+
+00:00:44.221 --> 00:00:47.786
+Si la carpeta ya existe, conserva la copia anterior con otro
+
+00:00:47.786 --> 00:00:49.969
+nombre y vuelve a intentarlo.
+
+00:00:50.239 --> 00:00:52.348
+Comprueba que hay doce archivos.
+
+00:00:52.348 --> 00:00:56.450
+Abre el código del chat y busca tu dominio seguido de la ruta de la API.
+
+00:00:56.450 --> 00:00:59.051
+Nunca incluyas una clave en ese código.
+
+00:01:00.041 --> 00:01:02.300
+Pausa y distingue las dos carpetas.
+
+00:01:02.300 --> 00:01:05.954
+Solo debes subir el contenido de la carpeta pública generada.
+
+00:01:05.954 --> 00:01:10.027
+Deja en el equipo el servidor, sus credenciales y los historiales.
+
+00:01:10.297 --> 00:01:13.645
+Si detectas una clave en lo que ibas a publicar, detente.
+
+00:01:13.645 --> 00:01:15.766
+Si llegó a publicarse, revócala.
+
+00:01:15.766 --> 00:01:19.622
+Borrar el último archivo no elimina el historial del repositorio.
+
+00:01:20.612 --> 00:01:24.843
+Desde tu cuenta, crea un repositorio público con el nombre
+
+00:01:24.843 --> 00:01:29.041
+del ejemplo y añade un archivo de presentación para iniciar la rama principal.
+
+00:01:29.311 --> 00:01:32.452
+Elige un nombre libre si ya tenías ese proyecto.
+
+00:01:32.452 --> 00:01:36.609
+Deberás usar ese mismo nombre al comprobar la dirección de la web.
+
+00:01:37.599 --> 00:01:41.520
+Desde el menú de añadir archivos, elige la opción de subida.
+
+00:01:41.520 --> 00:01:45.622
+Abre la carpeta pública y arrastra sus doce archivos a la página.
+
+00:01:45.892 --> 00:01:49.911
+Antes de confirmar, comprueba que el archivo de inicio queda
+
+00:01:49.911 --> 00:01:51.303
+en la raíz del repositorio.
+
+00:01:51.303 --> 00:01:55.067
+Revisa la lista y guarda los cambios con una descripción breve.
+
+00:01:56.057 --> 00:01:58.929
+En los ajustes del repositorio entra en Pages.
+
+00:01:58.929 --> 00:02:00.999
+Elige publicar desde una rama.
+
+00:02:00.999 --> 00:02:05.382
+Selecciona la rama principal y la carpeta raíz, tal como se muestra.
+
+00:02:05.652 --> 00:02:08.268
+Guarda y espera a que termine el despliegue.
+
+00:02:08.268 --> 00:02:10.859
+Consulta la pestaña de acciones si tarda.
+
+00:02:10.859 --> 00:02:15.254
+Vuelve a la configuración y abre la web con el enlace que ofrece GitHub.
+
+00:02:16.244 --> 00:02:18.405
+Entra desde la web pública con Azul.
+
+00:02:18.405 --> 00:02:20.641
+Añade la frase de la pantalla en Faro.
+
+00:02:20.641 --> 00:02:23.206
+Vuelve a entrar desde el túnel y actualiza.
+
+00:02:23.206 --> 00:02:25.846
+Recupera también el chat de los adjuntos.
+
+00:02:26.116 --> 00:02:30.450
+Si una entrada funciona y la otra falla, revisa el origen autorizado.
+
+00:02:30.450 --> 00:02:31.713
+Termina con Verde.
+
+00:02:31.713 --> 00:02:35.569
+Debes poder usar los modelos sin acceder al historial de Azul.

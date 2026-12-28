@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:03.634
+Antes de configurar nada, piensa en la consecuencia.
+
+00:00:03.634 --> 00:00:07.344
+Cada vez que abras tu sesión de Ubuntu, el servicio podrá
+
+00:00:07.344 --> 00:00:09.147
+quedar accesible desde internet.
+
+00:00:09.417 --> 00:00:13.694
+En un portátil compartido, describe el procedimiento sin activarlo.
+
+00:00:13.694 --> 00:00:17.696
+Si el motor exige una clave interna, utiliza el inicio manual
+
+00:00:17.696 --> 00:00:19.787
+y mantén la clave fuera del lanzador.
+
+00:00:20.777 --> 00:00:25.138
+En la terminal donde ya funcionaba el túnel, detenlo con control y ce.
+
+00:00:25.138 --> 00:00:28.618
+Comprueba que aparecen las rutas de los cuatro programas.
+
+00:00:28.618 --> 00:00:33.089
+La herramienta de LM Studio permite arrancar el motor desde la terminal.
+
+00:00:33.359 --> 00:00:37.380
+Si falta esa herramienta, revisa los ajustes de la aplicación.
+
+00:00:37.380 --> 00:00:41.004
+Usa la última línea solo si el ejecutable existe en esa
+
+00:00:41.004 --> 00:00:42.939
+carpeta y repite la comprobación.
+
+00:00:43.929 --> 00:00:47.594
+En la primera terminal ejecuta la orden de sesión sin tilde.
+
+00:00:47.594 --> 00:00:52.239
+El programa reutiliza el servidor local si está activo o intenta iniciarlo.
+
+00:00:52.239 --> 00:00:54.875
+Después arranca la pasarela y el túnel.
+
+00:00:55.145 --> 00:00:57.637
+En la segunda terminal ejecuta la prueba.
+
+00:00:57.637 --> 00:01:01.489
+Si fallan los saludos, comprueba qué modelos están cargados
+
+00:01:01.489 --> 00:01:03.166
+o disponibles bajo demanda.
+
+00:01:03.166 --> 00:01:05.281
+Detén el ensayo antes de seguir.
+
+00:01:06.271 --> 00:01:09.146
+Ejecuta el generador desde la carpeta del kit.
+
+00:01:09.146 --> 00:01:13.748
+Creará un archivo para Bash y mostrará una orden con la ruta real de tu equipo.
+
+00:01:13.748 --> 00:01:16.705
+Todavía no ha activado el inicio automático.
+
+00:01:16.975 --> 00:01:18.638
+Copia esa orden completa.
+
+00:01:18.638 --> 00:01:21.939
+Ejecuta el archivo de prueba que ves en la última línea.
+
+00:01:21.939 --> 00:01:24.134
+Si responde, detén la prueba.
+
+00:01:24.134 --> 00:01:27.281
+No muevas la carpeta después de generar el lanzador.
+
+00:01:28.271 --> 00:01:30.546
+Pulsa alt y la tecla de función dos.
+
+00:01:30.546 --> 00:01:35.078
+Escribe el nombre del programa que ves en la barra superior y pulsa intro.
+
+00:01:35.348 --> 00:01:39.379
+En Aplicaciones al inicio, añade una entrada llamada Gemma Aula.
+
+00:01:39.379 --> 00:01:42.580
+Pega la orden completa en el campo de comando y guarda.
+
+00:01:42.580 --> 00:01:46.145
+La terminal quedará visible para poder detectar errores.
+
+00:01:47.135 --> 00:01:50.349
+Guarda tu trabajo, reinicia y entra en tu sesión.
+
+00:01:50.349 --> 00:01:52.362
+Espera a que se conecte la red.
+
+00:01:52.362 --> 00:01:56.630
+Comprueba primero el servidor local y después los códigos de la pasarela.
+
+00:01:56.900 --> 00:01:59.972
+Prueba la dirección fija desde el móvil con datos.
+
+00:01:59.972 --> 00:02:03.898
+Verifica los modelos configurados y revisa el contexto cargado.
+
+00:02:03.898 --> 00:02:07.441
+La carga automática puede aplicar un ajuste diferente.
+
+00:02:08.431 --> 00:02:12.218
+Para deshacer el cambio, vuelve a las aplicaciones de inicio
+
+00:02:12.218 --> 00:02:14.121
+y desmarca únicamente tu entrada.
+
+00:02:14.121 --> 00:02:16.155
+Esto afecta a futuras sesiones.
+
+00:02:16.425 --> 00:02:19.149
+Detén también la terminal que está en marcha.
+
+00:02:19.149 --> 00:02:22.943
+Si nadie utiliza el modelo, apaga el servidor de LM Studio.
+
+00:02:22.943 --> 00:02:25.622
+Comprueba que el acceso externo ha cesado.

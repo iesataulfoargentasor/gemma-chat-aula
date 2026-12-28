@@ -59,3 +59,35 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 
 .osmark{display:inline-block;font-size:13px;font-weight:750;color:#1642a8;letter-spacing:.02em;background:#edf3ff;border-radius:6px;padding:4px 10px}
 .ubuntu h3{margin-top:16px}
 @media print{body{font:10.5pt/1.45 Arial;color:#000}header,aside,.bottom,.copy,.switch,#shade,.buttons,#buscar,#coin,.skip{display:none!important}#layout{display:block}main{padding:0}.js article:not(.live),.js[data-platform] article [data-os][data-os],.quiz .solution,details>*,details:not([open])>*{display:block!important}article{break-before:page;margin:0}#intro{break-before:auto}.cover{display:grid;grid-template-columns:3fr 2fr}.cover h1,h1{font-size:26pt}h2,h3{font-size:16pt;break-after:avoid}.cmd,pre code,.cmd>div{color:#000;background:#fafafa}.cmd,figure,tr,.lanes,.quiz,.note,.complete,.cover{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:9pt;min-width:0}.stops{display:grid;grid-template-columns:repeat(5,1fr)}.stops button{display:flex;text-align:center}.stops button:after{display:none}.bar i,progress{print-color-adjust:exact}a{text-decoration:none}a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
+.lesson{margin:22px 0 34px;border:1px solid #d5e0f2;border-radius:20px;box-shadow:0 6px 24px #204a8d09;padding:20px;background:#fff}
+.lessonTop,.lessonFoot,.lessonFoot label,.saveMP{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lessonTop,.lessonFoot{justify-content:space-between}
+.lessonTop h2{font-size:clamp(20px,2.1vw,26px);margin:7px 0 0}
+.saveMP,.lessonFoot,.lesson summary{font-size:14px;font-weight:650}
+.saveMP{padding:9px 13px;background:#edf3ff;text-decoration:none;border-radius:9px;gap:6px}
+.lessonBody{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);margin:18px 0 12px;gap:14px;align-items:stretch}
+.lesson video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:12px;background:#0c1a42}
+.moments{position:relative;overflow-y:auto;height:0;min-height:100%;scrollbar-width:thin;padding-right:4px}
+.moments button{display:flex;width:100%;gap:10px;align-items:baseline;color:#293d60;font-size:14px;font-weight:580;text-align:left;padding:10px 9px;border-radius:8px;line-height:1.35}
+.moments button span{white-space:nowrap;flex:none;min-width:3.1em;font-size:13px;font-variant-numeric:tabular-nums;color:#38578c;font-weight:750}
+.moments button:hover{background:#f2f6fc}
+.moments button[aria-pressed=true]{color:#123dba;background:#eaf1ff;font-weight:720}
+.moments button:focus-visible{outline-offset:-3px}
+.lessonFoot{border-bottom:1px solid var(--line);padding:4px 0 13px}
+.lessonFoot label{cursor:pointer;gap:6px}
+.lessonFoot input{width:17px;height:17px;margin:0;accent-color:var(--blue)}
+.lesson details{border:0}.lesson summary{color:var(--blue2);padding:11px 0}
+.lesson small{display:block;color:#546683;line-height:1.55}
+@media(max-width:820px){.lesson{padding:13px;border-radius:15px}.lessonBody{grid-template-columns:1fr;gap:9px}.moments{height:auto;min-height:0;max-height:175px}.lesson .eyebrow{font-size:11px}.lesson .saveMP{padding:5px 8px;font-size:13px}}
+@media print{.lesson{display:none!important}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px;margin-top:24px}
+.vitem{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #142b600b;overflow:hidden}
+.openVid{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;flex:1}
+.openVid img{width:100%;height:auto;border-bottom:1px solid var(--line)}
+.openVid span,.openVid b{margin:12px 15px 0}.openVid span{font-size:13px;font-weight:720;color:var(--teal)}
+.openVid b{margin-top:5px;font:800 19px/1.26 Manrope,sans-serif}
+.openVid:hover b{text-decoration:underline;color:var(--blue)}.openVid:focus-visible{outline-offset:-3px}
+.vitem>div{display:flex;gap:15px;margin:12px 15px 18px;font-size:14px;font-weight:650}
+@media(max-width:440px){.top nav{gap:9px;font-size:12px}.top .brand{gap:4px;font-size:16px}.top{padding:0 10px}#menu{margin-right:7px}.brand svg{width:21px}}
+@media(max-width:350px){.top #print{display:none}}
+@media print{#videos{display:none!important}}

@@ -29,6 +29,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);$('#m
 const chapters=all('aside nav a');
 function switchPage(){
  const id=location.hash.slice(1);
+ all('.lesson video').forEach(v=>{if(!v.paused)v.pause()});
  const article=all('article').find(x=>x.id===id)||$('#intro');
  all('article').forEach(x=>x.classList.toggle('live',x===article));
  all('nav a').forEach(a=>{
@@ -143,3 +144,42 @@ window.addEventListener('beforeprint',()=>{previous=all('details').map(x=>[x,x.o
 window.addEventListener('afterprint',()=>previous.forEach(([x,o,h])=>{x.open=o;x.hidden=h}));
 $('#print').onclick=()=>window.print();
 update();journey(2);root.classList.add('js');switchPage();
+// Videoclases de Ubuntu. Un solo reproductor activo, con pausa opcional entre pasos.
+all('.lesson').forEach(section=>{
+ const player=section.querySelector('video');
+ const buttons=Array.from(section.querySelectorAll('button[data-time]'));
+ const stops=buttons.map(b=>Number(b.dataset.time));
+ const pauseStep=section.querySelector('.stepPause');
+ const current=()=>stops.reduce((index,start,i)=>player.currentTime>=start?i:index,0);
+ let active=-1;
+ function mark(i){
+  if(active===i)return;
+  active=i;
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const b=buttons[i],box=b.parentElement;
+  if(b.offsetTop<box.scrollTop||b.offsetTop+b.offsetHeight>box.scrollTop+box.clientHeight){
+   box.scrollTop=Math.max(0,b.offsetTop-box.clientHeight/3);
+  }
+ }
+ function updateVideo(){
+  const target=current();
+  if(pauseStep.checked&&!player.paused&&!player.seeking&&target===active+1&&active>=0){
+    player.pause();
+    player.currentTime=stops[target];
+  }
+  mark(target);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{
+   mark(i);
+   player.currentTime=stops[i];
+   player.play().catch(()=>{});
+ });
+ player.addEventListener('play',()=>{
+  all('.lesson video').forEach(other=>{if(player!==other)other.pause()});
+  mark(current());
+ });
+ player.addEventListener('timeupdate',updateVideo);
+ player.addEventListener('seeking',()=>mark(current()));
+ player.addEventListener('seeked',()=>mark(current()));
+ mark(0);
+});
