@@ -50,9 +50,15 @@ def locate():
     return str(path) if path.is_file() else shutil.which(name)
 
 
-def start_app():
+def start_app(offline=False):
     global LMS
     LMS = locate()
+    if offline and LMS:
+        try:
+            if data('daemon','status').get('status')!='running':
+                LMS = None
+        except Problem:
+            LMS = None
     if not LMS:
         line('Primer inicio. Completa la bienvenida de LM Studio y omite otros modelos. Espero hasta 5 minutos.')
         if check.WIN:
@@ -61,7 +67,7 @@ def start_app():
             apps = [p/'LM Studio'/'LM Studio.exe' for p in paths]
         else:
             apps = [Path(shutil.which('lm-studio') or '/opt/LM Studio/lm-studio'),
-                    Path('/opt/lm-studio/lm-studio')]
+                    Path('/opt/LM-Studio/lm-studio')]
         app = next((p for p in apps if p.is_file()), None)
         if app:
             subprocess.Popen([str(app)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -71,7 +77,13 @@ def start_app():
         for _ in range(150):
             LMS = locate()
             if LMS:
-                break
+                if not offline:
+                    break
+                try:
+                    if data('daemon','status').get('status')=='running':
+                        break
+                except Problem:
+                    pass
             time.sleep(2)
         need(LMS, 'No aparece lms. Abre LM Studio, termina la bienvenida y repite.')
     try:
@@ -79,6 +91,7 @@ def start_app():
     except Problem:
         running = False
     if not running:
+        need(not offline,'Abre LM Studio, completa la bienvenida y repite. No se descargará llmster.')
         cli('daemon','up',timeout=120)
     help_text = cli('load','--help')
     need(all(flag in help_text for flag in ('--parallel','--context-length','--estimate-only','--gpu')),
@@ -132,14 +145,23 @@ def engines():
     return rows
 
 
-def runtime():
+def runtime(offline=False):
     # Se solicitan solo motores estables que lms considera compatibles.
-    for backend in (('cuda','cpu') if vram() else ('cpu',)):
+    has_cuda = bool(vram())
+    if has_cuda and offline:
+        try:
+            supported = re.search(r'CUDA Version:\s*(\d+)\.(\d+)',check.output('nvidia-smi'))
+            if supported and tuple(map(int,supported.groups())) < (12,4):
+                line('[AVISO] El controlador no anuncia CUDA 12.4. Se utilizará CPU.')
+                has_cuda = False
+        except (Problem,OSError,subprocess.TimeoutExpired):
+            has_cuda = False
+    for backend in (('cuda','cpu') if has_cuda else ('cpu',)):
         try:
             def matches():
                 return [(alias,selected) for alias,selected in engines()
-                        if ('cuda' in alias if backend == 'cuda' else alias.endswith('x86_64-avx2'))]
-            if not matches():
+                        if (('cuda12' if offline else 'cuda') in alias if backend == 'cuda' else alias.endswith('x86_64-avx2'))]
+            if not matches() and not offline:
                 cli('runtime','get','llama.cpp:'+backend,'--channel','stable','-y',
                     timeout=1800,progress=True)
             available = matches()
@@ -325,7 +347,10 @@ def from_usb():
 
 
 def prepare(action):
-    start_app()
+    offline = action=='usb' or (Path(__file__).parent/'SIN-RED').exists()
+    if offline and action=='preparar':
+        action='usb'
+    start_app(offline=offline)
     server()
     keys = from_usb() if action=='usb' else inventory()
     tasks = ['26b','4b'] if action in ('preparar','usb') else [action]
@@ -344,7 +369,7 @@ def prepare(action):
                 failed.append(size)
     need(any(keys.values()), 'No se encontró ningún Gemma compatible. Revisa Discover.')
     release(keys)
-    cuda = runtime()
+    cuda = runtime(offline=offline)
     for i,size in enumerate(s for s in tasks if keys[s]):
         if i:
             release(keys)

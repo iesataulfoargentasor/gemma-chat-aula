@@ -37,6 +37,127 @@ NOTICE = ('Gemma is provided under and subject to the Gemma Terms of Use found a
 DOCS = ['Notice.txt','Gemma-Terms.txt','Apache-2.0.txt']
 
 
+# Herramientas x64. Tamaño exacto en bytes, SHA-256 y URL de versión fija.
+# Ubuntu Desktop 22.04.5 amd64, Python de la distribución. Windows 11 x64.
+TOOLS = {
+  "ubuntu/backend-llama.cpp-linux-x86_64-avx2-2.90.0.tar.gz": [
+    13306529,
+    "142B86428DEE8B28CC1343A4FE6FCE44AA911B693E34CDE5EA325C91C93E127A",
+    "https://extensions.lmstudio.ai/backend-llama.cpp-linux-x86_64-avx2-2.90.0.tar.gz"
+  ],
+  "ubuntu/backend-llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.90.0.tar.gz": [
+    192067358,
+    "249BFBB180E956B19AE6F6229649A1D725B79E1B52D2BA52A08FEA2FE556606D",
+    "https://extensions.lmstudio.ai/backend-llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.90.0.tar.gz"
+  ],
+  "ubuntu/blt.deb": [
+    4838,
+    "ACC26AEBC1458A6C3A8138A7DDFCFBBB3E505C2C2D5374D0A6C79FE8A0396009",
+    "https://archive.ubuntu.com/ubuntu/pool/main/b/blt/blt_2.5.3+dfsg-4.1build2_amd64.deb"
+  ],
+  "ubuntu/curl.deb": [
+    194088,
+    "BB238DF83A7CE3A57E3754A39EC71DA172E5676EC520ECFBD08D6D6FECFB8F86",
+    "https://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.33_amd64.deb"
+  ],
+  "ubuntu/libcurl4.deb": [
+    293778,
+    "74A259E6765BE6DDF6B56B81B2850000EDE99DCBAE346A59CCC625D636C6EDD0",
+    "https://archive.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4_7.81.0-1ubuntu1.33_amd64.deb"
+  ],
+  "ubuntu/libtcl8.6.deb": [
+    989614,
+    "5232B051F9DCD567648AB3061848329EF15CC3A8CB1E66732BE80F102DAD293C",
+    "https://archive.ubuntu.com/ubuntu/pool/main/t/tcl8.6/libtcl8.6_8.6.12+dfsg-1build1_amd64.deb"
+  ],
+  "ubuntu/libtk8.6.deb": [
+    783834,
+    "FD394FE34BCE405D66079518F122917E434DC269315ED4125DC982D31A03684D",
+    "https://archive.ubuntu.com/ubuntu/pool/main/t/tk8.6/libtk8.6_8.6.12-1build1_amd64.deb"
+  ],
+  "ubuntu/libxft2.deb": [
+    41754,
+    "2F1F300E21C97023E0A8418D68E5EBA095D2C5872CEAB740F5D70278D94284FD",
+    "https://archive.ubuntu.com/ubuntu/pool/main/x/xft/libxft2_2.3.4-1_amd64.deb"
+  ],
+  "ubuntu/libxss1.deb": [
+    8476,
+    "9C7DE4BBE5EBBAE7E351AC31683E56320066E569F18F77B2D7A4A5A5454E7C8F",
+    "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxss/libxss1_1.2.3-1build2_amd64.deb"
+  ],
+  "ubuntu/lm-studio.deb": [
+    863815320,
+    "7E8B0BF37AD0446F4CCDD358E3A08DA3D071C940C3FDB58F7B9A7D2D734391B8",
+    "https://installers.lmstudio.ai/linux/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.deb"
+  ],
+  "ubuntu/ngrok.deb": [
+    8805584,
+    "42C314CC8F64977496F4100FA0F756E2A8C4BDFF883963DCF3317D17DE460623",
+    "https://ngrok-agent.s3.amazonaws.com/pool/main/n/ngrok/ngrok_3.39.17-0_amd64.deb"
+  ],
+  "ubuntu/node-linux.tar.xz": [
+    32331820,
+    "E18F625C59096773A08EABC889E41A9B44A265478CA3AD36441B66F8216DDE17",
+    "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz"
+  ],
+  "ubuntu/python3-tk.deb": [
+    109966,
+    "15C81265559A1E7C162F4422CE74EC2E2CFE170BEDEBAE25764E859E5468C80A",
+    "https://archive.ubuntu.com/ubuntu/pool/main/p/python3-stdlib-extensions/python3-tk_3.10.8-1~22.04_amd64.deb"
+  ],
+  "ubuntu/tk8.6-blt2.5.deb": [
+    642624,
+    "F1E9D9955FD9AA89BAB2A58C1F9D7F482A1EB17585E47F94CF8E1080B255B2C8",
+    "https://archive.ubuntu.com/ubuntu/pool/main/b/blt/tk8.6-blt2.5_2.5.3+dfsg-4.1build2_amd64.deb"
+  ],
+  "ubuntu/vendor-linux-llama-cuda12-vendor-v1.tar.gz": [
+    596213933,
+    "6577E70FD368C750BAFDB90C287F3D30BB5939791114DCA54FA669C0C4F0C42B",
+    "https://extensions.lmstudio.ai/vendor-linux-llama-cuda12-vendor-v1.tar.gz"
+  ],
+  "win/LM-Studio.exe": [
+    674773008,
+    "5C6A1F4F3E0EB59F00665C698F6D981C7048A304C0C2940A93C2D8DBBCDFC05A",
+    "https://installers.lmstudio.ai/win32/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.exe"
+  ],
+  "win/VC_redist.x64.exe": [
+    25635768,
+    "CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B",
+    "https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe"
+  ],
+  "win/backend-llama.cpp-win-x86_64-avx2-2.90.0.tar.gz": [
+    9019399,
+    "FCABE3757FDDAFE9F659883773A5D50CA6DC093803AFD9BA60D0B7F7AC1EC784",
+    "https://extensions.lmstudio.ai/backend-llama.cpp-win-x86_64-avx2-2.90.0.tar.gz"
+  ],
+  "win/backend-llama.cpp-win-x86_64-nvidia-cuda12-avx2-2.90.0.tar.gz": [
+    187789380,
+    "D5110B1EE23EDC8F94479F970734F5791C1FB16CD403384071991987D80EDE3D",
+    "https://extensions.lmstudio.ai/backend-llama.cpp-win-x86_64-nvidia-cuda12-avx2-2.90.0.tar.gz"
+  ],
+  "win/ngrok.zip": [
+    12326476,
+    "B0D75FEDE4C1FA52BFE0B258B7D86ED0A950D3579F5F4BC9D920FEE7A6CB0FF7",
+    "https://bin.ngrok.com/a/bUMDy4i8irm/ngrok-v3-3.39.17-windows-amd64.zip"
+  ],
+  "win/node.exe": [
+    91081032,
+    "48D1892809AC34D21AED7B21B3FBF6D6A4273B34A6637215E02F2D8FCEFCB38E",
+    "https://nodejs.org/dist/v24.24.0/win-x64/node.exe"
+  ],
+  "win/python.exe": [
+    33396784,
+    "6151191BC5710E215E92EDD214056313415330105E563C8028B78054539DABAE",
+    "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe"
+  ],
+  "win/vendor-win-llama-cuda12-vendor-v2.tar.gz": [
+    569001724,
+    "75C1B2AD55735F6824B3FF182EC1315EAB7533908D953F6C6E43C1B48E26654B",
+    "https://extensions.lmstudio.ai/vendor-win-llama-cuda12-vendor-v2.tar.gz"
+  ]
+}
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -114,7 +235,9 @@ def receive(url, part, size):
     if start==size:
         return
     headers = {'Range':f'bytes={start}-'} if start else {}
-    with fetch(url+f'?download=true&position={start}',headers) as response:
+    if url.startswith('https://huggingface.co/'):
+        url += f'?download=true&position={start}'
+    with fetch(url,headers) as response:
         if response.status==206:
             require(response.headers.get('Content-Range')==f'bytes {start}-{size-1}/{size}',
                     'El servidor devolvió un tramo inesperado. Se conserva el parcial.')
@@ -155,7 +278,7 @@ def download(url, dest, size, digest):
             break
         except (OSError,http.client.HTTPException) as exc:
             if attempt==3:
-                raise ValueError(f'Descarga interrumpida ({type(exc).__name__}). Revisa conexión y espacio. Repite la opción 1.') from exc
+                raise ValueError(f'Descarga interrumpida ({type(exc).__name__}). Revisa conexión y espacio. Repite la opción de preparación.') from exc
             print('Conexión interrumpida. Reintentando…',flush=True)
             time.sleep(2**(attempt+1))
     validate(part,size,digest)
@@ -210,6 +333,30 @@ def terms(folder):
             out.write(text)
 
 
+def software(base, platform=None, *, get=False):
+    paths = {}
+    pending = []
+    remaining = 0
+    for rel,(size,digest,url) in TOOLS.items():
+        if platform and not rel.startswith(platform+'/'):
+            continue
+        dest = safe(base,Path('Herramientas')/rel)
+        if dest.exists() or not get:
+            validate(dest,size,digest)
+        else:
+            part = partial(dest)
+            remaining += max(0,size-(part.stat().st_size if part.exists() else 0))
+            pending.append((url,dest,size,digest))
+        paths[rel] = dest
+    if pending:
+        require(shutil.disk_usage(base).free >= remaining+256*1024**2,
+                f'Se necesitan {remaining/1e9:.2f} GB y un margen para las herramientas.')
+        for args in pending:
+            download(*args)
+    print(f'[OK] {len(paths)} archivos de programas y motores verificados.')
+    return paths
+
+
 def prepare(base):
     try:
         fmt = filesystem(base)
@@ -230,7 +377,7 @@ def prepare(base):
     terms(folder)
     for rel,size,digest,url in entries():
         download(url,safe(folder,rel),size,digest)
-    print('[OK] USB preparado. Expúlsalo de forma segura antes de retirarlo.')
+    print('[OK] Modelos y proyectores verificados.')
 
 
 def check_source(base, full=False):
@@ -290,6 +437,9 @@ def extract(base,platform):
     kit = folder/'gemma-aula'
     for name in DOCS:
         shutil.copyfile(safe(base/'Modelos',name),kit/name)
+    if (base/'LEEME.txt').is_file():
+        shutil.copyfile(safe(base,'LEEME.txt'),kit/'LEEME-USB.txt')
+    (kit/'SIN-RED').touch()
     return kit
 
 
@@ -307,19 +457,25 @@ def main():
     require(KITS,'Abre el menú en el ZIP universal gemma-aula-usb.zip, dentro de Gemma-USB.')
     require(os.name=='nt' or os.getuid()!=0,'Usa una cuenta normal sin sudo.')
     print('GEMMA AULA · USB compartido\nCarpeta seleccionada ·',BASE)
-    print('1  Preparar o reanudar las descargas en esta carpeta (18,85 GB).')
-    print('2  Instalar en este portátil desde el USB. Los programas y motores pueden necesitar Internet.')
+    print('1  Preparar el USB completo con Internet (22,2 GB). Reutiliza archivos verificados.')
+    print('2  Instalar SIN INTERNET en este portátil. Solo Windows 11 o Ubuntu 22.04.5 x64.')
     print('3  Verificar el USB sin descargar ni instalar.')
-    option = input('Elige 1, 2 o 3. Intro para salir > ').strip()
-    if option=='1':
+    print('4  Añadir o reparar solo las herramientas y motores de ambos sistemas (3,31 GB).')
+    option = input('Elige 1, 2, 3 o 4. Intro para salir > ').strip()
+    if option in ('1','4'):
         print('Confirma que esta carpeta está en el USB. No se formatea el dispositivo.')
         print('https://gemma.ai/resources/terms/ · https://www.apache.org/licenses/LICENSE-2.0')
+        print('Revisa las licencias según LEEME.txt. Uso local en equipos autorizados.')
         if input('¿Aceptas las condiciones y quieres preparar la carpeta indicada? [s/N] ').strip().lower()!='s':
             return 2
-        prepare(BASE)
+        software(BASE,get=True)
+        if option=='1':
+            prepare(BASE)
+        print('[OK] Descargas terminadas. Usa la opción 3 antes de ir al aula.')
     elif option=='2':
         return install(BASE)
     elif option=='3':
+        software(BASE)
         check_source(BASE,True)
         for name,digest in KITS.items():
             path = safe(BASE,Path('kits')/name)

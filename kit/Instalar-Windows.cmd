@@ -23,9 +23,10 @@ if errorlevel 1 (
 )
 echo Gemma Aula - Preparacion de Windows 11
 set "accion=preparar"
-if /i "%modo%"=="--usb" (
-  set "accion=usb"
-  echo Modo USB. Copia local de Gemma 3 y 4. Las herramientas pueden necesitar Internet.
+if /i "%modo%"=="--usb" goto sin_red
+if exist "%~dp0SIN-RED" (
+  echo Esta copia procede del USB. Usa su menu o ejecuta py -3 modelos.py 4b.
+  goto fin
 )
 if /i not "%modo%"=="--solo-herramientas" (
   echo Gemma 3 4B y Gemma 4 26B QAT con vision, hasta 18,85 GB. Reutiliza copias compatibles.
@@ -94,6 +95,17 @@ if "%ngrok%"=="1" goto revisar
 echo Preparacion terminada. Abre otra consola para continuar.
 echo Revisa los avisos de Gemma-Informes y continua en el capitulo 3.
 set "rc=0"
+goto fin
+
+:sin_red
+py.exe -3 -E -s -B -c "import sys;sys.exit(sys.version_info < (3,10))" >nul 2>&1
+if errorlevel 1 goto sin_red_python
+py.exe -3 -E -s -B -X utf8 "%~dp0sin_red.py"
+set "rc=%errorlevel%"
+goto fin
+:sin_red_python
+python.exe -E -s -B -X utf8 "%~dp0sin_red.py"
+set "rc=%errorlevel%"
 goto fin
 
 :detectar

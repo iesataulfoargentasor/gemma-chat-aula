@@ -92,7 +92,9 @@ class Ubuntu(unittest.TestCase):
 
     def test_usb(self):
         self.ejecutar('--usb')
-        self.assertIn('modelos.py usb',(self.home/'modelos').read_text())
+        self.assertIn('sin_red.py',(self.home/'modelos').read_text())
+        self.assertFalse((self.home/'red').exists())
+        self.assertFalse((self.home/'apt').exists())
         self.assertNotIn('preparar',(self.home/'modelos').read_text())
 
     def test_solo_herramientas(self):

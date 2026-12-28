@@ -22,13 +22,18 @@ Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio c
 
 [Descargar gemma-aula-usb.zip](https://iesataulfoargentasor.github.io/gemma-chat-aula/gemma-aula-usb.zip) · [Guía del docente](usb/LEEME.txt)
 
-Extrae el ZIP en un USB de al menos 32 GB, con 20 GB libres. Se recomienda exFAT. Windows abre `Gemma-USB-Windows.cmd`. En Ubuntu ejecuta `bash Gemma-USB-Ubuntu.sh`. Para preparar o verificar desde el Mac usa `python3 -I -B usb_gemma.py` dentro de `Gemma-USB` con Python 3.9 o posterior.
+Extrae el ZIP en un USB de 32 GB o más con 24 GB libres, preferiblemente en exFAT. Abre `Gemma-USB-Windows.cmd` en Windows o ejecuta `bash Gemma-USB-Ubuntu.sh` en Ubuntu. Para preparar o verificar desde el Mac usa `python3 -I -B usb_gemma.py` dentro de `Gemma-USB` con Python 3.9 o posterior.
 
-1. **Preparar una vez.** La opción 1 guarda los dos Gemma QAT y sus proyectores, unos 18,85 GB, y los avisos de licencia. Usa revisiones fijas de Hugging Face, HTTPS y las huellas SHA-256 publicadas para cada GGUF. Las descargas incompletas se reanudan con la misma opción. Consulta las [condiciones de Gemma](https://gemma.ai/resources/terms/) y la [licencia Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-2. **Instalar en cada equipo.** La opción 2 extrae el kit correspondiente en una nueva carpeta personal, instala las herramientas y aplica el perfil del aula. Requiere 30 GB libres en el equipo. Las aplicaciones y motores ausentes pueden usar la red. Los pesos se copian y verifican en la biblioteca local indicada por `lms import --dry-run`. Si una copia falla, se detiene sin recurrir a Internet para obtener modelos.
-3. **Verificar.** La opción 3 revisa las huellas de los cuatro GGUF y los dos ZIP internos. No instala nada. Cierra el menú y expulsa el USB de forma segura.
+| Opción | Uso |
+| --- | --- |
+| 1 | Preparar con Internet los dos Gemma y sus proyectores (18,85 GB) y las herramientas para ambos sistemas (3,31 GB). |
+| 4 | Completar un USB anterior. Conserva `Modelos` al actualizar los archivos y `kits`. Descarga solo las herramientas. |
+| 3 | Verificar SHA-256 de los 23 archivos de herramientas, cuatro GGUF y dos ZIP. |
+| 2 | Instalar en cada portátil desconectado. Reserva 35 GB libres y cierra LM Studio antes de empezar. |
 
-Para repetir solo la fase de modelos desde la copia local usa `py -3 modelos.py usb` o `python3 modelos.py usb` e indica la carpeta `Gemma-USB`. Si la biblioteca y el USB comparten el mismo volumen, selecciona una biblioteca en el disco interno. No subas el contenido de `Modelos` al repositorio.
+Se han fijado las versiones y las huellas en `kit/usb_gemma.py`. Los instaladores se obtienen directamente de sus proveedores. Los motores llama.cpp 2.90.0 de CPU y CUDA 12 y sus bibliotecas se extraen en la carpeta de motores del usuario. La instalación local utiliza `kit/sin_red.py`. No descarga paquetes y comprueba el inventario antes de continuar. El controlador NVIDIA debe estar instalado para aprovechar CUDA. Si no está disponible se intenta la CPU. El servidor escucha en `127.0.0.1:8080`. El chat y los diagnósticos locales se pueden usar sin conexión. El túnel de ngrok y GitHub Pages requieren Internet.
+
+La referencia es Windows 11 x64 o Ubuntu Desktop 22.04.5 amd64 estándar con Python 3.10 del sistema. En instalaciones mínimas o modificadas la simulación de APT puede detectar dependencias distintas. El instalador evita cambios forzados. Consulta la [guía del docente](usb/LEEME.txt) y las condiciones de uso del software. No publiques los binarios, los modelos ni datos de los equipos.
 
 ## Instalación automática en los portátiles del aula
 

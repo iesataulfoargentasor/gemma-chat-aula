@@ -1,49 +1,77 @@
-GEMMA AULA  ·  Un USB para los seis portátiles
+GEMMA AULA  ·  Un USB para seis portátiles sin conexión
 IES Ataulfo Argenta  ·  https://iesataulfoargentasor.github.io/gemma-chat-aula/#preparar
 
-PREPARAR UNA VEZ
-1. Extrae gemma-aula-usb.zip directamente en un USB de 32 GB o mayor con
-   al menos 20 GB libres. Se recomienda exFAT. FAT32 no admite el 26B.
-   No formatees un dispositivo con datos. El programa nunca lo formatea.
-2. En la carpeta Gemma-USB abre el menú desde el sistema que prefieras.
+ELIGE EL PUNTO DE PARTIDA
+• USB nuevo. Extrae gemma-aula-usb.zip en la unidad. Abre Gemma-USB y usa 1 y 3.
+• USB anterior. Conserva Modelos. Extrae el ZIP nuevo en otra carpeta y copia
+  sus archivos y la carpeta kits sobre los del mismo nombre en Gemma-USB.
+  No reemplaces la carpeta completa en Finder. Usa 4 y 3.
+• Si ya tienes Herramientas, la opción 1 reutiliza las descargas verificadas.
+
+PREPARACIÓN CON INTERNET · SOLO UNA VEZ
+1. Usa una unidad de al menos 32 GB con 24 GB libres para el kit completo.
+   Se recomienda exFAT. FAT32 no admite el 26B. El programa no formatea el USB.
+2. En la carpeta Gemma-USB abre el menú.
    Windows 11   Doble clic en Gemma-USB-Windows.cmd
    Ubuntu       Abre una terminal aquí y ejecuta bash Gemma-USB-Ubuntu.sh
-   Mac          Para preparar o verificar usa python3 -I -B usb_gemma.py
-   Necesitas Python 3.9 o posterior en el Mac. En Windows y Ubuntu, 3.10+.
-3. Elige 1. Comprueba que la carpeta indicada está en el USB y confirma.
-   Lee las condiciones de uso y respeta las restricciones de la sección 3.2.
-   https://gemma.ai/resources/terms/
-   https://www.apache.org/licenses/LICENSE-2.0
-   Se descargan dos modelos QAT Q4_0 y dos proyectores de visión, unos 18,85 GB.
-   Si se interrumpe la conexión, repite la opción 1. Conserva los archivos .part.
-   Si una huella falla, aparta el archivo indicado y repite la preparación.
-   La opción 3 verifica los cuatro archivos y los dos kits sin instalar nada.
+   Mac          Ejecuta python3 -I -B usb_gemma.py con Python 3.9 o posterior.
+   En Windows, si falta Python, el lanzador busca primero su instalador local.
+   Solo en la preparación inicial podría ofrecer descargarlo con permiso.
+3. La opción 1 descarga los dos modelos QAT Q4_0 y sus dos proyectores de
+   visión (18,85 GB), los programas y los motores para ambos sistemas (3,31 GB).
+   La opción 4 prepara solo Herramientas. No modifica Modelos.
+   Si se interrumpe una descarga, repite la opción. Conserva los archivos .part.
+   Si falla una huella, aparta solo el archivo indicado y repite la preparación.
+4. La opción 3 comprueba las huellas SHA-256 de los cuatro GGUF, los 23 archivos
+   de Herramientas y los dos ZIP internos. Espera al mensaje USB verificado.
+   Expulsa la unidad de forma segura. No publiques los instaladores ni los pesos.
 
-EN CADA PORTÁTIL
-4. Conecta el equipo a la corriente. Reserva 30 GB libres en su disco interno.
-   Usa una cuenta normal. La biblioteca de LM Studio debe estar en el portátil.
-   Ejecuta el mismo menú desde el USB, esta vez con la opción 2. Autoriza la
-   instalación. Si aparece LM Studio, completa la bienvenida y omite la descarga
-   de otros modelos. La primera instalación de aplicaciones o motores puede
-   requerir Internet. Los modelos solo se leen del USB. No se piden tokens.
-5. Espera al final. El programa guarda los modelos en la biblioteca local y
-   comprueba cada huella. Prueba los dos Gemma, uno cada vez. Al terminar,
-   el 4B queda cargado. Consulta Perfiles-*.txt en Gemma-Informes.
-6. Cierra el menú. Expulsa el dispositivo de forma segura. Para seguir la
-   práctica usa la ruta local indicada en pantalla dentro de tu carpeta personal,
-   en Gemma-Aula-USB-…/gemma-aula. Se crea una copia nueva del kit en cada
-   instalación. Los pesos verificados se reutilizan sin duplicarlos.
+EN EL AULA · SIN INTERNET
+5. Utiliza Windows 11 x64 o Ubuntu Desktop 22.04.5 amd64 estándar con Python
+   3.10 del sistema. Conecta el portátil a la corriente. Reserva 35 GB libres
+   en el disco interno y usa una sesión gráfica normal con permiso para instalar.
+   Cierra LM Studio por completo. Desconecta el cable de red y apaga el wifi.
+6. Conecta el USB y abre el menú. Elige 2. En Windows, si falta Python, acepta
+   instalarlo desde Herramientas. No necesitas Microsoft Store ni WinGet.
+   En Ubuntu, APT simula la operación con los paquetes locales antes de pedir
+   sudo. Si el equipo tiene una instalación mínima o dependencias distintas,
+   anota los avisos. Nunca fuerces una degradación ni desactives protecciones.
+7. Si se abre LM Studio, completa la bienvenida sin descargar otros modelos.
+   Espera a que se copien y verifiquen ambos Gemma. Queda cargado el 4B.
+   En Gemma-Informes abre el último Perfiles-*.txt. Comprueba las dos respuestas
+   con «Madrid», el motor seleccionado y el contexto. Si solo se usa CPU, revisa
+   el controlador NVIDIA con el docente. El kit no instala controladores de GPU.
+8. Cierra el menú. Expulsa el USB. Abre la carpeta mostrada durante la instalación,
+   Gemma-Aula-USB-…/gemma-aula, dentro de tu carpeta personal. Repite en los
+   otros cinco equipos. El menú crea una copia nueva del kit en cada puesto.
+   Los modelos verificados en la biblioteca local de LM Studio se reutilizan.
 
-Para reintentar solo la copia y configuración desde el kit local con el USB
-conectado, ejecuta py -3 modelos.py usb o python3 modelos.py usb. Indica la
-carpeta Gemma-USB cuando se solicite. Para cambiar el modelo sin USB usa
-modelos.py 4b o modelos.py 26b con el mismo intérprete. Al repetir un perfil
-se retira de la memoria el Gemma inactivo del kit. No se borra del disco.
+Después de reiniciar abre la carpeta local. Usa py -3 modelos.py 4b en Windows
+o python3 modelos.py 4b en Ubuntu. Para el grande sustituye 4b por 26b.
+El servidor local usa 127.0.0.1:8080. Puedes crear y probar el chat y sus usuarios
+sin salir del equipo. Publicar en GitHub Pages o abrir un túnel ngrok requiere red.
+
+QUÉ SE INSTALA
+• LM Studio 0.4.32, llama.cpp 2.90.0 para CPU AVX2 y NVIDIA CUDA 12, bibliotecas
+  CUDA, Node.js 24.24.0 para ejecutar la pasarela y ngrok 3.39.17.
+• Windows incluye Python 3.14.11 con Tk y Visual C++ x64. Node y ngrok portátiles
+  se añaden a la ruta del usuario cuando faltan. Si hace falta, vuelve a iniciar sesión.
+• Ubuntu usa su Python, Tk, BLT y dependencias, curl y los paquetes .deb locales.
+  Se usa un ejecutable de Node para la práctica. No se necesita npm ni pip.
+• La aceleración requiere un controlador NVIDIA ya instalado compatible con CUDA
+  12.4. Si no está disponible, utiliza el motor de CPU. No se cambia Secure Boot.
+
+CONDICIONES Y ORIGEN
+Usa los programas con autorización y revisa sus condiciones antes de aceptar.
+https://lmstudio.ai/terms  ·  https://www.python.org/psf/license/
+https://nodejs.org/en/about/previous-releases  ·  https://ngrok.com/tos
+https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+https://docs.nvidia.com/cuda/eula/  ·  https://ubuntu.com/legal
+Respeta las restricciones de la sección 3.2 de https://gemma.ai/resources/terms/
+y la licencia de https://www.apache.org/licenses/LICENSE-2.0
+No copies credenciales, historiales ni informes privados al USB.
 
 REGISTRO DEL DOCENTE
-Anota el puesto y revisa los resultados de 26B y 4B antes de pasar al siguiente.
-PC-01  ______  PC-02  ______  PC-03  ______
-PC-04  ______  PC-05  ______  PC-06  ______
-
-Mantén el USB bajo control del docente. No copies credenciales, historiales
-ni informes privados al USB y no subas la carpeta Modelos a GitHub.
+Anota por puesto el motor y los resultados de 26B y 4B tras retirar la unidad.
+PC-01  ______________  PC-02  ______________  PC-03  ______________
+PC-04  ______________  PC-05  ______________  PC-06  ______________

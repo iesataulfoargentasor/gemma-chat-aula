@@ -84,14 +84,20 @@ $lsb_release -ds\nuname -m\nlscpu | grep -i 'Intel(R) Core'\nfree -h\ndf -h "$HO
 2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.10 o posterior con Tk.
 3 [Node.js](https://nodejs.org/en/download) ejecuta la pasarela que atiende al navegador. Descarga una versión LTS de la serie 22 o superior. Cierra y vuelve a abrir la terminal después de instalar.
 !win
-### Opción para el aula · Un USB para seis equipos
-Usa esta ruta si el docente ha preparado un disco común. El ZIP contiene los dos instaladores. Los pesos se guardan en el USB durante la preparación. El mismo disco sirve aunque cambies de sistema operativo.
+### Opción para el aula · Seis equipos sin Internet
+El docente prepara un USB con Internet una sola vez. Después, cada portátil puede instalar la práctica con el wifi apagado y el cable de red desconectado. El mismo USB sirve para los dos sistemas del aula.
 !usb
-**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 20 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. Haz doble clic en `Gemma-USB-Windows.cmd`. Si falta Python, el menú ofrece instalarlo con WinGet.
-Elige **1** y confirma la carpeta del USB. Lee las [condiciones de Gemma](https://gemma.ai/resources/terms/) y respeta sus restricciones de uso. Se descargan 18,85 GB entre los dos modelos y los dos archivos de visión. Si se corta la conexión, elige 1 de nuevo. La opción **3** comprueba los cuatro archivos y los dos kits mediante sus huellas SHA-256.
-**En cada portátil.** Conecta el equipo a la corriente. Deja 30 GB libres en el disco interno y utiliza una cuenta normal. Abre el mismo menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. Algunas aplicaciones y motores pueden necesitar Internet. Los modelos solo se copian desde el USB.
+**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 24 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. Haz doble clic en `Gemma-USB-Windows.cmd`. Si falta Python, el menú utiliza el instalador del USB. Al preparar un USB nuevo puede ofrecer descargarlo.
+Lee `LEEME.txt` y las [condiciones de Gemma](https://gemma.ai/resources/terms/). Elige la opción según lo que ya tengas.
+|Opción del menú|Cuándo usarla
+|1 · Preparar todo|USB nuevo. Se guardan unos 22,16 GB entre modelos, archivos de visión, programas y motores. Si se corta la conexión, repite esta opción.
+|4 · Añadir herramientas|Si ya tienes los modelos, conserva `Modelos` y actualiza los archivos del menú y la carpeta `kits` con el ZIP nuevo. Descarga solo 3,31 GB.
+|3 · Verificar|Antes de ir al aula, comprueba los cuatro GGUF, los 23 archivos de programas y motores y los dos kits mediante sus huellas SHA-256.
+|2 · Instalar|En cada portátil, sin Internet. Elige esta opción después de comprobar el USB.
+**Qué contiene el USB.** Incluye LM Studio, Python con Tk o los paquetes que completan el Python del sistema, Node.js, ngrok, los motores llama.cpp para CPU y CUDA y las bibliotecas de NVIDIA. Para la GPU se necesita un controlador compatible con CUDA 12.4 ya instalado. Sin él se utilizará la CPU.
+**En cada portátil.** Conecta el equipo a la corriente. Reserva 35 GB libres en el disco interno y utiliza una cuenta normal con permisos para instalar. Cierra LM Studio y desconecta la red. Abre el menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. El instalador comprueba los paquetes locales y se detiene si falta alguno.
 **Comprueba el resultado.** Busca dos respuestas con «Madrid» en el informe `Perfiles-…txt` de `Gemma-Informes`. Cierra el menú y expulsa el USB. Abre la carpeta local `Gemma-Aula-USB-…` que aparece en pantalla y entra en `gemma-aula` para continuar en el paso 3. Repite en cada puesto.
-~Si se interrumpe la copia, repite la opción 2. Si falla una huella, aparta únicamente el archivo indicado y consulta al docente. Evita ejecutar el instalador normal por error porque ese modo sí descarga los pesos.
+~Si se interrumpe la copia, repite la opción 2. Si falla una huella, consulta al docente. La instalación y el chat local funcionan sin red. Para abrir un túnel o publicar en GitHub Pages necesitarás volver a conectarte.
 ### Alternativa sin USB · Instalación automática por Internet
 1 Con permiso del docente, descarga el kit. En el Explorador elige **Extraer todo** y abre la carpeta `gemma-aula` en tu cuenta habitual. Necesitas Internet.
 !descargawin
@@ -122,15 +128,21 @@ Comprueba la ruta en **Source** y una versión LTS 22 o superior. Si sale una an
 Debes obtener dos rutas y una versión LTS de Node.js 22 o superior. Si falta una ruta, revisa la instalación antes de avanzar.
 !fin
 !ubuntu
-### Opción para el aula · Un USB para seis equipos
-Usa esta ruta si el docente ha preparado un disco común. El ZIP contiene los dos instaladores. Los pesos se guardan en el USB durante la preparación. El mismo disco sirve aunque cambies de sistema operativo.
+### Opción para el aula · Seis equipos sin Internet
+El docente prepara un USB con Internet una sola vez. Después, cada portátil puede instalar la práctica con el wifi apagado y el cable de red desconectado. El mismo USB sirve para los dos sistemas del aula.
 !usb
-**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 20 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. En la carpeta `Gemma-USB`, abre una terminal y ejecuta la siguiente orden.
+**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 24 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. Utiliza Ubuntu Desktop 22.04.5 estándar con el Python 3.10 del sistema. En la carpeta `Gemma-USB`, abre una terminal y ejecuta la siguiente orden.
 $bash Gemma-USB-Ubuntu.sh
-Elige **1** y confirma la carpeta del USB. Lee las [condiciones de Gemma](https://gemma.ai/resources/terms/) y respeta sus restricciones de uso. Se descargan 18,85 GB entre los dos modelos y los dos archivos de visión. Si se corta la conexión, elige 1 de nuevo. La opción **3** comprueba los cuatro archivos y los dos kits mediante sus huellas SHA-256.
-**En cada portátil.** Conecta el equipo a la corriente. Deja 30 GB libres en el disco interno y utiliza una cuenta normal. Abre el mismo menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. Algunas aplicaciones y motores pueden necesitar Internet. Los modelos solo se copian desde el USB.
+Lee `LEEME.txt` y las [condiciones de Gemma](https://gemma.ai/resources/terms/). Elige la opción según lo que ya tengas.
+|Opción del menú|Cuándo usarla
+|1 · Preparar todo|USB nuevo. Se guardan unos 22,16 GB entre modelos, archivos de visión, programas y motores. Si se corta la conexión, repite esta opción.
+|4 · Añadir herramientas|Si ya tienes los modelos, conserva `Modelos` y actualiza los archivos del menú y la carpeta `kits` con el ZIP nuevo. Descarga solo 3,31 GB.
+|3 · Verificar|Antes de ir al aula, comprueba los cuatro GGUF, los 23 archivos de programas y motores y los dos kits mediante sus huellas SHA-256.
+|2 · Instalar|En cada portátil, sin Internet. Elige esta opción después de comprobar el USB.
+**Qué contiene el USB.** Incluye LM Studio, Python con Tk o los paquetes que completan el Python del sistema, Node.js, ngrok, los motores llama.cpp para CPU y CUDA y las bibliotecas de NVIDIA. Para la GPU se necesita un controlador compatible con CUDA 12.4 ya instalado. Sin él se utilizará la CPU.
+**En cada portátil.** Conecta el equipo a la corriente. Reserva 35 GB libres en el disco interno y utiliza una cuenta normal con permisos para instalar. Cierra LM Studio y desconecta la red. Abre el menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. El instalador comprueba los paquetes locales y se detiene si falta alguno.
 **Comprueba el resultado.** Busca dos respuestas con «Madrid» en el informe `Perfiles-…txt` de `Gemma-Informes`. Cierra el menú y expulsa el USB. Abre la carpeta local `Gemma-Aula-USB-…` que aparece en pantalla y entra en `gemma-aula` para continuar en el paso 3. Repite en cada puesto.
-~Si se interrumpe la copia, repite la opción 2. Si falla una huella, aparta únicamente el archivo indicado y consulta al docente. Evita ejecutar el instalador normal por error porque ese modo sí descarga los pesos.
+~Si se interrumpe la copia, repite la opción 2. Si falla una huella, consulta al docente. La instalación y el chat local funcionan sin red. Para abrir un túnel o publicar en GitHub Pages necesitarás volver a conectarte.
 ### Alternativa sin USB · Instalación automática por Internet
 1 Con permiso del docente, descarga el kit. En Archivos elige **Extraer aquí** y abre la carpeta `gemma-aula` desde tu cuenta habitual. Necesitas Internet.
 !descargaubuntu
@@ -206,7 +218,7 @@ $python3 modelos.py 26b
 Para volver al 4B, utiliza la siguiente orden. Solo se retira de la memoria el Gemma inactivo del kit. Si hay otros modelos cargados, revísalos en Developer antes de repetir.
 $python3 modelos.py 4b
 **Después de reiniciar**, usa una de esas dos órdenes para volver a iniciar el servidor local y aplicar el perfil. Una carga manual desde Chat puede usar otros valores. En el capítulo 6 selecciona el modelo que esté activo si quieres conservar estos ajustes.
-~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Para repetir solo la preparación de los modelos ejecuta `python3 modelos.py preparar`. El script conservará las copias compatibles.
+~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Con el kit USB, conecta la unidad y repite la opción 2. En la alternativa por Internet, para repetir solo la preparación de los modelos ejecuta `python3 modelos.py preparar`. El script conservará las copias compatibles.
 !fin
 !win
 ### Si utilizaste el instalador del capítulo 2
@@ -220,7 +232,7 @@ Los dos perfiles procesan una petición a la vez. El programa consulta la RAM, l
 Para volver al 4B, utiliza la siguiente orden. Solo se retira de la memoria el Gemma inactivo del kit. Si hay otros modelos cargados, revísalos en Developer antes de repetir.
 ^py -3 modelos.py 4b
 **Después de reiniciar**, usa una de esas dos órdenes para volver a iniciar el servidor local y aplicar el perfil. Una carga manual desde Chat puede usar otros valores. En el capítulo 6 selecciona el modelo que esté activo si quieres conservar estos ajustes.
-~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Para repetir solo la preparación de los modelos ejecuta `py -3 modelos.py preparar`. El script conservará las copias compatibles.
+~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Con el kit USB, conecta la unidad y repite la opción 2. En la alternativa por Internet, para repetir solo la preparación de los modelos ejecuta `py -3 modelos.py preparar`. El script conservará las copias compatibles.
 !fin
 ### 1 · Descarga manual de la variante pequeña
 1 En LM Studio abre **Discover** con el icono de lupa. Busca `gemma-3-4b-it-qat`. Compara el autor, la variante, el tamaño y los formatos. Lee las condiciones de uso del modelo.

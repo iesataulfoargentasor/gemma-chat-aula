@@ -11,15 +11,28 @@ if not exist "%~dp0usb_gemma.py" (
 )
 call :python
 if defined exe goto menu
-echo Se necesita Python 3.10 o posterior para abrir el menu del USB.
-choice /C SN /N /M "Con permiso del docente, instalar Python 3.14 via WinGet y aceptar sus condiciones? [S/N] "
+echo Se necesita Python 3.10 o posterior para abrir el menu.
+set "GEMMA_PY=%~dp0Herramientas\win\python.exe"
+if exist "%GEMMA_PY%" goto python_usb
+echo No hay Python local ni instalador en este USB.
+echo Si estas en el aula sin Internet, vuelve al equipo de preparacion y usa la opcion 4.
+echo Solo para la preparacion inicial con Internet y permiso del docente.
+choice /C SN /N /M "Descargar Python 3.14 con Internet y aceptar sus condiciones? [S/N] "
 if errorlevel 2 goto fin
 if not errorlevel 1 goto fin
-winget.exe install --id Python.Python.3.14 --source winget --exact --silent --scope user --architecture x64 --accept-package-agreements --accept-source-agreements --custom "Include_tcltk=1 Include_launcher=1 InstallLauncherAllUsers=0 PrependPath=1"
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $p=$env:GEMMA_PY; [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($p)); Invoke-WebRequest -UseBasicParsing -Uri 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe' -OutFile ($p+'.tmp'); if((Get-FileHash -LiteralPath ($p+'.tmp') -Algorithm SHA256).Hash -ne '6151191BC5710E215E92EDD214056313415330105E563C8028B78054539DABAE'){exit 1}; [IO.File]::Move($p+'.tmp',$p)"
+if errorlevel 1 goto fin
+:python_usb
+echo Instalador local de Python con Tk. No se usa Microsoft Store ni WinGet.
+choice /C SN /N /M "Instalar Python en tu cuenta y aceptar sus condiciones? [S/N] "
+if errorlevel 2 goto fin
+if not errorlevel 1 goto fin
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath $env:GEMMA_PY -Algorithm SHA256).Hash -ne '6151191BC5710E215E92EDD214056313415330105E563C8028B78054539DABAE'){throw 'Huella incorrecta. Revisa el USB.'}; $p=Start-Process -FilePath $env:GEMMA_PY -ArgumentList '/passive /norestart InstallAllUsers=0 Include_tcltk=1 Include_launcher=1 InstallLauncherAllUsers=0 PrependPath=1 Include_test=0' -Wait -PassThru; if($p.ExitCode -notin 0,3010){exit 1}"
+if errorlevel 1 goto fin
 set "PATH=%LocalAppData%\Programs\Python\Launcher;%LocalAppData%\Programs\Python\Python314;%PATH%"
 call :python
 if not defined exe (
-  echo [FALLO] Revisa Python y WinGet en el capitulo 2. Abre otra consola y repite.
+  echo [FALLO] Revisa Python en el capitulo 2. Abre otra consola y repite.
   goto fin
 )
 :menu

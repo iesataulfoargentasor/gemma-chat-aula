@@ -50,7 +50,7 @@ flow='''<div class="trip"><div class="switch"><button data-trip="normal" aria-pr
 for i,(k,t,u) in enumerate([('pc','Navegador','Escribes tu pregunta'),('cloud','ngrok','Transporta por HTTPS'),('lock','Pasarela','Comprueba tu token'),('chip','LM Studio','Ejecuta Gemma'),('chat','Respuesta','La lees en el chat')]):
     flow+=f'<button data-stop="{i}"><em>{i+1}</em>{ico(k)}<b>{t}</b><small>{u}</small></button>'
 flow+='</div><div id="route" aria-live="polite">Pulsa cada etapa para ver su función.</div></div>'
-extras={'usb':'<a class="btn" href="gemma-aula-usb.zip" download>'+ico('download')+'Descargar kit USB · seis puestos</a>',
+extras={'usb':'<a class="btn" href="gemma-aula-usb.zip" download>'+ico('download')+'Descargar kit USB · sin Internet</a>',
 'descargawin':downloads('gemma-aula','zip','Descargar kit','win'),
 'descargaubuntu':downloads('gemma-aula','zip','Descargar kit','ubuntu'),
 'hero':'''<div class="cover"><div><div class="eyebrow">Laboratorio guiado</div><h1>Tu propio chat<br>con IA local</h1><p>Construye Gemma Chat paso a paso. Ejecuta la IA en tu ordenador y úsala desde el móvil con tu propia clave.</p><div class="buttons"><a class="btn primary" href="#preparar">Empezar '''+ico('go')+'</a>'+kit+'''</div></div><img src="assets/portada.jpg" width="1120" height="840" alt="Un portátil y un móvil conectados a un servidor protegido"></div>''',
@@ -191,7 +191,7 @@ page+=indice_videos()+'</main></div></body></html>'
 save('index.html',page)
 diagnostics={'win':'Comprobar-Windows.cmd','ubuntu':'Comprobar-Ubuntu.sh'}
 installers={'win':'Instalar-Windows.cmd','ubuntu':'Instalar-Ubuntu.sh'}
-support=['usb_gemma.py','modelos.py','comprobar.py','muestra-prueba.jpg']
+support=['sin_red.py','usb_gemma.py','modelos.py','comprobar.py','muestra-prueba.jpg']
 files=list(installers.values())+support+list(diagnostics.values())+['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in files:
@@ -237,8 +237,10 @@ Para instalar, ejecuta {install} y confirma con S.
 Se revisan Python con Tk, Node.js, LM Studio y ngrok. Completa la bienvenida
 de LM Studio si aparece. Omite las descargas sugeridas por la aplicación.
 En el modo normal se descargan ambos Gemma QAT con visión (18,85 GB).
-Con el menú del USB usa la opción 2. Se copian desde el USB, sin descargar
-pesos. Si falla la copia, repite la opción 2. Reserva 30 GB libres.
+Para trabajar sin Internet prepara el kit USB universal con la opción 1.
+Si ya tienes los modelos usa la opción 4 para añadir solo los programas.
+Verifica la unidad con 3 e instala desde el USB con 2. Reserva 35 GB en el PC.
+En una copia local SIN-RED consulta LEEME-USB.txt y usa el menú del USB.
 Lee https://ai.google.dev/gemma/terms antes de aceptar. Para excluir los
 modelos y el servidor, añade --solo-herramientas a la orden de instalación.
 El servidor se inicia en 127.0.0.1:8080. Se prueban los dos modelos por turnos.

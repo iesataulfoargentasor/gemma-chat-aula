@@ -17,6 +17,13 @@ cd -- "$(dirname -- "$0")"
   fallo "Usa Ubuntu 22.04 LTS de 64 bits en el portátil del aula."
 if grep -qi microsoft /proc/sys/kernel/osrelease; then fallo "En Windows utiliza Instalar-Windows.cmd fuera de WSL."; fi
 
+if [[ -f SIN-RED && $modo != --usb ]]; then
+  fallo "Esta copia procede del USB. Usa el menú del USB o ejecuta python3 modelos.py 4b."
+fi
+if [[ $modo == --usb ]]; then
+  exec python3 -E -s -B -X utf8 sin_red.py
+fi
+
 # Huellas de la descarga Linux x64 de LM Studio, del índice Packages de ngrok
 # y de nodejs.org/dist/v24.24.0/SHASUMS256.txt. No se usa un enlace latest.
 lm_url=https://installers.lmstudio.ai/linux/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.deb
@@ -53,7 +60,6 @@ else
 fi
 if (( node )); then echo "Se añadirá la ruta personal al final de ~/.bashrc para las próximas terminales Bash."; fi
 if [[ $modo != --solo-herramientas ]]; then
-  if [[ $modo == --usb ]]; then echo "Modo USB. Copia local de Gemma 3 y 4. Las herramientas pueden necesitar Internet."; fi
   echo "Gemma 3 4B y Gemma 4 26B QAT con visión, hasta 18,85 GB. Se reutilizan las copias compatibles."
   echo "https://ai.google.dev/gemma/terms · Motor llama.cpp y servidor solo en 127.0.0.1:8080."
   echo "Se alternarán los Gemma inactivos en memoria. Termina tus consultas antes de continuar."
@@ -124,7 +130,6 @@ bash Comprobar-Ubuntu.sh --equipo || rc=$?
 if (( rc )); then fallo "Revisa los errores del diagnóstico y repite el instalador."; fi
 if [[ $modo != --solo-herramientas ]]; then
   accion=preparar
-  if [[ $modo == --usb ]]; then accion=usb; fi
   python3 -E -s -B -X utf8 modelos.py "$accion" || fallo "Revisa la fase de modelos. Repite con python3 modelos.py $accion."
 fi
 ngrok_ok || fallo "Revisa la ruta de ngrok con type -a ngrok. Consulta el capítulo 9."
