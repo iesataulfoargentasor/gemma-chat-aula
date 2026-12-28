@@ -9,8 +9,16 @@ function selectOS(os){
  root.dataset.platform=os;
  all('[data-system]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.system===os));
 }
-selectOS(progress.os||(/Mac|iPhone|iPad/.test(navigator.platform)?'mac':'win'));
-all('[data-system]').forEach(b=>b.onclick=()=>{progress.os=b.dataset.system;selectOS(progress.os);persist()});
+const supported=['win','mac','ubuntu'];
+const chosen=new URLSearchParams(location.search).get('sistema');
+const detected=/Mac|iPhone|iPad/.test(navigator.platform)?'mac':
+  (/Linux/.test(navigator.platform)&&!/Android|CrOS/.test(navigator.userAgent)?'ubuntu':'win');
+if(supported.includes(chosen)){progress.os=chosen;persist()}
+selectOS(supported.includes(progress.os)?progress.os:detected);
+all('[data-system]').forEach(b=>b.onclick=()=>{progress.os=b.dataset.system;selectOS(progress.os);persist();
+ if(new URLSearchParams(location.search).has('sistema')){
+  const url=new URL(location.href);url.searchParams.set('sistema',progress.os);history.replaceState(null,'',url)
+ }});
 function drawer(on){
  document.body.classList.toggle('drawer',on);
  $('#menu').setAttribute('aria-expanded',on);
@@ -107,10 +115,23 @@ all('.quiz').forEach(q=>{
   q.querySelector('.solution').classList.add('show');
  })
 });
-const calc=all('.calc input');
+const calc=all('.calc:not(#comparar) input');
 calc.forEach(inp=>inp.oninput=()=>{
  const values=calc.map(x=>Number(x.value.trim().replace(',','.'))).sort((a,b)=>a-b);
- $('.calc output').textContent=values.every(x=>Number.isFinite(x)&&x>0)?values[1].toLocaleString('es-ES',{maximumFractionDigits:2})+' tokens/s':'Indica tres valores positivos'
+ $('.calc:not(#comparar) output').textContent=values.every(x=>Number.isFinite(x)&&x>0)?values[1].toLocaleString('es-ES',{maximumFractionDigits:2})+' tokens/s':'Indica tres valores positivos'
+});
+const pair=all('#comparar input');
+pair.forEach(inp=>inp.oninput=()=>{
+ const [cpu,gpu]=pair.map(x=>Number(x.value.trim().replace(',','.')));
+ const format=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+ const ratio=gpu/cpu;
+ let result='Introduce dos velocidades positivas.';
+ if(pair.every(x=>!x.value.trim()))result='Faltan las dos mediciones.';
+ else if([cpu,gpu,ratio].every(x=>Number.isFinite(x)&&x>0)){
+  result=cpu===gpu?'Las dos medianas coinciden.':
+   'CUDA / CPU ≈ '+format(ratio)+' × · Con CUDA se generan aproximadamente un '+format(Math.abs(ratio-1)*100)+' % '+(ratio>1?'más':'menos')+' de tokens por segundo.';
+ }
+ $('#comparar output').textContent=result;
 });
 function normalized(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 $('#buscar').oninput=e=>{

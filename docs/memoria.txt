@@ -5,6 +5,9 @@ Grupo y fecha ___________________________________
 ¿Dónde actúan 8080 y 8788? ¿Qué piezas siguen funcionando si apagas el servidor?
 
 2. Equipo, sistema, versión de LM Studio, GPU y memoria
+Si trabajas con el HP Victus, anota la VRAM en reposo, con el modelo cargado y durante la respuesta.
+CPU ______ tokens/s    CUDA ______ tokens/s    CUDA ÷ CPU ______
+Compara CPU y CUDA con el mismo contexto. ¿Qué observaciones respaldan tu conclusión?
 Modelo | formato | contexto máximo y real | tokens/s 1, 2, 3 | mediana | primer token (s) | calidad /5
 A
 B

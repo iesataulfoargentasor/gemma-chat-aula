@@ -36,20 +36,24 @@ def cmd(s,label='Ejemplo',copy=True):
     return '<div class="cmd"><div>'+label+('<button class="copy">'+ico('copy')+'Copiar</button>' if copy else '')+'</div><pre><code>'+esc(s.replace('\\n','\n'))+'</code></pre></div>'
 def osview(s,commands=False):
     arr=s.split('|')
-    if len(arr)==1:arr*=2
-    assert len(arr)==2
-    return ''.join('<div data-os="'+k+'">'+(cmd(a.strip().replace('PY ',prefix),name) if commands else '<p><b>'+name+' · </b>'+fmt(a)+'</p>')+'</div>' for a,k,name,prefix in zip(arr,['win','mac'],['Windows · PowerShell','macOS · Terminal'],['py -3 ','python3 ']))
+    if len(arr)==1:arr*=3
+    assert len(arr)==3, s
+    return ''.join('<div data-os="'+k+'">'+(cmd(a.strip().replace('PY ',prefix),name) if commands else '<p><b>'+name+' · </b>'+fmt(a)+'</p>')+'</div>' for a,k,name,prefix in zip(arr,['win','mac','ubuntu'],['Windows · PowerShell','macOS · Terminal','Ubuntu · Bash'],['py -3 ','python3 ','python3 ']))
 kit='<a class="btn" href="gemma-aula.zip" download>'+ico('download')+'Descargar kit</a>'
-osbuttons='<div class="switch system"><button data-system="win">Windows</button><button data-system="mac">macOS</button></div>'
+osbuttons='<div class="switch system"><button data-system="win">Windows</button><button data-system="mac">macOS</button><button data-system="ubuntu">Ubuntu</button></div>'
 flow='''<div class="trip"><div class="switch"><button data-trip="normal" aria-pressed="true">Desde Internet</button><button data-trip="local">En local</button><button data-trip="bad">Sin token</button></div><div class="stops">'''
 for i,(k,t,u) in enumerate([('pc','Navegador','Escribes tu pregunta'),('cloud','ngrok','Transporta por HTTPS'),('lock','Pasarela','Comprueba tu token'),('chip','LM Studio','Ejecuta Gemma'),('chat','Respuesta','La lees en el chat')]):
     flow+=f'<button data-stop="{i}"><em>{i+1}</em>{ico(k)}<b>{t}</b><small>{u}</small></button>'
 flow+='</div><div id="route" aria-live="polite">Pulsa cada etapa para ver su función.</div></div>'
 extras={'hero':'''<div class="cover"><div><div class="eyebrow">Laboratorio guiado</div><h1>Tu propio chat<br>con IA local</h1><p>Construye Gemma Chat paso a paso. Ejecuta la IA en tu ordenador y úsala desde el móvil con tu propia clave.</p><div class="buttons"><a class="btn primary" href="#preparar">Empezar '''+ico('go')+'</a>'+kit+'''</div></div><img src="assets/portada.jpg" width="1120" height="840" alt="Un portátil y un móvil conectados a un servidor protegido"></div>''',
+'ubuntu':'<section data-os="ubuntu" class="ubuntu"><strong class="osmark">Ubuntu 22.04.5 · HP Victus</strong>',
+'fin':'</section>',
+'memoriaGPU':lanes([('pc','Intel integrada','Escritorio y pantalla'),('image','Interfaz de LM Studio','Ventana del chat')],[('chip','Core i7','32 GiB de RAM'),('code','llama.cpp con CUDA','Reparte las capas'),('chip','RTX 3060 Mobile','VRAM dedicada')]),
 'flow':flow,'os':osbuttons,'download':kit,
 'model':'<div class="model">'+''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k,v in [('Gemma 4','Familia'),('26B','Parámetros totales'),('A4B','Activos por token'),('IT','Instrucciones'),('QAT','Cuantización')])+'</div>',
 'url':'<div class="model url">'+''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k,v in [('http://','Protocolo'),('127.0.0.1','Equipo'),(':8080','Puerto'),('/api/v1/models','Ruta')])+'</div>',
 'calc':'<div class="calc"><h3>Calcula tu mediana</h3><p>Introduce tus tres velocidades en tokens/s. Los valores iniciales son un ejemplo.</p><div>'+''.join(f'<label>Prueba {i+1}<input inputmode="decimal" value="{n}" maxlength="9"></label>' for i,n in enumerate(['27,85','26,28','26,17']))+'<output aria-live="polite">26,28 tokens/s</output></div><small>La mediana es el valor central una vez ordenadas las tres mediciones.</small></div>',
+'ratio':'<div class="calc" id="comparar"><h3>¿Cuánto cambia la velocidad?</h3><p>Introduce las dos medianas obtenidas en tokens/s.</p><div><label>CPU<input inputmode="decimal" maxlength="9"></label><label>CUDA<input inputmode="decimal" maxlength="9"></label></div><output aria-live="polite">Faltan las dos mediciones.</output></div>',
 'bench':'''<figure><figcaption>Velocidad sostenida · tokens por segundo</figcaption>'''+''.join(f'<div class="bar"><span>{k}</span><div><i style="width:{n*2}%"></i></div><b>{str(n).replace(".",",")}</b></div>' for k,n in [('Qwen3 30B · MLX 4 bits',35.32),('Gemma 4 26B · MLX QAT',26.28),('Qwen3 30B · GGUF Q3_K_S',16.11)])+'''<small>Escala de 0 a 50 · tres repeticiones por modelo · LM Studio 0.4.32 · <a href="mediciones.csv" download>Ver las nueve mediciones</a></small></figure>''',
 'ports':lanes([('pc','Navegador','Envía el mensaje'),('lock','Puerto 8788','Valida el token'),('chip','Puerto 8080','Consulta a Gemma')]),
 'accounts':lanes(*[[('person',persona,'Token individual'),('lock','Pasarela','Identifica a '+persona),('folder',chat,'Historial privado')] for persona,chat in [('Azul','Faro'),('Verde','Río')]]),
@@ -64,7 +68,7 @@ for key,file in [('gloss','glosario.txt'),('help','ayuda.txt')]:
         a,b=line.split('|')
         block+='<details><summary>'+fmt(a)+'</summary><p>'+fmt(b)+'</p>'
         if a.startswith('Autenticación'):
-            block+=osview("$secreto = Read-Host 'Token interno de LM Studio' -AsSecureString\\n$env:LM_STUDIO_API_TOKEN = [System.Net.NetworkCredential]::new('', $secreto).Password|read -s 'LM_STUDIO_API_TOKEN?Token interno de LM Studio: '\\nexport LM_STUDIO_API_TOKEN",True)
+            block+=osview("$secreto = Read-Host 'Token interno de LM Studio' -AsSecureString\\n$env:LM_STUDIO_API_TOKEN = [System.Net.NetworkCredential]::new('', $secreto).Password|read -s 'LM_STUDIO_API_TOKEN?Token interno de LM Studio: '\\nexport LM_STUDIO_API_TOKEN|read -r -s -p 'Token interno de LM Studio: ' LM_STUDIO_API_TOKEN\\necho\\nexport LM_STUDIO_API_TOKEN",True)
         if a.startswith('401'):block+=osview('PY aula.py renovar',True)
         block+='</details>'
     extras[key]=block
@@ -85,11 +89,13 @@ def body(lines):
             out+='<tr>'+''.join('<'+td+'>'+fmt(x)+'</'+td+'>' for x in s[1:].split('|'))+'</tr>'
             if head:out+='</thead><tbody>'
         elif tag=='ol':
-            if group!=tag:out+='<ol>'
+            if group!=tag:out+='<ol start="'+s.split(' ',1)[0]+'">'
             out+='<li>'+fmt(s.split(' ',1)[1])+'</li>'
         elif s.startswith('!'):out+=extras[s[1:]]
         elif s.startswith('>'):out+=osview(s[1:],True)
         elif s.startswith('%'):out+=osview(s[1:])
+        elif s.startswith('$'):out+=cmd(s[1:],'Ubuntu · Bash')
+        elif s.startswith(':bash admin-mac/'):out+=cmd(s[1:],'Solo macOS · Terminal')
         elif s.startswith(':'):out+=cmd(s[1:],'Ejemplo para leer' if s.startswith(':POST') else 'Para probar en el chat',not s.startswith(':POST'))
         elif s.startswith('### '):out+='<h3>'+fmt(s[4:])+'</h3>'
         elif s.startswith('## '):out+='<h2>'+fmt(s[3:])+'</h2>'
@@ -102,7 +108,7 @@ def body(lines):
         group=tag
     return out
 save('assets/logo.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1255dc" rx="8"/><path d="M5 11 16 6l11 5-11 5zm0 5 11 5 11-5M5 21l11 5 11-5" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>')
-page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css"><script defer src="assets/manual.js"></script></head><body>
+page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css?v=ubuntu1"><script defer src="assets/manual.js?v=ubuntu1"></script></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a><header><div class="top"><button id="menu" aria-label="Abrir itinerario" aria-expanded="false">'''+ico('menu')+'''</button><a class="brand" href="#intro">'''+ico('book')+'''Aula IA</a><span class="school">IES Ataulfo Argenta</span><nav><a href="#intro">Guía</a><a href="#glosario">Glosario</a><a href="#ayuda">Ayuda</a><button id="print" aria-label="Imprimir todo el manual" title="Imprimir todo el manual">'''+ico('printer')+'</button><a class="github" href="'+repo+'" target="_blank" rel="noopener">'+ico('code')+'''GitHub</a></nav></div></header>
 <div id="layout"><button id="shade" aria-label="Cerrar itinerario"></button><aside><div class="eyebrow">Itinerario</div><div class="count">Progreso del manual <b id="percent">0 %</b></div><progress id="progress" value="0" max="12" aria-label="Progreso"></progress><small id="state">0 de 12 capítulos</small><nav aria-label="Capítulos">'''
 for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
@@ -118,7 +124,7 @@ for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
     page+='</div></article>'
 page+='</main></div></body></html>'
 save('index.html',page)
-files=['aula.py','panel.py','ensayo.py','lanzador.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
+files=['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in files:
         p=root/'kit'/name

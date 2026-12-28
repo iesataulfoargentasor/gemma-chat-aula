@@ -1,4 +1,4 @@
-"""Gemma Aula. Python 3.11+ y Node.js 22+. Ejecutar con una cuenta personal normal."""
+"""Gemma Aula. Python 3.10+ y Node.js 22+. Ejecutar con una cuenta personal normal."""
 import os, sys, re, json, shutil, secrets, http.client, time, statistics, subprocess, tempfile
 from pathlib import Path
 from getpass import getpass

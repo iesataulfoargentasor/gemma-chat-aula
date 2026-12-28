@@ -6,7 +6,7 @@ Guía en español del IES Ataulfo Argenta. En doce capítulos montarás un chat 
 
 ## Para el alumnado
 
-Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). En el capítulo 2 elige Windows o macOS y descarga el kit. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.11 o posterior con Tk y Node.js 22 o posterior.
+Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). En el capítulo 2 elige Windows, macOS o [Ubuntu 22.04.5 LTS en un HP Victus](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar) y descarga el kit. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.10 o posterior con Tk y Node.js 22 o posterior.
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 
@@ -22,7 +22,7 @@ Si el aula no permite túneles, realiza los capítulos 1 a 8 y documenta qué ve
 
 ## Mantenimiento
 
-Edita `manual.txt`, `glosario.txt` y `ayuda.txt` para cambiar los contenidos. Las hojas de estilo y la lógica interactiva están en `docs/assets`. El código de la práctica reside en `kit`. Desde la raíz del repositorio ejecuta en macOS, o sustituye `python3` por `py -3` en Windows, las siguientes órdenes.
+Edita `manual.txt`, `glosario.txt` y `ayuda.txt` para cambiar los contenidos. Las hojas de estilo y la lógica interactiva están en `docs/assets`. El código de la práctica reside en `kit`. Desde la raíz del repositorio ejecuta en Ubuntu o macOS, o sustituye `python3` por `py -3` en Windows, las siguientes órdenes.
 
 ```sh
 python3 -B kit/ensayo.py

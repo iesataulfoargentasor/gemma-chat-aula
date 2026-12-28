@@ -2,9 +2,12 @@ GEMMA AULA · IES Ataulfo Argenta
 Guía completa en https://iesataulfoargentasor.github.io/gemma-chat-aula/
 
 Extrae la carpeta del ZIP. Usa una cuenta normal del equipo.
-Necesitas Python 3.11 o posterior con Tk y Node.js 22 o superior.
-En macOS usa python3. En Windows usa py -3 en lugar de python3.
+Necesitas Python 3.10 o posterior con Tk y Node.js 22 o superior.
+En Ubuntu y macOS usa python3. En Windows usa py -3 en lugar de python3.
 Ejecuta cada orden en la carpeta que contiene aula.py.
+
+En Ubuntu 22.04 ejecuta primero python3 ubuntu.py para revisar las herramientas y la GPU.
+Sigue la ruta https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar
 
 1. python3 ensayo.py
    Simula los modelos y prueba el aislamiento en una carpeta temporal.
