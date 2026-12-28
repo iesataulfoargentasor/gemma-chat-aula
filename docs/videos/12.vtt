@@ -1,136 +1,136 @@
 WEBVTT
 
-00:00:00.420 --> 00:00:03.905
+00:00:00.508 --> 00:00:03.886
 Hoy vais a demostrar por parejas que entendéis el sistema.
 
-00:00:04.055 --> 00:00:07.251
+00:00:04.521 --> 00:00:08.124
 Una persona mantendrá el servidor y la otra entrará como
 
-00:00:07.251 --> 00:00:09.607
+00:00:08.124 --> 00:00:09.691
 invitada con un token individual.
 
-00:00:09.877 --> 00:00:12.666
+00:00:10.318 --> 00:00:13.057
 Intercambiad los papeles cuando terminéis.
 
-00:00:12.816 --> 00:00:17.207
+00:00:13.668 --> 00:00:17.717
 No compartáis la clave personal del titular ni la credencial de ngrok.
 
-00:00:17.357 --> 00:00:20.993
+00:00:18.287 --> 00:00:21.646
 Si trabajas solo, utiliza dos perfiles de navegador.
 
-00:00:21.983 --> 00:00:25.224
+00:00:23.183 --> 00:00:26.485
 Dibuja el recorrido de una pregunta sin mirar el manual.
 
-00:00:25.374 --> 00:00:29.212
+00:00:27.118 --> 00:00:30.006
 Marca dónde se comprueba la identidad, dónde se ejecuta el
 
-00:00:29.212 --> 00:00:31.402
+00:00:30.006 --> 00:00:32.859
 modelo y dónde se guarda la conversación.
 
-00:00:31.672 --> 00:00:35.030
+00:00:33.529 --> 00:00:36.629
 Añade la dirección pública y la segunda interfaz.
 
-00:00:35.180 --> 00:00:38.286
+00:00:37.294 --> 00:00:39.985
 Explica qué parte viaja por internet y qué comunicación queda
 
-00:00:38.286 --> 00:00:40.058
+00:00:39.985 --> 00:00:41.847
 dentro del portátil.
 
-00:00:41.048 --> 00:00:45.474
+00:00:43.410 --> 00:00:47.561
 Ejecuta las comprobaciones del capítulo seis y anota los códigos.
 
-00:00:45.624 --> 00:00:48.566
+00:00:48.171 --> 00:00:50.967
 Repite la prueba con las dos cuentas y comprueba qué sucede
 
-00:00:48.566 --> 00:00:50.386
+00:00:50.967 --> 00:00:52.810
 al renovar y al revocar.
 
-00:00:50.656 --> 00:00:54.594
+00:00:53.371 --> 00:00:57.005
 Abre también la conversación del archivo de texto y la imagen.
 
-00:00:54.744 --> 00:00:57.324
+00:00:57.671 --> 00:01:00.184
 Explica cómo comprobaste la respuesta.
 
-00:00:57.474 --> 00:01:01.215
+00:01:00.826 --> 00:01:04.390
 Evita capturas donde se vean claves o información privada.
 
-00:01:02.205 --> 00:01:03.995
+00:01:05.938 --> 00:01:07.718
 Escribe una predicción.
 
-00:01:04.145 --> 00:01:07.885
+00:01:08.339 --> 00:01:11.174
 Con la página de GitHub abierta, detén el proceso del túnel
 
-00:01:07.885 --> 00:01:09.291
+00:01:11.174 --> 00:01:13.092
 y pide una respuesta.
 
-00:01:09.441 --> 00:01:11.242
+00:01:13.709 --> 00:01:15.490
 ¿Sigue visible la interfaz?
 
-00:01:11.512 --> 00:01:12.827
+00:01:16.118 --> 00:01:17.541
 ¿Llega la respuesta?
 
-00:01:13.097 --> 00:01:18.544
+00:01:18.173 --> 00:01:23.121
 Si trabajas en local, detén la pasarela y pregunta directamente en LM Studio.
 
-00:01:18.694 --> 00:01:20.937
+00:01:23.751 --> 00:01:26.008
 Anota qué parte sigue funcionando.
 
-00:01:21.087 --> 00:01:24.387
+00:01:26.653 --> 00:01:29.863
 Vuelve a iniciar el proceso y repite la misma prueba.
 
-00:01:25.377 --> 00:01:30.034
+00:01:31.388 --> 00:01:35.747
 Si algo falla, revisa primero si escucha el motor y luego la pasarela.
 
-00:01:30.184 --> 00:01:33.749
+00:01:36.357 --> 00:01:39.888
 Si ambos puertos están activos, confirma que los modelos
 
-00:01:33.749 --> 00:01:35.980
+00:01:39.888 --> 00:01:42.232
 responden con la prueba de la tercera línea.
 
-00:01:36.250 --> 00:01:39.120
+00:01:42.893 --> 00:01:45.795
 Por último, revisa el túnel y la red móvil.
 
-00:01:39.270 --> 00:01:44.125
+00:01:46.421 --> 00:01:50.875
 Describe qué observaste, qué cambiaste y cómo comprobaste la recuperación.
 
-00:01:44.275 --> 00:01:46.994
+00:01:51.503 --> 00:01:54.254
 Distingue las pruebas simuladas de las reales.
 
-00:01:47.984 --> 00:01:49.508
+00:01:55.844 --> 00:01:57.512
 Descarga la plantilla.
 
-00:01:49.658 --> 00:01:54.239
+00:01:58.162 --> 00:02:02.182
 Incluye hardware, modelo, contexto real, tres velocidades,
 
-00:01:54.239 --> 00:01:57.113
+00:02:02.182 --> 00:02:05.407
 mediana, espera inicial y valoración del español.
 
-00:01:57.383 --> 00:02:00.010
+00:02:06.058 --> 00:02:08.633
 Cada bloque de la rúbrica vale dos puntos.
 
-00:02:00.160 --> 00:02:02.855
+00:02:09.240 --> 00:02:11.786
 Justifica qué configuración elegirías.
 
-00:02:03.005 --> 00:02:07.884
+00:02:12.370 --> 00:02:17.039
 Si el centro no permitió el túnel, documenta el ensayo y el diagnóstico local.
 
-00:02:08.874 --> 00:02:12.499
+00:02:18.604 --> 00:02:22.513
 Antes de revocar las claves, elimina solo las conversaciones
 
-00:02:12.499 --> 00:02:14.577
+00:02:22.513 --> 00:02:24.280
 de prueba que no necesites conservar.
 
-00:02:14.727 --> 00:02:18.409
+00:02:24.830 --> 00:02:28.343
 Cierra las sesiones y desactiva los accesos temporales.
 
-00:02:18.679 --> 00:02:22.803
+00:02:28.966 --> 00:02:32.972
 Detén el túnel y retira el inicio automático si lo configuraste.
 
-00:02:22.953 --> 00:02:26.938
+00:02:33.625 --> 00:02:37.267
 Revisa por última vez que tu entrega no incluya secretos.
 
-00:02:27.088 --> 00:02:31.269
+00:02:37.872 --> 00:02:41.757
 Si sabes explicar por qué la web puede abrirse sin que Gemma responda,
 
-00:02:31.269 --> 00:02:33.092
+00:02:41.757 --> 00:02:43.568
 has completado la práctica.

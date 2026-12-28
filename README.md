@@ -6,7 +6,7 @@ Guía en español del IES Ataulfo Argenta. En doce capítulos montarás un chat 
 
 ## Videoclases
 
-[Las doce lecciones de Ubuntu 22.04.5](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#videos) tienen un índice de pasos, pausa opcional, transcripción y subtítulos en español. Las pantallas son recreaciones didácticas. Cada vídeo va después de los conceptos y antes del cuestionario. El índice de vídeos permite saltar directamente al reproductor. La narración se ha sintetizado en castellano de España con [Piper, voz femenina es_ES-sharvard-medium](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD). El modelo utiliza el corpus [Sharvard, LISTA Consortium](https://doi.org/10.7488/ds/133), distribuido bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+[Las doce lecciones de Ubuntu 22.04.5](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#videos) tienen un índice de pasos, pausa opcional, transcripción y subtítulos en español. Las pantallas son recreaciones didácticas. Cada vídeo va después de los conceptos y antes del cuestionario. El índice de vídeos permite saltar directamente al reproductor. La voz femenina sintética es Ximena Neural (`es-ES-XimenaNeural`), en castellano de España a velocidad normal. Cada paso se narra de forma continua para conservar las pausas naturales.
 
 Para ver una clase sin conexión, descarga el MP4 y el VTT con el mismo nombre base.
 

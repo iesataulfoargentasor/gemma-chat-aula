@@ -1,175 +1,175 @@
 WEBVTT
 
-00:00:00.420 --> 00:00:04.288
+00:00:00.508 --> 00:00:04.249
 Vamos a preparar el portátil sin cambiar el Python del sistema.
 
-00:00:04.438 --> 00:00:08.121
+00:00:04.911 --> 00:00:08.586
 Pulsa las teclas Control, Alt y T para abrir la terminal.
 
-00:00:08.391 --> 00:00:11.876
+00:00:09.218 --> 00:00:12.327
 Copia estas dos órdenes del manual, una cada vez.
 
-00:00:12.026 --> 00:00:16.167
+00:00:12.931 --> 00:00:16.582
 Si ves Ubuntu 22.04.5 y la arquitectura indicada,
 
-00:00:16.167 --> 00:00:22.176
+00:00:16.582 --> 00:00:22.325
 elige las descargas de Linux de sesenta y cuatro bits para procesadores Intel.
 
-00:00:23.166 --> 00:00:26.100
+00:00:23.829 --> 00:00:26.650
 Comprueba primero la memoria de trabajo y luego el espacio
 
-00:00:26.100 --> 00:00:29.612
+00:00:26.650 --> 00:00:29.864
 libre de la partición donde está tu carpeta personal.
 
-00:00:29.762 --> 00:00:32.063
+00:00:30.578 --> 00:00:33.106
 Las dos cantidades varían con el uso.
 
-00:00:32.333 --> 00:00:35.295
+00:00:33.713 --> 00:00:36.674
 La última orden busca las tarjetas gráficas.
 
-00:00:35.445 --> 00:00:39.732
+00:00:37.287 --> 00:00:41.654
 En el Victus deberías distinguir la integrada de Intel y la dedicada de NVIDIA.
 
-00:00:40.722 --> 00:00:42.802
+00:00:43.216 --> 00:00:45.466
 Ejecuta la orden que ves arriba.
 
-00:00:42.952 --> 00:00:47.146
+00:00:46.104 --> 00:00:49.941
 La primera cifra indica cuánta memoria de vídeo se está usando.
 
-00:00:47.296 --> 00:00:50.085
+00:00:50.567 --> 00:00:53.068
 La segunda indica el total de la gráfica.
 
-00:00:50.355 --> 00:00:53.749
+00:00:53.699 --> 00:00:56.887
 Si aparece un error, guarda el mensaje y consulta al docente
 
-00:00:53.749 --> 00:00:56.173
+00:00:56.887 --> 00:00:59.201
 en Controladores adicionales.
 
-00:00:56.323 --> 00:00:59.309
+00:00:59.827 --> 00:01:03.137
 Mientras se resuelve puedes continuar con la CPU.
 
-00:01:00.299 --> 00:01:02.848
+00:01:04.643 --> 00:01:07.402
 Desde el enlace del capítulo dos elige Linux,
 
-00:01:02.848 --> 00:01:07.326
+00:01:07.402 --> 00:01:11.645
 arquitectura equis sesenta y cuatro y el paquete de instalación de Debian.
 
-00:01:07.596 --> 00:01:09.908
+00:01:12.303 --> 00:01:14.469
 Ábrelo con Instalación de software.
 
-00:01:10.058 --> 00:01:12.719
+00:01:15.093 --> 00:01:17.581
 Si tienes permiso, pulsa Instalar.
 
-00:01:12.869 --> 00:01:17.051
+00:01:18.131 --> 00:01:21.894
 Busca LM Studio en Actividades y completa la bienvenida sin
 
-00:01:17.051 --> 00:01:18.642
+00:01:21.894 --> 00:01:23.630
 descargar todavía un modelo.
 
-00:01:19.632 --> 00:01:21.352
+00:01:25.179 --> 00:01:27.042
 Python prepara la práctica.
 
-00:01:21.502 --> 00:01:25.046
+00:01:27.677 --> 00:01:31.062
 Tk dibuja el panel con el que administrarás los usuarios.
 
-00:01:25.196 --> 00:01:28.031
+00:01:31.605 --> 00:01:34.576
 Comprueba la versión y ejecuta la segunda orden.
 
-00:01:28.301 --> 00:01:30.985
+00:01:35.210 --> 00:01:37.955
 Si se abre una ventana pequeña, ciérrala.
 
-00:01:31.135 --> 00:01:35.015
+00:01:38.610 --> 00:01:42.592
 Después comprueba Node, el programa que ejecutará la pasarela.
 
-00:01:35.165 --> 00:01:39.451
+00:01:43.243 --> 00:01:47.480
 Necesitamos una versión de soporte prolongado, veintidós o superior.
 
-00:01:40.441 --> 00:01:43.530
+00:01:48.992 --> 00:01:51.883
 Si falta la biblioteca gráfica o alguna utilidad,
 
-00:01:43.530 --> 00:01:47.061
+00:01:51.883 --> 00:01:55.126
 el profesor puede preparar el equipo con estas órdenes.
 
-00:01:47.211 --> 00:01:49.919
+00:01:55.756 --> 00:01:58.333
 La primera actualiza la lista de paquetes.
 
-00:01:50.189 --> 00:01:53.361
+00:01:58.900 --> 00:02:01.718
 La segunda instala las herramientas indicadas.
 
-00:01:53.511 --> 00:01:57.530
+00:02:02.345 --> 00:02:06.033
 Si no administras el equipo, salta este paso y pide ayuda.
 
-00:01:57.680 --> 00:02:00.457
+00:02:06.692 --> 00:02:09.396
 Nunca compartas una contraseña en el chat.
 
-00:02:01.447 --> 00:02:04.793
+00:02:10.895 --> 00:02:14.410
 Si Node ya cumple el requisito, puedes pasar al kit.
 
-00:02:04.943 --> 00:02:08.469
+00:02:14.991 --> 00:02:18.603
 Si no, abre el enlace a la versión veinticuatro del manual
 
-00:02:08.469 --> 00:02:11.459
+00:02:18.603 --> 00:02:21.596
 y descarga el archivo para Linux que indica la pantalla.
 
-00:02:11.729 --> 00:02:12.625
+00:02:22.260 --> 00:02:23.349
 Extráelo.
 
-00:02:12.775 --> 00:02:16.422
+00:02:24.017 --> 00:02:27.160
 Mueve la carpeta que contiene estas tres subcarpetas a tu
 
-00:02:16.422 --> 00:02:19.859
+00:02:27.160 --> 00:02:30.412
 carpeta personal y llámala exactamente como ves arriba.
 
-00:02:20.849 --> 00:02:24.369
+00:02:31.977 --> 00:02:35.412
 La primera orden indica a la terminal dónde buscar Node.
 
-00:02:24.519 --> 00:02:27.262
+00:02:36.016 --> 00:02:38.634
 La segunda muestra qué copia se utilizará.
 
-00:02:27.412 --> 00:02:29.817
+00:02:39.251 --> 00:02:41.568
 Tu nombre de usuario será diferente.
 
-00:02:30.087 --> 00:02:33.121
+00:02:42.207 --> 00:02:45.308
 Si aparece otra versión, comprueba que la carpeta no esté
 
-00:02:33.121 --> 00:02:34.873
+00:02:45.308 --> 00:02:47.154
 duplicada al descomprimir.
 
-00:02:35.023 --> 00:02:37.869
+00:02:47.766 --> 00:02:50.608
 Repite la primera orden al abrir otra terminal.
 
-00:02:38.859 --> 00:02:42.479
+00:02:52.189 --> 00:02:55.694
 Descarga el kit del manual, elige Extraer aquí y mueve la
 
-00:02:42.479 --> 00:02:45.143
+00:02:55.694 --> 00:02:58.233
 carpeta de la práctica a tu espacio personal.
 
-00:02:45.293 --> 00:02:48.348
+00:02:58.855 --> 00:03:01.557
 Ábrela y comprueba que ves estos archivos.
 
-00:02:48.618 --> 00:02:52.533
+00:03:02.157 --> 00:03:06.145
 Pulsa con el botón derecho en un espacio vacío y abre una terminal.
 
-00:02:52.683 --> 00:02:56.935
+00:03:06.756 --> 00:03:11.195
 Si usas tu copia personal de Node, recuerda preparar de nuevo su ruta.
 
-00:02:57.925 --> 00:03:00.923
+00:03:12.732 --> 00:03:15.631
 Comprueba la ubicación y el listado de archivos.
 
-00:03:01.073 --> 00:03:03.362
+00:03:16.253 --> 00:03:18.619
 Ejecuta el diagnóstico de Ubuntu.
 
-00:03:03.512 --> 00:03:07.265
+00:03:19.142 --> 00:03:22.782
 Comprueba que se han detectado Python y Node y revisa la
 
-00:03:07.265 --> 00:03:08.820
+00:03:22.782 --> 00:03:24.032
 información de la gráfica.
 
-00:03:09.090 --> 00:03:10.880
+00:03:24.672 --> 00:03:26.592
 Lanza después el ensayo.
 
-00:03:11.030 --> 00:03:14.353
+00:03:27.239 --> 00:03:30.512
 Simula el modelo y dos usuarios sin publicar nada.
 
-00:03:14.503 --> 00:03:19.590
+00:03:31.136 --> 00:03:35.670
 Si llega al cuarto control y lees ensayo superado, ya puedes instalar Gemma.
