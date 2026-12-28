@@ -11,10 +11,8 @@ function selectOS(os){
 }
 const supported=['win','mac','ubuntu'];
 const chosen=new URLSearchParams(location.search).get('sistema');
-const detected=/Mac|iPhone|iPad/.test(navigator.platform)?'mac':
-  (/Linux/.test(navigator.platform)&&!/Android|CrOS/.test(navigator.userAgent)?'ubuntu':'win');
 if(supported.includes(chosen)){progress.os=chosen;persist()}
-selectOS(supported.includes(progress.os)?progress.os:detected);
+selectOS(supported.includes(progress.os)?progress.os:'ubuntu');
 all('[data-system]').forEach(b=>b.onclick=()=>{progress.os=b.dataset.system;selectOS(progress.os);persist();
  if(new URLSearchParams(location.search).has('sistema')){
   const url=new URL(location.href);url.searchParams.set('sistema',progress.os);history.replaceState(null,'',url)

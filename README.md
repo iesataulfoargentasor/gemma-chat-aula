@@ -6,7 +6,7 @@ Guía en español del IES Ataulfo Argenta. En doce capítulos montarás un chat 
 
 ## Para el alumnado
 
-Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). En el capítulo 2 elige Windows, macOS o [Ubuntu 22.04.5 LTS en un HP Victus](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar) y descarga el kit. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.10 o posterior con Tk y Node.js 22 o posterior.
+Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). La guía empieza con [Ubuntu 22.04.5 LTS](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar). En el capítulo 2 puedes seleccionar Windows 11 o macOS y descargar el kit. El navegador recuerda tu elección. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.10 o posterior con Tk y Node.js 22 o posterior.
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 
