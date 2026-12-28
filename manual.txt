@@ -79,12 +79,21 @@ $lsb_release -ds\nuname -m\nlscpu | grep -i 'Intel(R) Core'\nfree -h\ndf -h "$HO
 |`Memory-Usage` en `nvidia-smi`|La primera cifra indica memoria de vídeo ocupada y la segunda, el total. Por ejemplo, 6144 MiB equivalen a 6 GiB.
 ~Si falla `nvidia-smi`, anota el error. Pide al docente que revise **Software y actualizaciones → Controladores adicionales** y el controlador NVIDIA recomendado por Ubuntu. Si se cambia, reinicia y repite la prueba. Puedes avanzar con la CPU. Mantén activas las protecciones de arranque del portátil.
 !fin
-### 2 · Instala tres herramientas
+### 2 · Prepara las herramientas
 1 [LM Studio](https://lmstudio.ai/download) descarga y ejecuta la IA. Instala la versión para tu sistema, ábrela y completa la bienvenida. Puedes omitir la descarga automática de otro modelo.
 2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.10 o posterior con Tk.
 3 [Node.js](https://nodejs.org/en/download) ejecuta la pasarela que atiende al navegador. Descarga una versión LTS de la serie 22 o superior. Cierra y vuelve a abrir la terminal después de instalar.
 !win
-### Instalación en Windows 11
+### Instalación automática en el aula
+1 Con permiso del docente, descarga el kit. En el Explorador elige **Extraer todo** y abre la carpeta `gemma-aula` en tu cuenta habitual. Necesitas Internet.
+!descargawin
+2 Haz doble clic en **Instalar-Windows.cmd**. Lee qué programas faltan. Si aceptas las condiciones, pulsa **S**. Windows puede pedir autorización para instalar. Deja que termine y revisa el resultado antes de cerrar.
+3 El instalador usa [WinGet](https://learn.microsoft.com/es-es/windows/package-manager/winget/) para Python con Tk, Node.js LTS y LM Studio. También instala el agente ngrok desde Microsoft Store. No solicita tokens ni inicia el túnel. Al terminar ejecuta el diagnóstico con `--equipo`.
+4 Si termina bien, abre LM Studio desde Inicio y completa la bienvenida. Salta al paso 3 de este capítulo con tu carpeta ya extraída. El vídeo explica también la ruta manual. No reinstales las herramientas que ya tienes.
++Para ver qué falta sin instalar, escribe `powershell` en la barra de dirección de la carpeta, pulsa Intro y ejecuta la siguiente orden.
+^.\Instalar-Windows.cmd --plan
+~Si falta WinGet, actualiza **Instalador de aplicaciones** en Microsoft Store. Si el centro restringe las instalaciones, avisa al docente. Si algún programa falla, abre una consola nueva y repite. Revisa el capítulo 9 para ngrok y el 3 para los modelos. El instalador deja los controladores como están.
+### Alternativa manual en Windows 11
 1 Descarga el instalador de **LM Studio para Windows x64** para el equipo Intel de referencia. Si tienes permiso, sigue el asistente y abre LM Studio desde Inicio.
 2 Instala una versión estable de [Python para Windows](https://www.python.org/downloads/windows/). Incluye Tcl/Tk y el lanzador si se ofrecen. Vuelve a abrir PowerShell y comprueba que la segunda orden abre una ventana pequeña. Ciérrala para continuar.
 ^py -3 --version\npy -3 -m tkinter
@@ -103,7 +112,18 @@ Comprueba la ruta en **Source** y una versión LTS 22 o superior. Si sale una an
 Debes obtener dos rutas y una versión LTS de Node.js 22 o superior. Si falta una ruta, revisa la instalación antes de avanzar.
 !fin
 !ubuntu
-### Instalación en Ubuntu, paso a paso
+### Instalación automática en el aula
+1 Con permiso del docente, descarga el kit. En Archivos elige **Extraer aquí** y abre la carpeta `gemma-aula` desde tu cuenta habitual. Necesitas Internet.
+!descargaubuntu
+2 Haz clic derecho en un espacio vacío y elige **Abrir en una terminal**. Puedes consultar primero qué falta sin hacer cambios.
+$bash Instalar-Ubuntu.sh --plan
+3 Ejecuta la orden siguiente sin anteponer `sudo`. Lee el resumen y confirma con **S** si aceptas las condiciones. Cuando el sistema pida autorización, se necesita la contraseña de la cuenta actual con permisos de administración. Si no los tienes, pide ayuda al docente. No verás caracteres al escribir.
+$bash Instalar-Ubuntu.sh
+4 El instalador usa APT para las utilidades y Python con Tk. Comprueba las descargas de LM Studio, ngrok y Node.js antes de instalarlas. Si necesitas Node.js, usa `~/node-aula` y añade su ruta en `~/.bashrc` para las próximas terminales. Termina con el diagnóstico `--equipo`.
+5 Si termina bien, abre LM Studio desde Actividades y completa la bienvenida. Salta al paso 3 de este capítulo con la carpeta ya extraída. Abre otra terminal. El vídeo explica también la ruta manual.
++La instalación automática detecta LM Studio instalado como paquete. Si solo tienes una AppImage fuera de la ruta de programas, usa la alternativa manual para evitar una segunda copia. El instalador deja los controladores y los modelos para su revisión en clase. No pide tokens ni abre el túnel.
+~Si falla una descarga, revisa la conexión y repite. Si falla la huella, detente y avisa al docente. La huella comprueba que el fichero descargado coincide con el previsto.
+### Alternativa manual en Ubuntu
 **LM Studio.** Abre [la descarga para Linux](https://lmstudio.ai/download?os=linux). Elige x64 y el paquete **.deb**. Ábrelo con Instalación de software y pulsa **Instalar** si tienes permiso. Busca LM Studio en Actividades y completa la bienvenida. Si el aula ya lo tiene, basta con abrirlo.
 Si utilizas la **AppImage** oficial, guárdala en tu carpeta personal. En Archivos abre **Propiedades → Permisos** del archivo, permite ejecutarlo como programa y ábrelo. Si pide `libfuse.so.2`, consulta Ayuda. Nunca abras LM Studio con sudo.
 **Python y Tk.** Usa el Python 3.10 que proporciona Ubuntu 22.04. Tk permite abrir las ventanas del administrador. Comprueba qué tienes instalado.
@@ -117,8 +137,9 @@ $sudo apt update\nsudo apt install python3 python3-tk curl pciutils iproute2
 $export PATH="$HOME/node-aula/bin:$PATH"\ncommand -v node\nnode --version
 Debes ver la ruta que termina en `node-aula/bin/node` y una versión `v24.x.x`. Si aparece otra, revisa que no hayas dejado dos carpetas anidadas al extraer.
 !fin
-### 3 · Descarga y descomprime el kit
+### 3 · Abre el kit y comprueba las versiones
 !download
+Si ya has usado el instalador, conserva la carpeta extraída y sigue con la apertura de una terminal nueva. Si elegiste la instalación manual, descarga y extrae el kit ahora.
 %En el Explorador pulsa con el botón derecho en el ZIP y elige **Extraer todo**.|En Finder haz doble clic en el archivo ZIP para descomprimirlo.|En Archivos haz clic derecho en el ZIP y elige **Extraer aquí**.
 Mueve la carpeta `gemma-aula` a tu carpeta personal. Evita carpetas públicas, compartidas o sincronizadas. Abre la carpeta que contiene `aula.py`, `panel.py`, `ensayo.py` y `motor`. No trabajes dentro del ZIP.
 %En el Explorador entra en esa carpeta. Haz clic en la barra de dirección, escribe `powershell` y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Ejecuta las órdenes de una en una.|Abre Spotlight con **Comando + Espacio**, escribe Terminal y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Escribe `cd` y un espacio, arrastra la carpeta que contiene `aula.py` a la ventana y pulsa Intro. La orden `cd` cambia la carpeta de trabajo. Ejecuta las órdenes de una en una.|En Archivos, abre la carpeta que contiene `aula.py`. Haz clic derecho en un espacio vacío y elige **Abrir en una terminal**. Si usas la copia personal de Node, ejecuta `export PATH="$HOME/node-aula/bin:$PATH"` en esta terminal.
@@ -370,12 +391,12 @@ Hasta aquí todo ha funcionado en un solo equipo. Para llegar desde Internet usa
 !keys
 ### 1 · Prepara tu cuenta
 1 Completa antes los controles locales de `probar` y el ensayo de separación de perfiles. Esta fase es opcional si la red del centro no permite publicar servicios. Usa únicamente cuentas autorizadas.
-2 Crea tu cuenta en [ngrok](https://dashboard.ngrok.com/signup) e instala el agente oficial siguiendo [la guía para tu sistema](https://ngrok.com/download). Abre una terminal nueva en la carpeta del kit y ejecuta `ngrok version`. Debe aparecer una versión 3 del agente.
+2 Crea tu cuenta en [ngrok](https://dashboard.ngrok.com/signup) y, si todavía falta el agente, instálalo siguiendo [la guía para tu sistema](https://ngrok.com/download). Abre una terminal nueva en la carpeta del kit y ejecuta `ngrok version`. Debe aparecer una versión 3 del agente.
 3 En el panel abre [Domains](https://dashboard.ngrok.com/domains) y localiza tu **dev domain**. El plan gratuito incluye un dominio de desarrollo asignado. Copia el nombre exacto de tu cuenta. No necesitas comprar un dominio. Hay cuotas y pueden cambiar.
 4 En [Your Authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) localiza la credencial del agente. No la pegues en la web de Gemma ni en una orden que quede registrada. El kit la solicitará con la entrada oculta.
 !win
 ### Instala el agente de ngrok en Windows
-Desde [ngrok para Windows](https://ngrok.com/download/windows) abre **Microsoft Store** e instala el agente si tienes permiso. Abre una nueva ventana de PowerShell en la carpeta del kit.
+Desde [ngrok para Windows](https://ngrok.com/download/windows) abre **Microsoft Store** e instala el agente solo si falta y tienes permiso. Abre una nueva ventana de PowerShell en la carpeta del kit.
 ^Get-Command ngrok\nngrok version
 Comprueba la ruta y la versión 3. Si la tienda está bloqueada, consulta al docente o continúa en local. El kit te pedirá la credencial en el paso de vinculación.
 !fin

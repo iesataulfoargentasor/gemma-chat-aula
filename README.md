@@ -18,6 +18,21 @@ Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 
+## Instalación automática en los portátiles del aula
+
+Descarga y extrae el ZIP completo en la cuenta que utilizará la práctica. Abre una terminal en la carpeta que contiene `aula.py`. Usa una sesión gráfica normal, conexión a Internet y autorización para instalar programas.
+
+| Sistema x64 | Consultar sin instalar | Instalar y comprobar |
+| --- | --- | --- |
+| [Windows 11](docs/gemma-aula-win.zip) | `.\Instalar-Windows.cmd --plan` | `.\Instalar-Windows.cmd` o doble clic |
+| [Ubuntu 22.04.5](docs/gemma-aula-ubuntu.zip) | `bash Instalar-Ubuntu.sh --plan` | `bash Instalar-Ubuntu.sh` |
+
+Confirma con S. Para repetir en puestos autorizados, `--si` confirma los acuerdos y la instalación sin la pregunta inicial. Se mantienen los permisos de Windows y las peticiones de sudo. El instalador devuelve 0 si se completa el diagnóstico de equipo, 1 si falla y 2 por cancelación o argumentos incorrectos. Un fallo del sistema puede devolver su propio código.
+
+- Windows usa WinGet con los identificadores `Python.Python.3.14`, `OpenJS.NodeJS.LTS`, `ElementLabs.LMStudio` y la [ficha oficial de ngrok](https://apps.microsoft.com/detail/9mvs1j51gmk6) en Microsoft Store. Si el centro restringe estas fuentes, consulta los capítulos 2 y 9.
+- Ubuntu usa APT con los repositorios configurados y paquetes oficiales x64 de [LM Studio](https://lmstudio.ai/download?os=linux) y [ngrok](https://ngrok.com/download/linux). Si falta Node.js 22 o superior, activa una copia personal compatible o instala [Node.js 24 LTS](https://nodejs.org/dist/v24.24.0/) en `~/node-aula` y añade una línea identificada en `~/.bashrc`. Para actualizar los paquetes fijados, verifica las nuevas huellas oficiales antes de cambiar las URL y las sumas del script.
+- Cierra la consola anterior y completa la bienvenida de LM Studio. El aviso sobre `lms` puede aparecer antes de ese primer inicio. Repite el diagnóstico si hace falta. Los controladores, modelos, cuentas y tokens se revisan aparte. El instalador no publica el equipo.
+
 ## Diagnóstico en el aula
 
 Extrae el kit completo y abre la consola de tu sistema en la carpeta `gemma-aula`. Con Python 3.10 o posterior y Node.js LTS 22 o superior podrás hacer el ensayo local. Elige un código de puesto sin datos personales.

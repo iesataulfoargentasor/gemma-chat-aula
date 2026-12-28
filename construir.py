@@ -42,15 +42,17 @@ def osview(s,commands=False):
 platforms={'ubuntu':'Ubuntu 22.04.5','win':'Windows 11','mac':'macOS'}
 def media_dir(os):
     return 'videos/' if os=='ubuntu' else 'videos/'+os+'/'
-def downloads(file,ext,label):
-    return ''.join(f'<a class="btn" data-os="{os}" href="{file}-{os}.{ext}" download>{ico("download")}{label} · {name}</a>' for os,name in platforms.items())
+def downloads(file,ext,label,only=None):
+    return ''.join(f'<a class="btn" data-os="{os}" href="{file}-{os}.{ext}" download>{ico("download")}{label} · {name}</a>' for os,name in platforms.items() if not only or only==os)
 kit=downloads('gemma-aula','zip','Descargar kit')
 osbuttons='<div class="switch system"><button data-system="ubuntu">Ubuntu 22.04.5</button><button data-system="win">Windows 11</button><button data-system="mac">macOS</button></div>'
 flow='''<div class="trip"><div class="switch"><button data-trip="normal" aria-pressed="true">Desde Internet</button><button data-trip="local">En local</button><button data-trip="bad">Sin token</button></div><div class="stops">'''
 for i,(k,t,u) in enumerate([('pc','Navegador','Escribes tu pregunta'),('cloud','ngrok','Transporta por HTTPS'),('lock','Pasarela','Comprueba tu token'),('chip','LM Studio','Ejecuta Gemma'),('chat','Respuesta','La lees en el chat')]):
     flow+=f'<button data-stop="{i}"><em>{i+1}</em>{ico(k)}<b>{t}</b><small>{u}</small></button>'
 flow+='</div><div id="route" aria-live="polite">Pulsa cada etapa para ver su función.</div></div>'
-extras={'hero':'''<div class="cover"><div><div class="eyebrow">Laboratorio guiado</div><h1>Tu propio chat<br>con IA local</h1><p>Construye Gemma Chat paso a paso. Ejecuta la IA en tu ordenador y úsala desde el móvil con tu propia clave.</p><div class="buttons"><a class="btn primary" href="#preparar">Empezar '''+ico('go')+'</a>'+kit+'''</div></div><img src="assets/portada.jpg" width="1120" height="840" alt="Un portátil y un móvil conectados a un servidor protegido"></div>''',
+extras={'descargawin':downloads('gemma-aula','zip','Descargar kit','win'),
+'descargaubuntu':downloads('gemma-aula','zip','Descargar kit','ubuntu'),
+'hero':'''<div class="cover"><div><div class="eyebrow">Laboratorio guiado</div><h1>Tu propio chat<br>con IA local</h1><p>Construye Gemma Chat paso a paso. Ejecuta la IA en tu ordenador y úsala desde el móvil con tu propia clave.</p><div class="buttons"><a class="btn primary" href="#preparar">Empezar '''+ico('go')+'</a>'+kit+'''</div></div><img src="assets/portada.jpg" width="1120" height="840" alt="Un portátil y un móvil conectados a un servidor protegido"></div>''',
 'ubuntu':'<section data-os="ubuntu" class="ubuntu"><strong class="osmark">Ubuntu 22.04.5 · HP Victus</strong>',
 'fin':'</section>',
 'memoriaGPU':lanes([('pc','Intel integrada','Escritorio y pantalla'),('image','Interfaz de LM Studio','Ventana del chat')],[('chip','Core i7','32 GiB de RAM'),('code','llama.cpp con CUDA','Reparte las capas'),('chip','RTX 3060 Mobile','VRAM dedicada')]),
@@ -187,8 +189,9 @@ for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
 page+=indice_videos()+'</main></div></body></html>'
 save('index.html',page)
 diagnostics={'win':'Comprobar-Windows.cmd','ubuntu':'Comprobar-Ubuntu.sh'}
+installers={'win':'Instalar-Windows.cmd','ubuntu':'Instalar-Ubuntu.sh'}
 support=['comprobar.py','muestra-prueba.jpg']
-files=support+list(diagnostics.values())+['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
+files=list(installers.values())+support+list(diagnostics.values())+['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in files:
         p=root/'kit'/name
@@ -199,7 +202,7 @@ with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
         if name.endswith('.cmd'):
             data=data.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
         info=zipfile.ZipInfo('gemma-aula/'+name)
-        if name==diagnostics['ubuntu']:info.external_attr=0o100755<<16
+        if name in (diagnostics['ubuntu'],installers['ubuntu']):info.external_attr=0o100755<<16
         info.compress_type=zipfile.ZIP_DEFLATED
         z.writestr(info,data)
 save('SHA256.txt',hashlib.sha256((docs/'gemma-aula.zip').read_bytes()).hexdigest()+'  gemma-aula.zip\n')
@@ -213,6 +216,7 @@ for os,name in platforms.items():
     with zipfile.ZipFile(docs/'gemma-aula.zip') as common, zipfile.ZipFile(out,'w') as bundle:
         for info in common.infolist():
             file=info.filename.split('/',1)[1]
+            if file in installers.values() and installers.get(os)!=file:continue
             if file in diagnostics.values() and diagnostics.get(os)!=file:continue
             if file in support and os not in diagnostics:continue
             if file in skip or (os!='mac' and file.startswith('admin-mac/')):continue
@@ -223,6 +227,19 @@ for os,name in platforms.items():
                 if os=='ubuntu':text=text.replace('1. python3 ensayo.py','Primero ejecuta python3 ubuntu.py para revisar las herramientas y la GPU.\n1. python3 ensayo.py')
                 if os!='mac':text='\n'.join(line for line in text.split('\n') if 'Apple Silicon' not in line)
                 if os=='win':text=text.replace('python3 ','py -3 ')
+                if os in installers:
+                    install=('bash ' if os=='ubuntu' else '.\\')+installers[os]
+                    intro=f"""INSTALACIÓN AUTOMÁTICA · Capítulo 2
+Usa una cuenta normal con permiso del docente e Internet.
+Para consultar los cambios sin instalar, ejecuta {install} --plan
+Para instalar, ejecuta {install} y confirma con S.
+Se revisan Python con Tk, Node.js, LM Studio y ngrok. Al terminar,
+consulta el diagnóstico de Gemma-Informes y abre otra terminal.
+Abre LM Studio y completa la bienvenida antes del capítulo 3.
+No instala controladores ni modelos. No pide tokens ni publica el servicio.
+
+"""
+                    text=text.replace('Necesitas Python',intro+'Necesitas Python',1)
                 if os in diagnostics:
                     cmd='bash Comprobar-Ubuntu.sh' if os=='ubuntu' else r'.\Comprobar-Windows.cmd'
                     text+="""\nCOMPROBAR EL PORTÁTIL · Ejecuta en la carpeta extraída. Usa una cuenta normal.
