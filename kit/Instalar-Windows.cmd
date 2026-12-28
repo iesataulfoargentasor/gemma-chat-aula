@@ -8,8 +8,8 @@ set "PYLAUNCHER_ALWAYS_INSTALL="
 set "aula_push="
 set "modo=%~1"
 if not "%~2"=="" goto uso
-if not "%modo%"=="" if /i not "%modo%"=="--plan" if /i not "%modo%"=="--si" goto uso
-for %%F in (Comprobar-Windows.cmd comprobar.py ensayo.py aula.py motor\pasarela.mjs) do if not exist "%~dp0%%F" (
+if not "%modo%"=="" if /i not "%modo%"=="--plan" if /i not "%modo%"=="--si" if /i not "%modo%"=="--solo-herramientas" goto uso
+for %%F in (Comprobar-Windows.cmd comprobar.py modelos.py ensayo.py aula.py motor\pasarela.mjs) do if not exist "%~dp0%%F" (
   echo [FALLO] Extrae todo el ZIP antes de instalar.
   goto fin
 )
@@ -22,23 +22,29 @@ if errorlevel 1 (
   goto fin
 )
 echo Gemma Aula - Preparacion de Windows 11
-echo No se descargan modelos ni se crean cuentas, tokens o tuneles.
+if /i not "%modo%"=="--solo-herramientas" (
+  echo Gemma 3 4B y Gemma 4 26B QAT con vision, hasta 18,85 GB. Reutiliza copias compatibles.
+  echo https://ai.google.dev/gemma/terms - Motor llama.cpp y servidor solo en 127.0.0.1:8080.
+  echo Se alternaran los Gemma inactivos en memoria. Termina tus consultas antes de continuar.
+)
+echo Sin tokens, tuneles ni cambios de controlador.
 call :detectar
 if /i "%modo%"=="--plan" (
   set "rc=0"
   goto fin
 )
-if "%python%%node%%lm%%ngrok%"=="0000" goto comprobar
+if "%python%%node%%lm%%ngrok%"=="0000" goto confirmar
 winget.exe --version
 if errorlevel 1 (
   echo [FALLO] Instala o actualiza Instalador de aplicaciones desde Microsoft Store.
   echo Abre otra terminal y repite. Si el centro lo bloquea, consulta el capitulo 2.
   goto fin
 )
+:confirmar
 if /i not "%modo%"=="--si" (
   echo Se usaran WinGet y Microsoft Store. Revisa las condiciones de cada programa.
   echo Microsoft Store puede solicitar la region del equipo.
-  choice /C SN /N /M "Tienes permiso y aceptas la instalacion y los acuerdos de los paquetes y sus fuentes? [S/N] "
+  choice /C SN /N /M "Tienes permiso y aceptas las condiciones de los programas, modelos y fuentes indicados? [S/N] "
   if errorlevel 2 goto cancelar
   if not errorlevel 1 goto cancelar
 )
@@ -65,8 +71,22 @@ if "%python%"=="1" (
 )
 call "%~dp0Comprobar-Windows.cmd" --equipo
 if errorlevel 1 goto revisar
-if not "%python%%node%%lm%%ngrok%"=="0000" goto revisar
-echo Preparacion terminada. Abre otra consola y completa la bienvenida de LM Studio.
+if not "%python%%node%%lm%"=="000" goto revisar
+if /i "%modo%"=="--solo-herramientas" goto listo
+py.exe -3 -E -s -c "import sys;sys.exit(sys.version_info < (3,10))" >nul 2>&1
+if errorlevel 1 goto python_directo
+py.exe -3 -E -s -B -X utf8 "%~dp0modelos.py" preparar
+goto resultado
+:python_directo
+python.exe -E -s -B -X utf8 "%~dp0modelos.py" preparar
+:resultado
+if not "%errorlevel%"=="0" (
+  echo [FALLO] Revisa la fase de modelos. Puedes repetirla con py -3 modelos.py preparar.
+  goto fin
+)
+:listo
+if "%ngrok%"=="1" goto revisar
+echo Preparacion terminada. Abre otra consola para continuar.
 echo Revisa los avisos de Gemma-Informes y continua en el capitulo 3.
 set "rc=0"
 goto fin
@@ -109,7 +129,7 @@ echo Instalacion cancelada.
 set "rc=2"
 goto fin
 :uso
-echo Uso: Instalar-Windows.cmd [--plan o --si]
+echo Uso: Instalar-Windows.cmd [--plan o --si o --solo-herramientas]
 set "rc=2"
 :fin
 if defined aula_push popd

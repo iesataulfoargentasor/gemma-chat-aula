@@ -16,6 +16,7 @@ class Kits(unittest.TestCase):
         for osname, file in [('win','Instalar-Windows.cmd'), ('ubuntu','Instalar-Ubuntu.sh'), ('mac',None)]:
             with zipfile.ZipFile(ROOT/'docs'/f'gemma-aula-{osname}.zip') as z:
                 self.assertEqual([Path(n).name for n in z.namelist() if '/Instalar-' in n], [file] if file else [])
+                self.assertEqual('gemma-aula/modelos.py' in z.namelist(), bool(file))
                 if not file:
                     continue
                 path = 'gemma-aula/'+file
@@ -32,6 +33,8 @@ class Kits(unittest.TestCase):
         labels = set(re.findall(r'^:(\w+)',src,re.M))
         for target in re.findall(r'(?:goto |call :)(\w+)',src):
             self.assertIn(target,labels)
+        self.assertIn('modelos.py" preparar',src)
+        self.assertIn('--solo-herramientas',src)
         self.assertIn('Comprobar-Windows.cmd" --equipo',src)
         self.assertIn('install --id %1 --source %2 --exact',src)
         self.assertLess(src.index('=="--plan" ('),src.index('call :instalar'))
@@ -45,7 +48,7 @@ class Ubuntu(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         home = self.home = Path(tmp.name)
         (home/'motor').mkdir()
-        for name in ['aula.py','ensayo.py','comprobar.py']:
+        for name in ['aula.py','ensayo.py','comprobar.py','modelos.py']:
             (home/name).touch()
         (home/'Comprobar-Ubuntu.sh').write_text('echo "$@" >> "$HOME/diagnostico"\nexit "$DIAG"\n')
         # Sustituir únicamente la identificación de plataforma y los comandos externos.
@@ -57,6 +60,7 @@ class Ubuntu(unittest.TestCase):
         for prog in ['bash','dirname','grep','mktemp','chmod','rm']:
             (home/prog).symlink_to(shutil.which(prog))
         mocks = {
+            'python3':'echo "$*" >> "$HOME/modelos"',
             'id':'echo 1000', 'uname':'echo x86_64',
             'dpkg-query':'if [[ -f $HOME/listo ]]; then echo "install ok installed"; fi',
             'sudo':'echo "$@" >> "$HOME/apt"; if [[ $* == *lm-studio.deb* ]]; then : > "$HOME/listo"; fi',
@@ -76,15 +80,20 @@ class Ubuntu(unittest.TestCase):
     def ejecutar(self, flag='--si', rc=0, bad=0, diag=0):
         proc = subprocess.run(['bash','instalar',flag],cwd=self.home,env={
             'PATH':str(self.home),'HOME':str(self.home),'BAD':str(bad),'DIAG':str(diag)
-        },capture_output=True, input='n\n',text=True,timeout=10)
+        },capture_output=True, input='s\n' if flag=='--solo-herramientas' else 'n\n',text=True,timeout=10)
         self.assertEqual(proc.returncode,rc,proc.stdout+proc.stderr)
         return proc.stdout+proc.stderr
 
     def test_plan_y_cancelacion(self):
         self.assertIn('[INSTALAR]',self.ejecutar('--plan'))
         self.ejecutar('',2)
-        for f in ('red','apt','.bashrc','diagnostico'):
+        for f in ('red','apt','.bashrc','diagnostico','modelos'):
             self.assertFalse((self.home/f).exists())
+
+    def test_solo_herramientas(self):
+        self.ejecutar('--solo-herramientas')
+        self.assertTrue((self.home/'diagnostico').exists())
+        self.assertFalse((self.home/'modelos').exists())
 
     def test_huella(self):
         self.assertIn('Huella incorrecta',self.ejecutar(bad=1,rc=1))
@@ -100,7 +109,9 @@ class Ubuntu(unittest.TestCase):
         self.assertEqual(len((self.home/'red').read_text().splitlines()),3)
         self.assertEqual((self.home/'.bashrc').read_text().count('Gemma Aula'),1)
         self.assertEqual((self.home/'diagnostico').read_text().splitlines(),['--equipo']*2)
+        self.assertEqual((self.home/'modelos').read_text().count('modelos.py preparar'),2)
         self.ejecutar(rc=1,diag=1)
+        self.assertEqual((self.home/'modelos').read_text().count('modelos.py preparar'),2)
 
     def test_conservar_directorio(self):
         (self.home/'node-aula').mkdir()

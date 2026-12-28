@@ -190,7 +190,7 @@ page+=indice_videos()+'</main></div></body></html>'
 save('index.html',page)
 diagnostics={'win':'Comprobar-Windows.cmd','ubuntu':'Comprobar-Ubuntu.sh'}
 installers={'win':'Instalar-Windows.cmd','ubuntu':'Instalar-Ubuntu.sh'}
-support=['comprobar.py','muestra-prueba.jpg']
+support=['modelos.py','comprobar.py','muestra-prueba.jpg']
 files=list(installers.values())+support+list(diagnostics.values())+['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in files:
@@ -233,10 +233,18 @@ for os,name in platforms.items():
 Usa una cuenta normal con permiso del docente e Internet.
 Para consultar los cambios sin instalar, ejecuta {install} --plan
 Para instalar, ejecuta {install} y confirma con S.
-Se revisan Python con Tk, Node.js, LM Studio y ngrok. Al terminar,
-consulta el diagnóstico de Gemma-Informes y abre otra terminal.
-Abre LM Studio y completa la bienvenida antes del capítulo 3.
-No instala controladores ni modelos. No pide tokens ni publica el servicio.
+Se revisan Python con Tk, Node.js, LM Studio y ngrok. Completa la bienvenida
+de LM Studio si aparece. Omite las descargas sugeridas por la aplicación.
+Se descargan ambos Gemma QAT con visión (18,85 GB). Reserva 30 GB libres.
+Lee https://ai.google.dev/gemma/terms antes de aceptar. Para excluir los
+modelos y el servidor, añade --solo-herramientas a la orden de instalación.
+El servidor se inicia en 127.0.0.1:8080. Se prueban los dos modelos por turnos.
+Consulta Gemma-Informes. Queda cargado el 4B. Para cambiar, cierra las
+consultas y usa una de estas órdenes en la carpeta del kit.
+{'py -3' if os=='win' else 'python3'} modelos.py 26b
+{'py -3' if os=='win' else 'python3'} modelos.py 4b
+Cada carga reaplica el perfil. No instala controladores, no abre túneles
+y no genera ni cambia tus claves.
 
 """
                     text=text.replace('Necesitas Python',intro+'Necesitas Python',1)

@@ -27,11 +27,23 @@ Descarga y extrae el ZIP completo en la cuenta que utilizará la práctica. Abre
 | [Windows 11](docs/gemma-aula-win.zip) | `.\Instalar-Windows.cmd --plan` | `.\Instalar-Windows.cmd` o doble clic |
 | [Ubuntu 22.04.5](docs/gemma-aula-ubuntu.zip) | `bash Instalar-Ubuntu.sh --plan` | `bash Instalar-Ubuntu.sh` |
 
-Confirma con S. Para repetir en puestos autorizados, `--si` confirma los acuerdos y la instalación sin la pregunta inicial. Se mantienen los permisos de Windows y las peticiones de sudo. El instalador devuelve 0 si se completa el diagnóstico de equipo, 1 si falla y 2 por cancelación o argumentos incorrectos. Un fallo del sistema puede devolver su propio código.
+Reserva 30 GB libres. Lee las [condiciones de Gemma](https://ai.google.dev/gemma/terms) y confirma con S. Para repetir en puestos autorizados, `--si` confirma los acuerdos de los programas y modelos y omite la pregunta inicial. Para instalar solo los programas, utiliza `--solo-herramientas`. Se mantienen los permisos de Windows y las peticiones de sudo. El instalador devuelve 0 si se completan todas las fases solicitadas, 1 si falla y 2 por cancelación o argumentos incorrectos. Un fallo del sistema puede devolver su propio código.
 
 - Windows usa WinGet con los identificadores `Python.Python.3.14`, `OpenJS.NodeJS.LTS`, `ElementLabs.LMStudio` y la [ficha oficial de ngrok](https://apps.microsoft.com/detail/9mvs1j51gmk6) en Microsoft Store. Si el centro restringe estas fuentes, consulta los capítulos 2 y 9.
 - Ubuntu usa APT con los repositorios configurados y paquetes oficiales x64 de [LM Studio](https://lmstudio.ai/download?os=linux) y [ngrok](https://ngrok.com/download/linux). Si falta Node.js 22 o superior, activa una copia personal compatible o instala [Node.js 24 LTS](https://nodejs.org/dist/v24.24.0/) en `~/node-aula` y añade una línea identificada en `~/.bashrc`. Para actualizar los paquetes fijados, verifica las nuevas huellas oficiales antes de cambiar las URL y las sumas del script.
-- Cierra la consola anterior y completa la bienvenida de LM Studio. El aviso sobre `lms` puede aparecer antes de ese primer inicio. Repite el diagnóstico si hace falta. Los controladores, modelos, cuentas y tokens se revisan aparte. El instalador no publica el equipo.
+- Completa la bienvenida si aparece. El aviso sobre `lms` puede aparecer antes del primer inicio. El script conserva los controladores y las credenciales. Solo inicia el servidor local en `127.0.0.1:8080`. Si hay otro servidor, CORS o escucha en la LAN, sigue los avisos antes de repetir.
+
+## Perfiles de LM Studio en los Victus
+
+El programa `modelos.py preparar` usa la [CLI de LM Studio](https://lmstudio.ai/docs/cli/) para descargar las variantes GGUF Q4_0 con visión de [Gemma 3 4B IT QAT](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) y [Gemma 4 26B A4B IT QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF). Son unos 18,85 GB por puesto. Comprueba los dos modelos con una pregunta breve en español y deja el 4B en memoria.
+
+| Cambiar de modelo o recuperar el perfil | Windows 11 | Ubuntu |
+| --- | --- | --- |
+| 4B · 8192 tokens inicialmente | `py -3 modelos.py 4b` | `python3 modelos.py 4b` |
+| 26B · 4096 tokens | `py -3 modelos.py 26b` | `python3 modelos.py 26b` |
+| Reintentar descargas y pruebas | `py -3 modelos.py preparar` | `python3 modelos.py preparar` |
+
+Se intenta seleccionar llama.cpp con CUDA. Se procesan las peticiones de una en una. El cálculo usa la memoria libre y `lms load --estimate-only` con 0,8 GiB de margen en la GPU. Se permite una carga por CPU con 4096 tokens. El informe `Perfiles-*.txt` en `Gemma-Informes` indica el reparto solicitado y el contexto comprobado en la API. Comprueba la actividad real de la GPU y mide el rendimiento en los capítulos 3 y 5. El perfil se aplica por instancia. Repite la orden del modelo tras reiniciar o si LM Studio lo ha retirado de memoria. Las cargas automáticas de otras aplicaciones pueden usar valores diferentes.
 
 ## Diagnóstico en el aula
 

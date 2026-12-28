@@ -4,10 +4,10 @@ set -Eeuo pipefail
 fallo() { printf '[FALLO] %s\n' "$*" >&2; exit 1; }
 trap 'echo "[FALLO] Paso interrumpido en la línea $LINENO. Revisa el mensaje anterior y repite el instalador." >&2' ERR
 modo=${1:-}
-[[ $# -le 1 && ( -z $modo || $modo == --plan || $modo == --si ) ]] ||
-  fallo "Uso: bash Instalar-Ubuntu.sh [--plan | --si]"
+[[ $# -le 1 && ( -z $modo || $modo == --plan || $modo == --si || $modo == --solo-herramientas ) ]] ||
+  fallo "Uso: bash Instalar-Ubuntu.sh [--plan | --si | --solo-herramientas]"
 cd -- "$(dirname -- "$0")"
-[[ -f comprobar.py && -f Comprobar-Ubuntu.sh && -f aula.py && -f ensayo.py && -d motor ]] ||
+[[ -f modelos.py && -f comprobar.py && -f Comprobar-Ubuntu.sh && -f aula.py && -f ensayo.py && -d motor ]] ||
   fallo "Extrae el ZIP completo en tu carpeta personal."
 [[ $(id -u) != 0 ]] || fallo "Ejecuta sin sudo desde la cuenta que usará el kit."
 [[ -r /etc/os-release ]] || fallo "Se necesita Ubuntu 22.04.5."
@@ -52,10 +52,15 @@ else
     fallo "Ya existe ~/node-aula sin un Node compatible. Revisa su contenido y cambia su nombre antes de repetir."
 fi
 if (( node )); then echo "Se añadirá la ruta personal al final de ~/.bashrc para las próximas terminales Bash."; fi
-echo "Solo se instalarán las herramientas indicadas. Sin modelos, tokens, túneles ni cambios de controlador."
+if [[ $modo != --solo-herramientas ]]; then
+  echo "Gemma 3 4B y Gemma 4 26B QAT con visión, hasta 18,85 GB. Se reutilizan las copias compatibles."
+  echo "https://ai.google.dev/gemma/terms · Motor llama.cpp y servidor solo en 127.0.0.1:8080."
+  echo "Se alternarán los Gemma inactivos en memoria. Termina tus consultas antes de continuar."
+fi
+echo "Sin tokens, túneles ni cambios de controlador."
 if [[ $modo == --plan ]]; then exit 0; fi
 if [[ $modo != --si ]]; then
-  read -r -p "¿Tienes permiso y aceptas instalar estos programas y sus condiciones? [s/N] " respuesta || exit 2
+  read -r -p "¿Tienes permiso y aceptas las condiciones de los programas y modelos indicados? [s/N] " respuesta || exit 2
   [[ $respuesta == [sS] ]] || exit 2
 fi
 
@@ -113,9 +118,12 @@ if (( node )); then
 fi
 hash -r
 rc=0
-if ! ngrok_ok; then echo "[FALLO] Revisa la ruta de ngrok con type -a ngrok. Consulta el capítulo 9."; rc=1; fi
 if (( lm )) && ! instalado lm-studio; then echo "[FALLO] LM Studio no figura instalado."; rc=1; fi
 bash Comprobar-Ubuntu.sh --equipo || rc=$?
 if (( rc )); then fallo "Revisa los errores del diagnóstico y repite el instalador."; fi
-echo "Preparación terminada. Abre otra terminal y completa la bienvenida de LM Studio."
+if [[ $modo != --solo-herramientas ]]; then
+  python3 -E -s -B -X utf8 modelos.py preparar || fallo "Revisa la fase de modelos. Puedes repetirla con python3 modelos.py preparar."
+fi
+ngrok_ok || fallo "Revisa la ruta de ngrok con type -a ngrok. Consulta el capítulo 9."
+echo "Preparación terminada. Abre otra terminal para la práctica."
 echo "Revisa los avisos de Gemma-Informes y continúa en el capítulo 3."

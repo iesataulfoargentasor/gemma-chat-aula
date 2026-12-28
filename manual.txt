@@ -87,9 +87,11 @@ $lsb_release -ds\nuname -m\nlscpu | grep -i 'Intel(R) Core'\nfree -h\ndf -h "$HO
 ### Instalación automática en el aula
 1 Con permiso del docente, descarga el kit. En el Explorador elige **Extraer todo** y abre la carpeta `gemma-aula` en tu cuenta habitual. Necesitas Internet.
 !descargawin
++Reserva **30 GB libres** y conecta el portátil a la corriente. La descarga de Gemma 3 4B y Gemma 4 26B con sus archivos de visión suma unos **18,85 GB**. Lee las [condiciones de Gemma](https://ai.google.dev/gemma/terms). Para practicar la descarga a mano puedes instalar solo los programas con `--solo-herramientas`.
 2 Haz doble clic en **Instalar-Windows.cmd**. Lee qué programas faltan. Si aceptas las condiciones, pulsa **S**. Windows puede pedir autorización para instalar. Deja que termine y revisa el resultado antes de cerrar.
-3 El instalador usa [WinGet](https://learn.microsoft.com/es-es/windows/package-manager/winget/) para Python con Tk, Node.js LTS y LM Studio. También instala el agente ngrok desde Microsoft Store. No solicita tokens ni inicia el túnel. Al terminar ejecuta el diagnóstico con `--equipo`.
-4 Si termina bien, abre LM Studio desde Inicio y completa la bienvenida. Salta al paso 3 de este capítulo con tu carpeta ya extraída. El vídeo explica también la ruta manual. No reinstales las herramientas que ya tienes.
+3 El instalador usa [WinGet](https://learn.microsoft.com/es-es/windows/package-manager/winget/) para Python con Tk, Node.js LTS y LM Studio. También instala el agente ngrok desde Microsoft Store. Ejecuta `--equipo` y prepara los modelos sin solicitar tokens ni iniciar el túnel.
+4 Si aparece LM Studio, completa la bienvenida y omite la descarga sugerida. Si no se abre y el script está esperando, búscalo en Inicio. Mantén la consola abierta hasta que termine la descarga de los dos Gemma y la prueba de cada modelo.
+5 Revisa los informes de `Gemma-Informes`. Si todo ha ido bien, pasa al paso 3 de este capítulo. El vídeo explica la instalación manual como alternativa.
 +Para ver qué falta sin instalar, escribe `powershell` en la barra de dirección de la carpeta, pulsa Intro y ejecuta la siguiente orden.
 ^.\Instalar-Windows.cmd --plan
 ~Si falta WinGet, actualiza **Instalador de aplicaciones** en Microsoft Store. Si el centro restringe las instalaciones, avisa al docente. Si algún programa falla, abre una consola nueva y repite. Revisa el capítulo 9 para ngrok y el 3 para los modelos. El instalador deja los controladores como están.
@@ -115,13 +117,15 @@ Debes obtener dos rutas y una versión LTS de Node.js 22 o superior. Si falta un
 ### Instalación automática en el aula
 1 Con permiso del docente, descarga el kit. En Archivos elige **Extraer aquí** y abre la carpeta `gemma-aula` desde tu cuenta habitual. Necesitas Internet.
 !descargaubuntu
++Reserva **30 GB libres** y conecta el portátil a la corriente. La descarga de Gemma 3 4B y Gemma 4 26B con sus archivos de visión suma unos **18,85 GB**. Lee las [condiciones de Gemma](https://ai.google.dev/gemma/terms). Para practicar la descarga a mano puedes instalar solo los programas con `--solo-herramientas`.
 2 Haz clic derecho en un espacio vacío y elige **Abrir en una terminal**. Puedes consultar primero qué falta sin hacer cambios.
 $bash Instalar-Ubuntu.sh --plan
 3 Ejecuta la orden siguiente sin anteponer `sudo`. Lee el resumen y confirma con **S** si aceptas las condiciones. Cuando el sistema pida autorización, se necesita la contraseña de la cuenta actual con permisos de administración. Si no los tienes, pide ayuda al docente. No verás caracteres al escribir.
 $bash Instalar-Ubuntu.sh
-4 El instalador usa APT para las utilidades y Python con Tk. Comprueba las descargas de LM Studio, ngrok y Node.js antes de instalarlas. Si necesitas Node.js, usa `~/node-aula` y añade su ruta en `~/.bashrc` para las próximas terminales. Termina con el diagnóstico `--equipo`.
-5 Si termina bien, abre LM Studio desde Actividades y completa la bienvenida. Salta al paso 3 de este capítulo con la carpeta ya extraída. Abre otra terminal. El vídeo explica también la ruta manual.
-+La instalación automática detecta LM Studio instalado como paquete. Si solo tienes una AppImage fuera de la ruta de programas, usa la alternativa manual para evitar una segunda copia. El instalador deja los controladores y los modelos para su revisión en clase. No pide tokens ni abre el túnel.
+4 El instalador usa APT para las utilidades y Python con Tk. Comprueba las descargas de LM Studio, ngrok y Node.js antes de instalarlas. Si necesitas Node.js, usa `~/node-aula` y añade su ruta en `~/.bashrc` para las próximas terminales. Después ejecuta el diagnóstico `--equipo` y prepara los dos modelos.
+5 Si aparece LM Studio, completa la bienvenida y omite la descarga sugerida. Si el script está esperando, abre LM Studio desde Actividades. Mantén la terminal abierta hasta que termine la descarga de los dos Gemma y la prueba de cada modelo.
+6 Revisa los informes de `Gemma-Informes`. Si termina bien, continúa en el paso 3 de este capítulo con otra terminal. El vídeo explica la instalación manual como alternativa.
++La instalación automática detecta LM Studio instalado como paquete. Si solo tienes una AppImage fuera de la ruta de programas, usa la alternativa manual para evitar una segunda copia. El instalador conserva tus controladores. No pide tokens ni abre el túnel.
 ~Si falla una descarga, revisa la conexión y repite. Si falla la huella, detente y avisa al docente. La huella comprueba que el fichero descargado coincide con el previsto.
 ### Alternativa manual en Ubuntu
 **LM Studio.** Abre [la descarga para Linux](https://lmstudio.ai/download?os=linux). Elige x64 y el paquete **.deb**. Ábrelo con Instalación de software y pulsa **Instalar** si tienes permiso. Busca LM Studio en Actividades y completa la bienvenida. Si el aula ya lo tiene, basta con abrirlo.
@@ -173,7 +177,35 @@ El informe revisa el equipo, Python, la ventana de Tk, Node.js y la NVIDIA. Ejec
 =El ensayo termina correctamente. Has anotado tu hardware y puedes explicar qué función tiene cada herramienta.
 @modelos|Instalar los modelos|Descarga y conversa con Gemma|30
 Un **modelo** es un conjunto de parámetros aprendidos. LM Studio es el programa que los carga y usa para generar respuestas. Descargar guarda los archivos en disco. Cargar ocupa memoria. Ejecutar una pregunta con el modelo cargado se llama **inferencia**.
-### 1 · Descarga primero la variante pequeña
+!ubuntu
+### Si utilizaste el instalador del capítulo 2
+En tu carpeta personal abre **Gemma-Informes** y busca el último informe `Perfiles-…txt`. Debes encontrar una respuesta con «Madrid» para cada modelo y el nombre del que queda activo. Si tienes las dos, ya puedes practicar en Chat y estudiar los nombres de las variantes. No hace falta descargarlas de nuevo.
+|Perfil inicial|Contexto solicitado|Cómo se reparte el trabajo
+|Gemma 3 4B IT QAT · Q4_0|8192 tokens|Se intenta enviar todas las capas a la GPU. Si falta espacio se reduce el reparto o se prueban 4096 tokens.
+|Gemma 4 26B A4B IT QAT · Q4_0|4096 tokens|Se prueba entre el 25 % y el 5 % de las capas en la GPU. El resto se calcula con la CPU.
+Los dos perfiles procesan una petición a la vez. El programa consulta la RAM, la VRAM y la estimación de LM Studio. Reserva margen para el escritorio y puede recurrir a la CPU con 4096 tokens. Comprueba el reparto real con la monitorización de este capítulo. El perfil inicial sirve para medir y ajustar.
+**Cambiar de modelo.** El 4B queda activo al terminar la instalación completa. Para probar el 26B, espera a que termine cualquier respuesta y ejecuta esta orden en la carpeta del kit.
+$python3 modelos.py 26b
+Para volver al 4B, utiliza la siguiente orden. Solo se retira de la memoria el Gemma inactivo del kit. Si hay otros modelos cargados, revísalos en Developer antes de repetir.
+$python3 modelos.py 4b
+**Después de reiniciar**, usa una de esas dos órdenes para volver a iniciar el servidor local y aplicar el perfil. Una carga manual desde Chat puede usar otros valores. En el capítulo 6 selecciona el modelo que esté activo si quieres conservar estos ajustes.
+~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Para repetir solo la preparación de los modelos ejecuta `python3 modelos.py preparar`. El script conservará las copias compatibles.
+!fin
+!win
+### Si utilizaste el instalador del capítulo 2
+En tu carpeta personal abre **Gemma-Informes** y busca el último informe `Perfiles-…txt`. Debes encontrar una respuesta con «Madrid» para cada modelo y el nombre del que queda activo. Si tienes las dos, ya puedes practicar en Chat y estudiar los nombres de las variantes. No hace falta descargarlas de nuevo.
+|Perfil inicial|Contexto solicitado|Cómo se reparte el trabajo
+|Gemma 3 4B IT QAT · Q4_0|8192 tokens|Se intenta enviar todas las capas a la GPU. Si falta espacio se reduce el reparto o se prueban 4096 tokens.
+|Gemma 4 26B A4B IT QAT · Q4_0|4096 tokens|Se prueba entre el 25 % y el 5 % de las capas en la GPU. El resto se calcula con la CPU.
+Los dos perfiles procesan una petición a la vez. El programa consulta la RAM, la VRAM y la estimación de LM Studio. Reserva margen para el escritorio y puede recurrir a la CPU con 4096 tokens. Comprueba el reparto real con la monitorización de este capítulo. El perfil inicial sirve para medir y ajustar.
+**Cambiar de modelo.** El 4B queda activo al terminar la instalación completa. Para probar el 26B, espera a que termine cualquier respuesta y ejecuta esta orden en la carpeta del kit.
+^py -3 modelos.py 26b
+Para volver al 4B, utiliza la siguiente orden. Solo se retira de la memoria el Gemma inactivo del kit. Si hay otros modelos cargados, revísalos en Developer antes de repetir.
+^py -3 modelos.py 4b
+**Después de reiniciar**, usa una de esas dos órdenes para volver a iniciar el servidor local y aplicar el perfil. Una carga manual desde Chat puede usar otros valores. En el capítulo 6 selecciona el modelo que esté activo si quieres conservar estos ajustes.
+~Si falta una descarga, revisa la conexión y el espacio disponible. Si LM Studio escucha en otro puerto, detén su servidor desde Developer. Desactiva **Serve on Local Network** y CORS. Para repetir solo la preparación de los modelos ejecuta `py -3 modelos.py preparar`. El script conservará las copias compatibles.
+!fin
+### 1 · Descarga manual de la variante pequeña
 1 En LM Studio abre **Discover** con el icono de lupa. Busca `gemma-3-4b-it-qat`. Compara el autor, la variante, el tamaño y los formatos. Lee las condiciones de uso del modelo.
 2 Elige **IT** para conversar. Comprueba el distintivo de visión si vas a usar fotografías.
 %Busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) para llama.cpp.|En Apple Silicon busca una variante MLX compatible en Discover. Si no está disponible, utiliza GGUF con llama.cpp y comprueba que admite imágenes.|Busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) para llama.cpp.
@@ -219,6 +251,12 @@ El **contexto** es lo que cabe en la petición al modelo, incluidos mensajes ant
 =Ya tienes al menos una respuesta real en español. Sabes qué variante has cargado y con cuánto contexto.
 @api|La API local|Cómo habla un programa con la IA|20
 Hasta ahora escribías en la ventana de Chat de LM Studio. Una **API** permite que otro programa envíe una pregunta utilizando un formato acordado. Vamos a comprobar ese intercambio sin abrir el equipo a Internet.
+!win
++Si has usado el instalador completo, el servidor puede estar encendido. Si ya está en `127.0.0.1:8080`, comprueba los ajustes y pasa directamente al punto 3. Para recuperar el perfil al volver a clase, usa `py -3 modelos.py 4b`.
+!fin
+!ubuntu
++Si has usado el instalador completo, el servidor puede estar encendido. Si ya está en `127.0.0.1:8080`, comprueba los ajustes y pasa directamente al punto 3. Para recuperar el perfil al volver a clase, usa `python3 modelos.py 4b`.
+!fin
 ### 1 · Enciende el servidor de LM Studio
 1 Abre la sección **Developer** de LM Studio. Si no aparece, activa el modo Developer o Power User desde la interfaz de la aplicación. Busca el interruptor de servidor y sus ajustes.
 2 Si ya está encendido en el puerto predeterminado 1234, detenlo antes de cambiarlo. Selecciona **8080**, deja desactivados **Serve on Local Network** y CORS y pulsa **Start Server**. Mantén cargado tu modelo.
