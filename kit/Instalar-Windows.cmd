@@ -8,7 +8,7 @@ set "PYLAUNCHER_ALWAYS_INSTALL="
 set "aula_push="
 set "modo=%~1"
 if not "%~2"=="" goto uso
-if not "%modo%"=="" if /i not "%modo%"=="--plan" if /i not "%modo%"=="--si" if /i not "%modo%"=="--solo-herramientas" goto uso
+if not "%modo%"=="" if /i not "%modo%"=="--plan" if /i not "%modo%"=="--si" if /i not "%modo%"=="--solo-herramientas" if /i not "%modo%"=="--usb" goto uso
 for %%F in (Comprobar-Windows.cmd comprobar.py modelos.py ensayo.py aula.py motor\pasarela.mjs) do if not exist "%~dp0%%F" (
   echo [FALLO] Extrae todo el ZIP antes de instalar.
   goto fin
@@ -22,6 +22,11 @@ if errorlevel 1 (
   goto fin
 )
 echo Gemma Aula - Preparacion de Windows 11
+set "accion=preparar"
+if /i "%modo%"=="--usb" (
+  set "accion=usb"
+  echo Modo USB. Copia local de Gemma 3 y 4. Las herramientas pueden necesitar Internet.
+)
 if /i not "%modo%"=="--solo-herramientas" (
   echo Gemma 3 4B y Gemma 4 26B QAT con vision, hasta 18,85 GB. Reutiliza copias compatibles.
   echo https://ai.google.dev/gemma/terms - Motor llama.cpp y servidor solo en 127.0.0.1:8080.
@@ -75,13 +80,13 @@ if not "%python%%node%%lm%"=="000" goto revisar
 if /i "%modo%"=="--solo-herramientas" goto listo
 py.exe -3 -E -s -c "import sys;sys.exit(sys.version_info < (3,10))" >nul 2>&1
 if errorlevel 1 goto python_directo
-py.exe -3 -E -s -B -X utf8 "%~dp0modelos.py" preparar
+py.exe -3 -E -s -B -X utf8 "%~dp0modelos.py" %accion%
 goto resultado
 :python_directo
-python.exe -E -s -B -X utf8 "%~dp0modelos.py" preparar
+python.exe -E -s -B -X utf8 "%~dp0modelos.py" %accion%
 :resultado
 if not "%errorlevel%"=="0" (
-  echo [FALLO] Revisa la fase de modelos. Puedes repetirla con py -3 modelos.py preparar.
+  echo [FALLO] Revisa la fase de modelos. Puedes repetirla con py -3 modelos.py %accion%.
   goto fin
 )
 :listo
@@ -129,7 +134,7 @@ echo Instalacion cancelada.
 set "rc=2"
 goto fin
 :uso
-echo Uso: Instalar-Windows.cmd [--plan o --si o --solo-herramientas]
+echo Uso: Instalar-Windows.cmd [--plan o --si o --solo-herramientas o --usb]
 set "rc=2"
 :fin
 if defined aula_push popd

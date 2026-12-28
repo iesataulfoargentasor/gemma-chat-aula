@@ -84,7 +84,15 @@ $lsb_release -ds\nuname -m\nlscpu | grep -i 'Intel(R) Core'\nfree -h\ndf -h "$HO
 2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.10 o posterior con Tk.
 3 [Node.js](https://nodejs.org/en/download) ejecuta la pasarela que atiende al navegador. Descarga una versión LTS de la serie 22 o superior. Cierra y vuelve a abrir la terminal después de instalar.
 !win
-### Instalación automática en el aula
+### Opción para el aula · Un USB para seis equipos
+Usa esta ruta si el docente ha preparado un disco común. El ZIP contiene los dos instaladores. Los pesos se guardan en el USB durante la preparación. El mismo disco sirve aunque cambies de sistema operativo.
+!usb
+**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 20 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. Haz doble clic en `Gemma-USB-Windows.cmd`. Si falta Python, el menú ofrece instalarlo con WinGet.
+Elige **1** y confirma la carpeta del USB. Lee las [condiciones de Gemma](https://gemma.ai/resources/terms/) y respeta sus restricciones de uso. Se descargan 18,85 GB entre los dos modelos y los dos archivos de visión. Si se corta la conexión, elige 1 de nuevo. La opción **3** comprueba los cuatro archivos y los dos kits mediante sus huellas SHA-256.
+**En cada portátil.** Conecta el equipo a la corriente. Deja 30 GB libres en el disco interno y utiliza una cuenta normal. Abre el mismo menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. Algunas aplicaciones y motores pueden necesitar Internet. Los modelos solo se copian desde el USB.
+**Comprueba el resultado.** Busca dos respuestas con «Madrid» en el informe `Perfiles-…txt` de `Gemma-Informes`. Cierra el menú y expulsa el USB. Abre la carpeta local `Gemma-Aula-USB-…` que aparece en pantalla y entra en `gemma-aula` para continuar en el paso 3. Repite en cada puesto.
+~Si se interrumpe la copia, repite la opción 2. Si falla una huella, aparta únicamente el archivo indicado y consulta al docente. Evita ejecutar el instalador normal por error porque ese modo sí descarga los pesos.
+### Alternativa sin USB · Instalación automática por Internet
 1 Con permiso del docente, descarga el kit. En el Explorador elige **Extraer todo** y abre la carpeta `gemma-aula` en tu cuenta habitual. Necesitas Internet.
 !descargawin
 +Reserva **30 GB libres** y conecta el portátil a la corriente. La descarga de Gemma 3 4B y Gemma 4 26B con sus archivos de visión suma unos **18,85 GB**. Lee las [condiciones de Gemma](https://ai.google.dev/gemma/terms). Para practicar la descarga a mano puedes instalar solo los programas con `--solo-herramientas`.
@@ -114,7 +122,16 @@ Comprueba la ruta en **Source** y una versión LTS 22 o superior. Si sale una an
 Debes obtener dos rutas y una versión LTS de Node.js 22 o superior. Si falta una ruta, revisa la instalación antes de avanzar.
 !fin
 !ubuntu
-### Instalación automática en el aula
+### Opción para el aula · Un USB para seis equipos
+Usa esta ruta si el docente ha preparado un disco común. El ZIP contiene los dos instaladores. Los pesos se guardan en el USB durante la preparación. El mismo disco sirve aunque cambies de sistema operativo.
+!usb
+**Docente · una sola vez.** Extrae el ZIP en un USB de 32 GB o más, con 20 GB libres y preferiblemente en exFAT. El fichero de 14,44 GB no cabe en FAT32. El programa nunca formatea el USB. En la carpeta `Gemma-USB`, abre una terminal y ejecuta la siguiente orden.
+$bash Gemma-USB-Ubuntu.sh
+Elige **1** y confirma la carpeta del USB. Lee las [condiciones de Gemma](https://gemma.ai/resources/terms/) y respeta sus restricciones de uso. Se descargan 18,85 GB entre los dos modelos y los dos archivos de visión. Si se corta la conexión, elige 1 de nuevo. La opción **3** comprueba los cuatro archivos y los dos kits mediante sus huellas SHA-256.
+**En cada portátil.** Conecta el equipo a la corriente. Deja 30 GB libres en el disco interno y utiliza una cuenta normal. Abre el mismo menú y elige **2**. Acepta las instalaciones autorizadas. Si aparece LM Studio, completa la bienvenida sin descargar otro modelo. Algunas aplicaciones y motores pueden necesitar Internet. Los modelos solo se copian desde el USB.
+**Comprueba el resultado.** Busca dos respuestas con «Madrid» en el informe `Perfiles-…txt` de `Gemma-Informes`. Cierra el menú y expulsa el USB. Abre la carpeta local `Gemma-Aula-USB-…` que aparece en pantalla y entra en `gemma-aula` para continuar en el paso 3. Repite en cada puesto.
+~Si se interrumpe la copia, repite la opción 2. Si falla una huella, aparta únicamente el archivo indicado y consulta al docente. Evita ejecutar el instalador normal por error porque ese modo sí descarga los pesos.
+### Alternativa sin USB · Instalación automática por Internet
 1 Con permiso del docente, descarga el kit. En Archivos elige **Extraer aquí** y abre la carpeta `gemma-aula` desde tu cuenta habitual. Necesitas Internet.
 !descargaubuntu
 +Reserva **30 GB libres** y conecta el portátil a la corriente. La descarga de Gemma 3 4B y Gemma 4 26B con sus archivos de visión suma unos **18,85 GB**. Lee las [condiciones de Gemma](https://ai.google.dev/gemma/terms). Para practicar la descarga a mano puedes instalar solo los programas con `--solo-herramientas`.

@@ -278,12 +278,58 @@ def verify(key,context):
     line(f'[OK] {key} respondió Madrid · {context} tokens · paralelo 1 · visión anunciada.')
 
 
+def usb_library(base):
+    """Pregunta a lms por su biblioteca real sin mover los originales del USB."""
+    import usb_gemma as usb
+    try:
+        folder = usb.check_source(base)
+    except ValueError as exc:
+        raise Problem(str(exc)) from exc
+    sample = folder/next(usb.entries())[0]
+    probe = 'gemma-aula-prueba-'+usb.uuid.uuid4().hex[:12]
+    text = cli('import',str(sample),'--user-repo','lmstudio-community/'+probe,'--copy','--dry-run','-y')
+    for row in text.splitlines():
+        if row.startswith('Would copy the file to '):
+            dest = Path(row[len('Would copy the file to '):].strip().strip('"'))
+            if (dest.is_absolute() and dest.name==sample.name and dest.parent.name==probe
+                    and dest.parent.parent.name=='lmstudio-community'):
+                library = dest.parents[2].resolve()
+                existing = next(p for p in (library,*library.parents) if p.is_dir())
+                need(os.stat(base).st_dev != os.stat(existing).st_dev,
+                     'La biblioteca debe estar en el disco del portátil. Comprueba la carpeta de modelos de LM Studio.')
+                return library
+    raise Problem('No se pudo identificar la biblioteca con lms import --dry-run. Actualiza LM Studio y repite.')
+
+
+def from_usb():
+    import usb_gemma as usb
+    root = os.getenv('GEMMA_AULA_USB') or input('Ruta de la carpeta Gemma-USB > ').strip().strip('"')
+    need(root,'Falta la carpeta Gemma-USB.')
+    base = Path(root).expanduser().resolve()
+    library = usb_library(base)
+    line('Copiando desde USB a la biblioteca local de LM Studio. No se descargarán pesos de Internet.')
+    try:
+        usb.copy_models(base,library)
+    except ValueError as exc:
+        raise Problem(str(exc)) from exc
+    line('[OK] Dos GGUF y sus proyectores comprobados por SHA-256.')
+    for _ in range(20):
+        try:
+            keys = inventory()
+            if all(keys.values()):
+                return keys
+        except Problem:
+            pass  # El índice puede estar incorporando todavía el proyector.
+        time.sleep(2)
+    raise Problem('Archivos copiados. Reinicia LM Studio y repite la opción 2 para actualizar My Models. No se descargan pesos.')
+
+
 def prepare(action):
     start_app()
     server()
-    keys = inventory()
-    tasks = ['26b','4b'] if action=='preparar' else [action]
-    if action!='preparar':
+    keys = from_usb() if action=='usb' else inventory()
+    tasks = ['26b','4b'] if action in ('preparar','usb') else [action]
+    if action not in ('preparar','usb'):
         need(keys[action], 'Falta el modelo. Ejecuta el instalador completo.')
     failed = []
     if action=='preparar':
@@ -314,7 +360,7 @@ def prepare(action):
 
 def main():
     parser = argparse.ArgumentParser(description='Prepara los dos Gemma o cambia el modelo en memoria.')
-    parser.add_argument('accion',choices=['preparar','4b','26b'])
+    parser.add_argument('accion',choices=['preparar','usb','4b','26b'])
     args = parser.parse_args()
     if not (check.WIN or check.LINUX) or (check.LINUX and os.getuid()==0):
         parser.error('Usa Windows 11 o Ubuntu 22.04.5 desde una cuenta normal.')
@@ -329,7 +375,7 @@ def main():
     except Problem as exc:
         line('[FALLO] '+str(exc))
         rc = 1
-    except (OSError,ValueError,TypeError,KeyError,AttributeError,subprocess.TimeoutExpired) as exc:
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,EOFError,subprocess.TimeoutExpired) as exc:
         line('[FALLO] '+type(exc).__name__+'. Revisa la versión de LM Studio, lms y la conexión local.')
         rc = 1
     try:

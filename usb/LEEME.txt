@@ -1,0 +1,49 @@
+GEMMA AULA  ·  Un USB para los seis portátiles
+IES Ataulfo Argenta  ·  https://iesataulfoargentasor.github.io/gemma-chat-aula/#preparar
+
+PREPARAR UNA VEZ
+1. Extrae gemma-aula-usb.zip directamente en un USB de 32 GB o mayor con
+   al menos 20 GB libres. Se recomienda exFAT. FAT32 no admite el 26B.
+   No formatees un dispositivo con datos. El programa nunca lo formatea.
+2. En la carpeta Gemma-USB abre el menú desde el sistema que prefieras.
+   Windows 11   Doble clic en Gemma-USB-Windows.cmd
+   Ubuntu       Abre una terminal aquí y ejecuta bash Gemma-USB-Ubuntu.sh
+   Mac          Para preparar o verificar usa python3 -I -B usb_gemma.py
+   Necesitas Python 3.9 o posterior en el Mac. En Windows y Ubuntu, 3.10+.
+3. Elige 1. Comprueba que la carpeta indicada está en el USB y confirma.
+   Lee las condiciones de uso y respeta las restricciones de la sección 3.2.
+   https://gemma.ai/resources/terms/
+   https://www.apache.org/licenses/LICENSE-2.0
+   Se descargan dos modelos QAT Q4_0 y dos proyectores de visión, unos 18,85 GB.
+   Si se interrumpe la conexión, repite la opción 1. Conserva los archivos .part.
+   Si una huella falla, aparta el archivo indicado y repite la preparación.
+   La opción 3 verifica los cuatro archivos y los dos kits sin instalar nada.
+
+EN CADA PORTÁTIL
+4. Conecta el equipo a la corriente. Reserva 30 GB libres en su disco interno.
+   Usa una cuenta normal. La biblioteca de LM Studio debe estar en el portátil.
+   Ejecuta el mismo menú desde el USB, esta vez con la opción 2. Autoriza la
+   instalación. Si aparece LM Studio, completa la bienvenida y omite la descarga
+   de otros modelos. La primera instalación de aplicaciones o motores puede
+   requerir Internet. Los modelos solo se leen del USB. No se piden tokens.
+5. Espera al final. El programa guarda los modelos en la biblioteca local y
+   comprueba cada huella. Prueba los dos Gemma, uno cada vez. Al terminar,
+   el 4B queda cargado. Consulta Perfiles-*.txt en Gemma-Informes.
+6. Cierra el menú. Expulsa el dispositivo de forma segura. Para seguir la
+   práctica usa la ruta local indicada en pantalla dentro de tu carpeta personal,
+   en Gemma-Aula-USB-…/gemma-aula. Se crea una copia nueva del kit en cada
+   instalación. Los pesos verificados se reutilizan sin duplicarlos.
+
+Para reintentar solo la copia y configuración desde el kit local con el USB
+conectado, ejecuta py -3 modelos.py usb o python3 modelos.py usb. Indica la
+carpeta Gemma-USB cuando se solicite. Para cambiar el modelo sin USB usa
+modelos.py 4b o modelos.py 26b con el mismo intérprete. Al repetir un perfil
+se retira de la memoria el Gemma inactivo del kit. No se borra del disco.
+
+REGISTRO DEL DOCENTE
+Anota el puesto y revisa los resultados de 26B y 4B antes de pasar al siguiente.
+PC-01  ______  PC-02  ______  PC-03  ______
+PC-04  ______  PC-05  ______  PC-06  ______
+
+Mantén el USB bajo control del docente. No copies credenciales, historiales
+ni informes privados al USB y no subas la carpeta Modelos a GitHub.

@@ -18,6 +18,18 @@ Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 
+## USB común para Windows 11 y Ubuntu 22.04.5
+
+[Descargar gemma-aula-usb.zip](https://iesataulfoargentasor.github.io/gemma-chat-aula/gemma-aula-usb.zip) · [Guía del docente](usb/LEEME.txt)
+
+Extrae el ZIP en un USB de al menos 32 GB, con 20 GB libres. Se recomienda exFAT. Windows abre `Gemma-USB-Windows.cmd`. En Ubuntu ejecuta `bash Gemma-USB-Ubuntu.sh`. Para preparar o verificar desde el Mac usa `python3 -I -B usb_gemma.py` dentro de `Gemma-USB` con Python 3.9 o posterior.
+
+1. **Preparar una vez.** La opción 1 guarda los dos Gemma QAT y sus proyectores, unos 18,85 GB, y los avisos de licencia. Usa revisiones fijas de Hugging Face, HTTPS y las huellas SHA-256 publicadas para cada GGUF. Las descargas incompletas se reanudan con la misma opción. Consulta las [condiciones de Gemma](https://gemma.ai/resources/terms/) y la [licencia Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+2. **Instalar en cada equipo.** La opción 2 extrae el kit correspondiente en una nueva carpeta personal, instala las herramientas y aplica el perfil del aula. Requiere 30 GB libres en el equipo. Las aplicaciones y motores ausentes pueden usar la red. Los pesos se copian y verifican en la biblioteca local indicada por `lms import --dry-run`. Si una copia falla, se detiene sin recurrir a Internet para obtener modelos.
+3. **Verificar.** La opción 3 revisa las huellas de los cuatro GGUF y los dos ZIP internos. No instala nada. Cierra el menú y expulsa el USB de forma segura.
+
+Para repetir solo la fase de modelos desde la copia local usa `py -3 modelos.py usb` o `python3 modelos.py usb` e indica la carpeta `Gemma-USB`. Si la biblioteca y el USB comparten el mismo volumen, selecciona una biblioteca en el disco interno. No subas el contenido de `Modelos` al repositorio.
+
 ## Instalación automática en los portátiles del aula
 
 Descarga y extrae el ZIP completo en la cuenta que utilizará la práctica. Abre una terminal en la carpeta que contiene `aula.py`. Usa una sesión gráfica normal, conexión a Internet y autorización para instalar programas.

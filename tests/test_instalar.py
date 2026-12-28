@@ -33,7 +33,7 @@ class Kits(unittest.TestCase):
         labels = set(re.findall(r'^:(\w+)',src,re.M))
         for target in re.findall(r'(?:goto |call :)(\w+)',src):
             self.assertIn(target,labels)
-        self.assertIn('modelos.py" preparar',src)
+        self.assertIn('modelos.py" %accion%',src)
         self.assertIn('--solo-herramientas',src)
         self.assertIn('Comprobar-Windows.cmd" --equipo',src)
         self.assertIn('install --id %1 --source %2 --exact',src)
@@ -80,7 +80,7 @@ class Ubuntu(unittest.TestCase):
     def ejecutar(self, flag='--si', rc=0, bad=0, diag=0):
         proc = subprocess.run(['bash','instalar',flag],cwd=self.home,env={
             'PATH':str(self.home),'HOME':str(self.home),'BAD':str(bad),'DIAG':str(diag)
-        },capture_output=True, input='s\n' if flag=='--solo-herramientas' else 'n\n',text=True,timeout=10)
+        },capture_output=True, input='s\n' if flag in ('--solo-herramientas','--usb') else 'n\n',text=True,timeout=10)
         self.assertEqual(proc.returncode,rc,proc.stdout+proc.stderr)
         return proc.stdout+proc.stderr
 
@@ -89,6 +89,11 @@ class Ubuntu(unittest.TestCase):
         self.ejecutar('',2)
         for f in ('red','apt','.bashrc','diagnostico','modelos'):
             self.assertFalse((self.home/f).exists())
+
+    def test_usb(self):
+        self.ejecutar('--usb')
+        self.assertIn('modelos.py usb',(self.home/'modelos').read_text())
+        self.assertNotIn('preparar',(self.home/'modelos').read_text())
 
     def test_solo_herramientas(self):
         self.ejecutar('--solo-herramientas')

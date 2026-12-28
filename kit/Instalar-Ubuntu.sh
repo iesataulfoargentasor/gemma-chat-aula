@@ -4,8 +4,8 @@ set -Eeuo pipefail
 fallo() { printf '[FALLO] %s\n' "$*" >&2; exit 1; }
 trap 'echo "[FALLO] Paso interrumpido en la línea $LINENO. Revisa el mensaje anterior y repite el instalador." >&2' ERR
 modo=${1:-}
-[[ $# -le 1 && ( -z $modo || $modo == --plan || $modo == --si || $modo == --solo-herramientas ) ]] ||
-  fallo "Uso: bash Instalar-Ubuntu.sh [--plan | --si | --solo-herramientas]"
+[[ $# -le 1 && ( -z $modo || $modo == --plan || $modo == --si || $modo == --solo-herramientas || $modo == --usb ) ]] ||
+  fallo "Uso: bash Instalar-Ubuntu.sh [--plan | --si | --solo-herramientas | --usb]"
 cd -- "$(dirname -- "$0")"
 [[ -f modelos.py && -f comprobar.py && -f Comprobar-Ubuntu.sh && -f aula.py && -f ensayo.py && -d motor ]] ||
   fallo "Extrae el ZIP completo en tu carpeta personal."
@@ -53,6 +53,7 @@ else
 fi
 if (( node )); then echo "Se añadirá la ruta personal al final de ~/.bashrc para las próximas terminales Bash."; fi
 if [[ $modo != --solo-herramientas ]]; then
+  if [[ $modo == --usb ]]; then echo "Modo USB. Copia local de Gemma 3 y 4. Las herramientas pueden necesitar Internet."; fi
   echo "Gemma 3 4B y Gemma 4 26B QAT con visión, hasta 18,85 GB. Se reutilizan las copias compatibles."
   echo "https://ai.google.dev/gemma/terms · Motor llama.cpp y servidor solo en 127.0.0.1:8080."
   echo "Se alternarán los Gemma inactivos en memoria. Termina tus consultas antes de continuar."
@@ -122,7 +123,9 @@ if (( lm )) && ! instalado lm-studio; then echo "[FALLO] LM Studio no figura ins
 bash Comprobar-Ubuntu.sh --equipo || rc=$?
 if (( rc )); then fallo "Revisa los errores del diagnóstico y repite el instalador."; fi
 if [[ $modo != --solo-herramientas ]]; then
-  python3 -E -s -B -X utf8 modelos.py preparar || fallo "Revisa la fase de modelos. Puedes repetirla con python3 modelos.py preparar."
+  accion=preparar
+  if [[ $modo == --usb ]]; then accion=usb; fi
+  python3 -E -s -B -X utf8 modelos.py "$accion" || fallo "Revisa la fase de modelos. Repite con python3 modelos.py $accion."
 fi
 ngrok_ok || fallo "Revisa la ruta de ngrok con type -a ngrok. Consulta el capítulo 9."
 echo "Preparación terminada. Abre otra terminal para la práctica."
