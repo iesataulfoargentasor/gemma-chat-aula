@@ -1,0 +1,281 @@
+@intro|Introducción|Tu propio chat con IA local|10
+!hero
+## ¿Cómo viaja tu mensaje?
+Imagina que haces una foto de un error en Python y preguntas desde el móvil «¿En qué línea falla?». El teléfono recoge tu pregunta. El ordenador que dejaste encendido interpreta la captura y escribe la respuesta. **El modelo se ejecuta en tu ordenador**, aunque hayas abierto el chat desde otro dispositivo.
+!flow
+### Tu misión
+Vas a construir un asistente para consultar apuntes de clase. El primer día trabajarás solo en tu equipo. Después darás acceso a un compañero con una clave propia y comprobarás que vuestros historiales están separados. Al final podrás explicar dónde se ejecuta cada pieza y qué deja de funcionar si la apagas.
+|Etapa|Qué vas a construir|Cómo sabrás que funciona
+|1 · En tu ordenador|Un modelo en LM Studio y un chat local.|Pides una explicación y recibes una respuesta sin usar ngrok.
+|2 · Acceso individual|Una pasarela, dos perfiles y adjuntos.|Cada perfil recupera únicamente sus conversaciones.
+|3 · Desde Internet|Un túnel HTTPS y una segunda web en Pages.|Recuperas el mismo chat con datos móviles desde ambas direcciones.
+|4 · Autonomía|Inicio de sesión, diagnóstico y cierre.|Repites las pruebas tras reiniciar y sabes detener el acceso.
+### ¿Por qué hay dos webs?
+La dirección de **ngrok** permite llegar al servicio de tu ordenador. La de **GitHub Pages** entrega una copia de la interfaz al navegador. Desde esa copia, la pregunta viaja directamente por el túnel. Las dos puertas de entrada utilizan la misma pasarela, los mismos modelos y el mismo historial. Si el ordenador se apaga, Pages puede seguir mostrando el formulario, pero nadie podrá conversar.
++Local describe dónde se calcula la respuesta. Al usar el túnel, el tráfico pasa por ngrok. Para esta práctica usa mensajes y archivos ficticios. Guarda las claves en tu gestor de contraseñas y trabaja con una cuenta personal del sistema.
+### Cómo seguir el manual
+Cada capítulo tiene una tarea corta, una comprobación y una pregunta con explicación. Marca un capítulo al superarlo. El navegador recuerda el progreso en ese dispositivo. Puedes imprimir la guía completa o guardarla como PDF. Si una palabra te resulta nueva, abre el glosario de arriba.
+?Si dos personas entran desde distintas webs con el mismo token, ¿qué verán?|Dos historiales separados por web.|El mismo historial.|Dos copias de LM Studio.|2|La pasarela identifica la cuenta por el token. La dirección que has abierto no determina quién eres.
+=Señala qué equipo calcula la respuesta, qué servicio transporta el mensaje y dónde se guarda la conversación.
+@preparar|Preparar el equipo|Antes de abrir la terminal|25
+Vas a preparar una carpeta de trabajo y comprobar las herramientas por separado. Puedes completar todos los capítulos locales sin crear cuentas de GitHub ni de ngrok.
+### 1 · Elige la ruta de tu equipo
+!os
+|Equipo de referencia|Primer intento razonable|Qué debes vigilar
+|Windows 11 · 32 GB RAM · RTX 3060 de 6 GB|Gemma 3 4B IT QAT en GGUF. Usa el motor llama.cpp.|La VRAM de la gráfica y la RAM del sistema se cuentan por separado.
+|MacBook Air M4 · 24 GB unificados|Gemma 3 4B y después Gemma 4 26B A4B QAT. Prueba MLX.|El sistema y la GPU comparten memoria. Comprueba la presión de memoria.
+|Equipo más limitado|Empieza con el ensayo simulado. Prueba después un modelo pequeño compatible.|Para analizar imágenes, el modelo y su variante deben admitir visión.
+En Windows pulsa **Ctrl + Mayús + Esc → Rendimiento** y mira Memoria y GPU. En Mac abre **menú Apple → Acerca de este Mac** y después Monitor de Actividad → Memoria. Anota sistema, memoria disponible, gráfica y espacio en disco antes de descargar modelos.
+### 2 · Instala tres herramientas
+1 [LM Studio](https://lmstudio.ai/download) descarga y ejecuta la IA. Instala la versión para tu sistema, ábrela y completa la bienvenida. Puedes omitir la descarga automática de otro modelo.
+2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.11 o posterior con Tk. En Windows, si el instalador ofrece **Add Python to PATH**, márcalo. En el Mac usa el instalador oficial para disponer de Tk.
+3 [Node.js](https://nodejs.org/en/download) ejecuta la pasarela que atiende al navegador. Descarga una versión LTS de la serie 22 o superior. Cierra y vuelve a abrir la terminal después de instalar.
+### 3 · Descarga y descomprime el kit
+!download
+En Windows usa **Extraer todo** en el ZIP. En Mac haz doble clic en él. Mueve la carpeta `gemma-aula` a tu carpeta personal. Evita carpetas públicas, compartidas o sincronizadas. Abre la carpeta que contiene `aula.py`, `panel.py`, `ensayo.py` y `motor`. No trabajes dentro del ZIP.
+%En el Explorador entra en esa carpeta. Haz clic en la barra de dirección, escribe `powershell` y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Ejecuta las órdenes de una en una.|Abre Spotlight con **Comando + Espacio**, escribe Terminal y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Escribe `cd` y un espacio, arrastra la carpeta que contiene `aula.py` a la ventana y pulsa Intro. La orden `cd` cambia la carpeta de trabajo. Ejecuta las órdenes de una en una.
+>Get-Location\nGet-ChildItem\npy -3 --version\nnode --version\npy -3 -m tkinter|pwd\nls\npython3 --version\nnode --version\npython3 -m tkinter
+La lista debe incluir `aula.py`. Debes ver las versiones y una pequeña ventana de Tk. Ciérrala para continuar. Si Windows reconoce `python` pero no `py -3`, sustituye ese prefijo por `python` después de comprobar `python --version`.
+### 4 · Tu primera prueba, sin descargar una IA
+>PY ensayo.py
+El ensayo crea dos cuentas temporales, simula un modelo y comprueba la separación de los chats. Al terminar retira los datos temporales. Busca **Ensayo superado** tras los cuatro controles. Este ejercicio todavía no prueba la velocidad ni la calidad del modelo.
+~Si aparece «can't open file», comprueba la carpeta actual y el nombre del archivo. Si aparece «node no se reconoce», abre una terminal nueva o revisa la instalación de Node.js.
+?¿Para qué sirve Node.js en este laboratorio?|Para ejecutar la pasarela.|Para descargar el modelo.|Para dar una dirección pública.|1|Python prepara los archivos, Node.js sirve la API y LM Studio hace la inferencia.
+=El ensayo termina correctamente. Has anotado tu hardware y puedes explicar qué función tiene cada herramienta.
+@modelos|Instalar los modelos|Descarga y conversa con Gemma|30
+Un **modelo** es un conjunto de parámetros aprendidos. LM Studio es el programa que los carga y usa para generar respuestas. Descargar guarda los archivos en disco. Cargar ocupa memoria. Ejecutar una pregunta con el modelo cargado se llama **inferencia**.
+### 1 · Descarga primero la variante pequeña
+1 En LM Studio abre **Discover** con el icono de lupa. Busca `gemma-3-4b-it-qat`. Compara el autor, la variante, el tamaño y los formatos. Lee las condiciones de uso del modelo.
+2 Elige **IT** para conversar. En Windows busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF). En Apple Silicon busca una variante MLX compatible con tu versión. Comprueba el distintivo de visión si vas a usar fotografías.
+3 Pulsa **Download** y deja terminar la descarga. Abre **Chat**, selecciona el modelo en la parte superior y despliega las opciones de carga. Para empezar prueba 4096 u 8192 tokens de contexto y el ajuste automático de GPU.
+4 Pide «Explica con una analogía qué es una dirección IP en menos de 60 palabras». Si responde, guarda el nombre exacto de la variante y comprueba que la respuesta está en español.
+### 2 · ¿Qué significan los nombres?
+!model
+**4B** significa unos cuatro mil millones de parámetros. En **26B A4B**, unos cuatro mil millones de los 26 mil millones participan en el procesamiento de cada token. La arquitectura MoE elige expertos para cada paso, pero sigue necesitando almacenar los pesos del modelo. **QAT** indica que el entrenamiento tuvo en cuenta la cuantización, que representa los pesos con menor precisión para reducir su tamaño.
+**GGUF** es un formato habitual de llama.cpp. **MLX** es un entorno optimizado para Apple Silicon. Una misma familia puede tener varias conversiones y cada una puede comportarse de forma distinta. En GGUF comprueba que el paquete de visión incluya el proyector compatible si lo requiere.
+### 3 · Segundo modelo y contexto máximo
+Para reproducir el equipo de referencia busca [Gemma 4 26B A4B IT QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF). Será el modelo principal si cabe. En el equipo de aula puedes completar el recorrido con Gemma 3 4B. El kit acepta uno o dos modelos.
+|Modelo de referencia|Ventana máxima de referencia|Función en el proyecto
+|Gemma 3 4B IT QAT|131.072 tokens|Modelo ligero para las primeras pruebas.
+|Gemma 4 26B A4B QAT|262.144 tokens|Modelo principal en el M4 del ejemplo.
+El **contexto** es lo que cabe en la petición al modelo, incluidos mensajes anteriores, archivos y margen para la respuesta. Un token puede ser parte de una palabra. El historial guardado puede durar meses aunque la ventana de una petición sea limitada.
+1 Retira de la memoria el modelo actual sin eliminarlo del disco. Vuelve a cargarlo con controles manuales. Busca **Context Length** y anota el máximo que admite esa variante.
+2 Aumenta el contexto por etapas y consulta la estimación antes de cargar. Para reproducir la comparativa original usa el máximo de cada variante solo si cabe. Detente si hay errores o el sistema intercambia mucha memoria con el disco.
+3 Prueba un modelo cada vez y anota el contexto realmente cargado. Si reduces el valor, indícalo en la tabla de resultados. La opción de carga automática puede aplicar un ajuste diferente después de reiniciar.
++El límite de contexto del modelo y el límite de la aplicación son independientes. En esta práctica el chat puede generar hasta 4096 tokens por respuesta y aplica límites adicionales a los adjuntos.
+?¿Un modelo 26B A4B ocupa lo mismo que uno de 4B?|Sí, siempre.|Solo cuando utilizas el móvil.|No. Activar una parte de los parámetros no elimina el resto de los pesos.|3|La memoria debe alojar los pesos necesarios y la caché del contexto, entre otros datos.
+=Ya tienes al menos una respuesta real en español. Sabes qué variante has cargado y con cuánto contexto.
+@api|La API local|Cómo habla un programa con la IA|20
+Hasta ahora escribías en la ventana de Chat de LM Studio. Una **API** permite que otro programa envíe una pregunta utilizando un formato acordado. Vamos a comprobar ese intercambio sin abrir el equipo a Internet.
+### 1 · Enciende el servidor de LM Studio
+1 Abre la sección **Developer** de LM Studio. Si no aparece, activa el modo Developer o Power User desde la interfaz de la aplicación. Busca el interruptor de servidor y sus ajustes.
+2 Si ya está encendido en el puerto predeterminado 1234, detenlo antes de cambiarlo. Selecciona **8080**, deja desactivados **Serve on Local Network** y CORS y pulsa **Start Server**. Mantén cargado tu modelo.
+3 Abre [la lista de modelos de tu propio ordenador](http://127.0.0.1:8080/api/v1/models) desde el equipo servidor. Si el navegador bloquea el salto desde HTTPS, escribe la dirección en una pestaña nueva o usa la orden siguiente.
+>curl.exe http://127.0.0.1:8080/api/v1/models|curl http://127.0.0.1:8080/api/v1/models
+Busca `key`, `max_context_length`, `loaded_instances` y `capabilities.vision`. En una instancia cargada, `config.context_length` indica el valor real. Un modelo descargado puede aparecer aunque aún no esté cargado.
+### 2 · Lee la dirección por partes
+!url
+`127.0.0.1` se refiere al dispositivo donde se escribe. En tu teléfono apuntaría al propio teléfono. El **puerto** permite distinguir servicios en una misma máquina. La **ruta** indica la operación dentro del servicio.
+%Comprueba el puerto con esta orden de PowerShell. En LocalAddress debe figurar 127.0.0.1.|Comprueba el puerto con esta orden de Terminal. En la columna NAME busca 127.0.0.1:8080.
+>Get-NetTCPConnection -LocalPort 8080 -State Listen |lsof -nP -iTCP:8080 -sTCP:LISTEN
+~Si aparece `0.0.0.0`, `*` o `::` como dirección de escucha, detén el servidor y revisa la opción de red local. No abras puertos del router ni crees excepciones de entrada para esta práctica.
+### 3 · Distingue la petición de la respuesta
+Un **GET** solicita información. Un **POST** envía datos para procesarlos. En una petición de chat, el cuerpo JSON contiene un nombre de modelo y una lista de mensajes. Este es un ejemplo para leer. En el siguiente capítulo el kit usará el identificador real.
+:POST /v1/chat/completions\n{\n  "model": "identificador-del-modelo",\n  "messages": [{"role": "user", "content": "Di hola"}],\n  "stream": false\n}
+La respuesta compatible con OpenAI contiene el texto en `choices[0].message.content`. El kit consulta también la API nativa `/api/v1` de LM Studio para descubrir modelos y medir el rendimiento.
++Se presupone una cuenta de equipo individual. Si LM Studio exige su propia clave, mantenla activa. Lee la sección «Autenticación de LM Studio» en Ayuda para pasarla al proceso local. Esa clave nunca se introduce en la web del chat.
+?¿Qué significa 127.0.0.1 en el móvil?|El ordenador del aula.|El propio móvil.|El servidor de GitHub.|2|Cada dispositivo tiene su propia dirección de retorno local.
+=La lista devuelve JSON, reconoces la clave de tu modelo y has comprobado que 8080 escucha solo en el equipo.
+@medir|Medir y comparar|¿Merece la pena el modelo más rápido?|25
+Vas a comparar dos aspectos distintos. El tiempo hasta el primer token mide cuánto esperas antes de que empiece a generarse texto. Los tokens por segundo indican la velocidad de generación. La aplicación del kit espera la respuesta completa antes de mostrarla.
+### 1 · Haz una medición comparable
+1 Mantén conectado el equipo a la corriente. Cierra tareas exigentes, carga una sola instancia en LM Studio y deja el servidor en el puerto 8080. Si puedes, prueba con el contexto máximo de la variante.
+2 Ejecuta la orden y escribe el número del modelo que ya está cargado. Se descarta el calentamiento. Las tres preguntas siguientes solicitan el mismo texto sobre una biblioteca escolar, con temperatura 0,3 y un máximo de 128 tokens de salida.
+>PY aula.py medir
+3 Copia los tres resultados en el calculador y anota cuántos tokens generó realmente. No compares directamente una frase de tres tokens con un desarrollo de 128. Si quieres comparar otra variante, retira de memoria la anterior, carga la siguiente y repite.
+!calc
+### 2 · Interpreta el experimento original
+Estas son mediciones del **MacBook Air M4 con 24 GB**, no una previsión para tu equipo. En la ronda de control se usaron tres salidas de 128 tokens por variante, con contexto configurado en 262.144 tokens. Las barras muestran la mediana de ese control.
+!bench
+Ninguno de los tres controles llegó a 50 tokens/s. En otros ensayos, una salida muy corta de Gemma 4 llegó a 50,15. Si solo publicaras ese número, ¿qué expectativa crearías? La variante de 3 bits utilizaba GGUF y la de 4 bits MLX. Cambiaron también el motor y las condiciones térmicas, así que los bits por sí solos no explican el resultado.
+### 3 · Evalúa el español
+Pega la misma tarea en un chat nuevo de cada modelo. No consultes la solución hasta haber recogido las dos respuestas.
+:Usa solo estas fuentes y responde en español en un máximo de 75 palabras. [A] La biblioteca abre de lunes a viernes de 9 a 14 h y presta libros durante 14 días. [B] Desde el 1 de noviembre los viernes cierra a las 12 h. Todo lo demás se mantiene. En diciembre, ¿puedo ir un viernes a las 13 h? ¿Y el jueves? ¿Cuánto dura el préstamo? ¿Qué multa hay por retraso? Cita cada dato.
+?¿Qué respuesta es fiel a las fuentes?|Viernes cerrado a esa hora, jueves abierto, 14 días y multa desconocida.|Ambos días abierto, 14 días y multa desconocida.|Viernes cerrado, jueves abierto, 14 días y multa de 1 €.|1|El aviso B modifica solo el viernes. La multa no figura en las fuentes. Puntúa un punto por cada dato correcto y otro por respetar las citas y el límite de palabras.
+=Entrega una fila por modelo con formato, contexto real, tres velocidades, mediana, tiempo inicial y calidad sobre cinco. Justifica qué modelo elegirías para tu caso.
+@chat|Montar Gemma Chat|Del modelo al chat con token|25
+LM Studio ya entiende peticiones. Ahora necesitas una **pasarela** que compruebe quién llama y limite qué operaciones se pueden realizar. Esa pieza servirá también la web del chat.
+!ports
+### 1 · Prepara la configuración
+Sitúate en la carpeta que contiene `aula.py`. Mantén LM Studio encendido en 8080. En la terminal A ejecuta lo siguiente.
+>PY aula.py configurar
+1 Lee los nombres que devuelve tu ordenador. Si Gemma 4 es el número 2 y Gemma 3 el 1, escribe `2,1` para poner Gemma 4 primero. Si solo tienes el 1, escribe `1`. La numeración cambia de un equipo a otro.
+2 La primera vez aparece una cadena aleatoria de 64 caracteres. Es tu **token personal de Gemma**. Guárdalo ahora en un gestor de contraseñas. No hagas una captura de esta pantalla. Cierra la ventana después de guardarlo si necesitas borrar el contenido visible y abre otra en la misma carpeta.
+3 El kit crea `.gemma-aula` en tu carpeta personal. Allí se guardan la configuración, el servidor generado y los datos privados. La huella que sirve para validar tu clave es distinta de la clave que debes guardar.
+### 2 · Arranca la pasarela
+>PY aula.py servir
+Debe aparecer **Sin token HTTP 401**. Es una buena señal. La pasarela acaba de verificar que rechaza una petición sin credenciales. Mientras esta terminal esté ocupada, el proceso está atendiendo peticiones. Puedes detenerlo con **Ctrl + C**, también en Mac.
+Abre [Gemma Chat local](http://127.0.0.1:8788/) desde el ordenador servidor, escribe tu token y pulsa **Entrar al chat**. En el selector elige tu primer modelo. Envía «Dame un ejemplo sencillo de clave primaria». Repite con el segundo si lo tienes.
+### 3 · Prueba la API desde otra terminal
+%Entra otra vez en la misma carpeta con el Explorador y abre otra ventana de PowerShell desde su barra de dirección.|Pulsa **⌘ + N** dentro de Terminal y vuelve a entrar en la carpeta con `cd` y la ruta. **⌘ + T** abre otra pestaña.
+En la terminal B ejecuta esta orden. Pega el token cuando se solicite y pulsa Intro. El campo no muestra los caracteres.
+>PY aula.py probar
+|Prueba automática|Resultado que debes ver
+|Sin token y con un token aleatorio|401 en ambos casos.
+|Token correcto al pedir la lista|200 y comprobación de los identificadores configurados.
+|Solicitud de saludo por modelo|200 y texto de respuesta para cada modelo que hayas elegido.
+### 4 · Lee las piezas que acabas de montar
+El kit incluye el código fuente completo. Abre estos archivos con un editor. Sigue una petición desde el navegador hasta el modelo.
+|Archivo|Dónde mirar|Qué ocurre
+|`motor/web/chat.js`|`generate` y `request`|Prepara el mensaje y añade la cabecera Authorization.
+|`motor/pasarela.mjs`|`handle`|Sirve la web, valida la petición y elige una ruta.
+|`motor/usuarios.mjs`|`identify`|Resuelve la cuenta a partir de la credencial.
+|`motor/historial.mjs`|`fromChat` y `saveChat`|Recupera el chat, llama al motor y guarda la respuesta cifrada.
+|`motor/adjuntos.mjs`|`modelMessage`|Combina texto e imágenes en el formato de LM Studio.
+**Mini reto de programación.** En `motor/web/index.html` cambia «¿En qué puedo ayudarte?» por «¿Qué practicamos hoy?». Guarda el archivo en UTF-8. Detén la pasarela, repite `configurar` con los mismos modelos y ejecuta `servir`. Recarga la página. El cambio debe verse sin renovar la clave. Modifica siempre las fuentes del kit, porque el servidor generado se reconstruye.
++La API de texto para otras aplicaciones está en `http://127.0.0.1:8788/v1`. Usa un cliente compatible con OpenAI, el token de Gemma como API key y el identificador de tu modelo. Desactiva el envío progresivo con `stream=false`. Las conversaciones guardadas y los adjuntos usan la ruta propia `/v1/conversations` de Gemma Chat.
+?¿Por qué da 401 al abrir /v1/models a través de 8788 sin token?|Falta Internet.|Ha fallado la descarga.|La pasarela protege el recurso.|3|La página de entrada se puede ver sin credenciales. La lista de modelos y los mensajes requieren autorización.
+=Puedes enviar una pregunta desde el navegador y obtener la secuencia 401, 401, 200 y un saludo por modelo desde la terminal.
+@usuarios|Usuarios e historial|Una identidad para cada persona|25
+Dos personas pueden utilizar el mismo modelo sin compartir las conversaciones. Para comprobarlo vas a crear dos identidades de prueba, Azul y Verde. Usa perfiles de navegador distintos o una ventana normal y otra privada.
+!accounts
+### 1 · Abre el administrador en el ordenador servidor
+Deja la terminal A con el servidor en marcha. En la B vuelve a la carpeta del kit.
+>PY aula.py admin
+1 Pulsa **Crear**, escribe `Azul` y copia su token en un lugar privado. Sustituye el portapapeles por otro texto cuando termines. Repite con `Verde`. Tu cuenta personal se administra aparte.
+2 En una ventana entra en [el chat local](http://127.0.0.1:8788/) con Azul. Envía «Nuestro proyecto se llama Faro». En la segunda ventana entra con Verde y envía «Nuestro proyecto se llama Río».
+3 Actualiza el historial con la flecha circular. Cada ventana debe mostrar únicamente su proyecto. Cierra la sesión de Azul, vuelve a entrar y comprueba que recupera Faro.
+4 Selecciona Azul en el administrador y pulsa **Renovar / reactivar**. La clave anterior debe fallar al volver a entrar. La nueva debe recuperar Faro. Comprueba que Verde sigue viendo Río.
+5 Pulsa **Revocar** para Azul. Comprueba que ya no puede hacer peticiones nuevas. Si es otra persona, crea una cuenta nueva.
+6 Para seguir con el mismo usuario de prueba, selecciona Azul y pulsa **Renovar / reactivar**. Guarda su nuevo token, entra con él y recupera Faro. Usarás esta clave en el móvil y en GitHub Pages.
+|Acción|Qué le ocurre al token|Qué le ocurre al historial
+|Editar el alias|Se conserva.|Mantiene el mismo propietario.
+|Renovar o reactivar|Se genera otro y el anterior deja de servir.|Se conserva.
+|Revocar|Se impide el acceso con esa clave.|Permanece en el disco.
+|Eliminar un chat desde la web|La clave sigue funcionando.|Se elimina esa conversación y sus adjuntos.
+### 2 · Entiende qué se está protegiendo
+El servidor asocia el token a un identificador interno. A cada cuenta le corresponde una carpeta y una clave de cifrado para sus conversaciones. El navegador no elige la carpeta de otra persona. Al cambiar de token se mantiene el identificador. Abre `motor/usuarios.mjs` y busca `accountHistory` para seguir esta decisión.
+~La protección separa a los usuarios de la web. El dueño de la sesión del ordenador controla los archivos y sus claves de cifrado. No es cifrado de extremo a extremo. En un aula usa una sesión del sistema por alumno y datos inventados. Revocar una clave no borra lo que alguien ya leyó o copió.
+### 3 · Variante nativa para Mac con Apple Silicon
+El administrador de Python es suficiente para la práctica. El proyecto original utilizó SwiftUI y la autenticación del Mac. Para reproducirlo en macOS 14 o superior con las herramientas de desarrollo de Apple, ejecuta en Terminal, desde el kit, `xcode-select --install` si aún no están instaladas. Espera al final de la instalación y continúa.
+:bash admin-mac/compilar.sh\nopen Gemma-Aula.app
+Pulsa **Desbloquear** y usa Touch ID o la contraseña de tu Mac. El panel nativo consulta el mismo registro. Al cabo de cinco minutos sin uso se bloquea. Ese desbloqueo protege la interfaz nativa. El acceso a los archivos depende también de que protejas la sesión del sistema.
+?Un compañero deja el grupo y llega otra persona. ¿Qué conviene hacer?|Cambiar el alias y renovar la clave.|Revocar la cuenta anterior y crear otra.|Compartir el token personal.|2|Una renovación conserva todo el historial. Una persona distinta debe tener su propio identificador.
+=Comprueba la separación de Azul y Verde, la renovación sin pérdida de historial y el rechazo de la clave revocada. Registra los resultados sin enseñar tokens.
+@adjuntos|Imágenes y archivos|Pregunta por una imagen y un documento|20
+Un modelo con visión puede interpretar una captura. Para un documento de texto, el navegador extrae su contenido y lo incluye junto a la pregunta. Comprueba siempre la vista previa para saber qué ha recibido el sistema.
+!attach
+### 1 · Usa las muestras del kit
+1 Entra con la cuenta Azul. Abre un chat nuevo con un modelo que tenga `vision: true`. Pulsa el clip y selecciona `muestra.png` y `notas.txt` en la carpeta del kit. También puedes arrastrarlos o pegar una captura.
+2 Pulsa la tarjeta de la imagen para ampliarla. Abre ahora la del texto y comprueba el número de pedido. Prueba a retirar un adjunto con la cruz y vuélvelo a añadir.
+3 Envía esta misma pregunta con cada modelo en un chat distinto. Así evitas que uno repita lo que ya ha respondido el otro.
+:Responde en español solo con el color de la figura del centro de la imagen y el número que aparece en el archivo adjunto.
+El resultado esperado es **azul y 6832**. La puntuación y el orden pueden variar. Comprueba además si conserva ambos datos al preguntar «¿Qué número acabamos de leer?» dentro del mismo chat.
+### 2 · Compara dos tipos de PDF
+Adjunta `prueba.pdf`, abre su tarjeta y localiza «El pedido es 6832». Después prepara `escaneado.pdf`. En la segunda vista previa debe aparecer la figura. Una página sin texto se convierte en imagen. Si el PDF mezcla texto y gráficos en la misma página, puede extraerse solo el texto. Adjunta una captura del gráfico si lo necesitas.
+|Tipo|Qué recibe el modelo
+|JPG, PNG o WebP|Una imagen optimizada. HEIC depende del navegador.
+|PDF|Texto por páginas. Las páginas sin texto se preparan como imágenes.
+|DOCX y PPTX|Texto de párrafos o diapositivas. Puede perderse el diseño y los gráficos.
+|XLSX|Referencias y valores de celdas. No se ejecutan macros ni se recalculan fórmulas.
+|TXT, CSV, JSON o código|Texto para analizar. No se ejecuta el programa.
+### 3 · Comprueba los límites
+Se admiten **4 archivos de hasta 15 MB cada uno** antes de la conversión, hasta 100.000 caracteres extraídos por envío y PDF de hasta 80 páginas. Hay un máximo de 4 imágenes por mensaje y 8 por conversación, incluidas las páginas escaneadas. También se limita el tamaño final de la petición y del historial. Una suma de archivos válidos puede superar ese límite.
+Abre otra vez el chat desde el historial. Deben conservarse las versiones procesadas, no necesariamente los originales. Prueba a añadir cinco archivos a la vez. Debe aparecer un aviso antes del envío.
+~Utiliza documentos ficticios, sin información personal. El contenido puede incluir instrucciones engañosas o datos ocultos. Revisa la vista previa, contrasta la respuesta con el original y no ejecutes órdenes que aparezcan en un archivo desconocido.
+?El modelo no ha visto un gráfico de un documento de Word. ¿Qué harías?|Aumentar el número de usuarios.|Abrir más túneles.|Revisar el texto extraído y adjuntar una captura del gráfico.|3|El extractor de documentos puede perder imágenes y maquetación.
+=Recuperas el pedido y el color correctos y explicas por qué un PDF escaneado consume el cupo de imágenes.
+@tunel|Acceso con ngrok|Lleva el chat a tu móvil|30
+Hasta aquí todo ha funcionado en un solo equipo. Para llegar desde Internet usarás un **túnel**. Un agente en tu ordenador inicia una conexión saliente a ngrok. El servicio ofrece una dirección HTTPS y entrega las peticiones a la pasarela local. Deja 8080 y 8788 en la interfaz de retorno local.
+!keys
+### 1 · Prepara tu cuenta
+1 Completa antes los controles locales de `probar` y el ensayo de separación de perfiles. Esta fase es opcional si la red del centro no permite publicar servicios. Usa únicamente cuentas autorizadas.
+2 Crea tu cuenta en [ngrok](https://dashboard.ngrok.com/signup) e instala el agente oficial siguiendo [la guía para tu sistema](https://ngrok.com/download). Abre una terminal nueva en la carpeta del kit y ejecuta `ngrok version`. Debe aparecer una versión 3 del agente.
+3 En el panel abre [Domains](https://dashboard.ngrok.com/domains) y localiza tu **dev domain**. El plan gratuito incluye un dominio de desarrollo asignado. Copia el nombre exacto de tu cuenta. No necesitas comprar un dominio. Hay cuotas y pueden cambiar.
+4 En [Your Authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) localiza la credencial del agente. No la pegues en la web de Gemma ni en una orden que quede registrada. El kit la solicitará con la entrada oculta.
+### 2 · Vincula el dominio
+Detén `servir` con **Ctrl + C** en la terminal A. Mantén encendido el servidor de LM Studio. Si ya tienes cuenta en GitHub, prepara el nombre de usuario. Si todavía no, puedes dejarlo en blanco y repetir este paso al publicar.
+>PY aula.py vincular
+Escribe el dominio asignado sin rutas, después el usuario de GitHub sin @ y por último el authtoken de ngrok. El kit crea una configuración privada independiente en `.gemma-aula/privado/ngrok.yml`. Contiene la credencial del agente. No subas ese archivo ni la carpeta a un repositorio.
+>PY aula.py internet
+Este comando inicia la pasarela, comprueba el rechazo sin token y a continuación ejecuta el agente. Sustituye a `servir` mientras usas Internet. Deja la ventana abierta. La aplicación desactiva la inspección local de las peticiones. ngrok sigue siendo un intermediario de red.
+### 3 · Haz una prueba fuera de la wifi
+1 Desconecta la wifi del móvil y entra desde datos móviles en `https://TU-DOMINIO`. Si aparece el aviso inicial de ngrok, verifica que el dominio es el tuyo antes de continuar. Nunca compartas una dirección con una clave en la URL.
+2 Introduce el token de Azul. Abre su conversación Faro. Haz una pregunta y comprueba en el ordenador que se sincroniza al actualizar. Cierra la sesión en el móvil.
+3 Abre `https://TU-DOMINIO/v1/models` en otra pestaña sin cabecera de autorización. Tras el aviso de ngrok debe aparecer el error 401. El formulario público se puede ver, pero no se pueden consultar los modelos sin token.
+4 Detén la terminal A con Ctrl + C. Recarga la dirección desde el móvil y comprueba que el servicio ya no está disponible. Ejecuta `internet` de nuevo. El mismo dominio debe volver a funcionar.
++Durante el proyecto se valoraron LM Link y un túnel temporal. LM Link permite conectar dispositivos dentro de su ecosistema. Para una web y clientes de API independientes se eligió una URL HTTPS fija con autorización propia. Una URL estable no garantiza que el equipo esté encendido.
+?¿Qué puerto debe recibir el tráfico del túnel?|8788, donde se valida el token.|8080, directamente en LM Studio.|El de administración del sistema.|1|Exponer el motor directamente omitiría las comprobaciones y restricciones de la pasarela.
+=Has probado el acceso con datos móviles y has visto que la misma dirección vuelve a funcionar después de detener y arrancar el túnel.
+@pages|Publicar con Pages|Publica tu segunda interfaz|25
+Un **repositorio** es una carpeta con historial de cambios. GitHub aloja esa carpeta y GitHub Pages puede publicar los archivos de una web estática. Vamos a subir solo la interfaz creada para tu dominio.
+### 1 · Prepara la copia pública
+Crea una cuenta en [GitHub](https://github.com/signup) si aún no la tienes. Si dejaste el usuario en blanco, detén `internet`, repite `vincular` con tu dominio y tu nombre de GitHub, y pulsa Intro en el último campo para conservar el authtoken. Vuelve a ejecutar `internet`.
+Con el túnel activo, abre la terminal B en el kit.
+>PY aula.py pages
+Aparecerá la carpeta `publica` con **12 archivos**. Localiza `index.html`, `chat.js`, `chat.css` y `adjuntos.js`. Comprueba en un editor que la llamada `fetch` de `chat.js` apunta a tu dominio seguido de `/v1/`. Puedes compartir el dominio, pero nunca una credencial.
+!tree
+### 2 · Sube los archivos con el navegador
+1 En [Nuevo repositorio](https://github.com/new) elige tu cuenta como propietario y escribe `gemma-chat`. Elige **Public**, añade un README para crear la rama inicial y pulsa **Create repository**. Si ya existe, evita sobrescribirlo. Usa un nombre nuevo y ajusta la ruta final.
+2 Abre **Add file → Upload files**. Entra en `publica` y arrastra sus 12 archivos. Comprueba que `index.html` quedará en la raíz y no dentro de una subcarpeta. Revisa la lista antes de confirmar. Escribe «Publicar interfaz de Gemma» y pulsa **Commit changes**.
+3 Abre **Settings → Pages → Build and deployment**. En **Source** elige **Deploy from a branch**. Selecciona la rama `main`, la carpeta `/ (root)` y pulsa **Save**.
+4 Espera a que termine el despliegue. Consulta **Actions** si tarda. Vuelve a Pages y abre **Visit site**. La dirección habitual será `https://TU-USUARIO.github.io/gemma-chat/`.
+### 3 · Prueba el recorrido completo
+Entra desde Pages con Azul y abre Faro. Añade «El faro está en la costa». Abre la web de ngrok con el mismo token y actualiza la lista. Verifica ese mensaje en Faro. Abre después la conversación de la figura azul del capítulo 8 y comprueba que recuperas también su adjunto. Entra ahora con Verde y comprueba la separación.
+**¿Qué es CORS?** El navegador comprueba si el servidor permite leer respuestas desde el origen de la web. El origen de Pages termina en `.github.io`, sin el nombre del repositorio. La pasarela permite el origen configurado y sigue exigiendo el token. CORS por sí solo no autentica a nadie.
+~Si cambias el dominio o la selección de modelos, regenera los archivos. Renombra primero la carpeta publica anterior, vuelve a ejecutar pages y sustituye los archivos del repositorio. Usa un repositorio dedicado y no publiques claves reales ni registros de usuarios.
+?¿Dónde se ejecuta la IA cuando entras desde Pages?|En GitHub.|En el ordenador que mantiene abierto LM Studio.|En el móvil.|2|Pages aloja el HTML y el JavaScript. La aplicación que recibes en el navegador sigue contactando con tu equipo.
+=Abres el mismo chat en dos direcciones y compruebas que ninguna clave ha quedado publicada en el repositorio.
+@inicio|Inicio automático|Qué ocurre al reiniciar el equipo|20
+Primero debes poder arrancar y detener cada pieza a mano. Añadir la aplicación al inicio de sesión es opcional y publica el servicio en Internet cada vez que entres en tu cuenta. Hazlo únicamente en tu propio equipo y con permiso de la persona responsable.
+### 1 · Ensaya el arranque en una terminal
+1 Comprueba que has completado `vincular` y que conoces la dirección fija. Detén `internet` para no tener dos procesos ocupando el mismo puerto.
+2 Ejecuta `lms --help`. **lms** es la herramienta de terminal de LM Studio. Si no aparece, abre LM Studio, revisa su configuración de CLI y vuelve a abrir la terminal.
+3 Comprueba que LM Studio permite cargar bajo demanda los modelos configurados, o deja cargados los que quieras usar. Si el servidor ya funciona en 8080, el lanzador lo reutiliza. El contexto de una carga automática puede diferir del que elegiste a mano.
+>PY aula.py sesion
+Si LM Studio está detenido, el kit intenta ejecutar `lms daemon up` y `lms server start --bind 127.0.0.1 --port 8080`. Después inicia la pasarela y el túnel. Comprueba en otra terminal las respuestas con `aula.py probar`. Detén el ensayo con Ctrl + C.
+### 2 · Genera el lanzador
+>PY lanzador.py
+%Haz doble clic en `Gemma-Sesion.cmd`. Si funciona, detén la prueba. Pulsa **Windows + R**, escribe `shell:startup` y pulsa Intro. Crea en esa carpeta un **acceso directo** al archivo .cmd que permanece dentro del kit. No muevas el original.|Haz doble clic en `Gemma-Sesion.command`. Si funciona, detén la prueba. Abre **Ajustes del Sistema → General → Ítems de inicio y extensiones**. En «Abrir al iniciar sesión» pulsa + y añade el lanzador de tu carpeta del kit.
+En la instalación original de Mac se utilizó un agente de `launchd` en segundo plano. Aquí se usa una terminal visible para que puedas verla, detenerla y leer sus errores. Mantén la carpeta del kit en su ubicación y usa el mismo usuario del sistema.
+### 3 · Reinicia y verifica
+Guarda tus trabajos y reinicia. Inicia sesión, espera a tener conexión y observa la terminal. Desde otro dispositivo comprueba la URL, el acceso con el token anterior y una pregunta nueva con cada modelo. Revisa el contexto cargado en `/api/v1/models`. Si necesitas el máximo, carga los modelos manualmente con ese ajuste y vuelve a comprobarlo.
+~Un dominio fijo conserva el nombre. Si el ordenador se apaga, pierde la red o entra en reposo, el servicio deja de responder. En un Mac portátil conectado a la corriente no des por supuesto que cerrar la tapa mantendrá el servicio. Para la práctica déjala abierta y comprueba la disponibilidad desde el móvil.
+### 4 · Retira el inicio automático
+%Elimina únicamente el acceso directo que creaste en `shell:startup`.|Selecciona el lanzador en los ítems de inicio y pulsa el botón menos.
+Pulsa **Ctrl + C** en la terminal que mantiene el túnel. La ventana de este lanzador puede pedir Intro para cerrarse. Detén también el servidor de LM Studio si has terminado. Si iniciaste el proceso sin interfaz con `lms daemon up`, puedes pararlo con `lms daemon down` cuando nadie esté usando el equipo.
+?¿Qué garantiza un dominio fijo?|Que el ordenador siempre está disponible.|Que el navegador guarda el modelo.|Que puedes reutilizar el mismo nombre al conectar el túnel.|3|La disponibilidad exige además energía, red, motor, pasarela y agente activos.
+=Documenta qué arrancó al iniciar sesión y qué tuviste que volver a cargar. Si estás en el aula, describe el procedimiento sin activar el arranque automático.
+@entrega|Prueba final|Demuestra que sabes operarlo|20
+Trabaja en pareja. Una persona opera el servidor y la otra se conecta como invitada. Intercambiad los papeles. No os enviéis el authtoken de ngrok, la clave personal del titular ni los archivos de configuración.
+### 1 · Justifica con pruebas lo que has construido
+!matrix
+### 2 · Provoca una incidencia controlada
+Con Pages abierto, detén el túnel y pide una respuesta. Observa si la interfaz sigue visible. Escribe una hipótesis antes de volver a arrancarlo. Comprueba cuál de las piezas ha fallado. Si solo trabajas en local, detén `servir` y prueba la misma pregunta directamente en LM Studio.
+### 3 · Entrega una memoria breve
+Descarga la plantilla y ábrela con tu editor. Sustituye los huecos por tus resultados. Añade un diagrama propio con las dos direcciones, los puertos y la ubicación del historial. Explica qué parte realiza la inferencia y en qué punto se valida la identidad.
+!template
+|Criterio|Puntos|Evidencia esperada
+|Arquitectura|2|Recorrido correcto y distinción entre 8080 y 8788.
+|Modelo y rendimiento|2|Contexto, mediana, tiempos, calidad en español y elección justificada.
+|Autorización e historial|2|Pruebas con dos perfiles, renovación y revocación sin mostrar secretos.
+|Uso multimodal|2|Respuesta conjunta, prueba de PDF y explicación de límites.
+|Publicación y diagnóstico|2|Sincronización, incidencia inducida y cierre seguro.
+Si el centro no permite crear túneles, documenta las cuatro primeras partes localmente y demuestra la última con el simulador, el código de `publica` si lo has generado y el diagnóstico de la incidencia local. Identifica claramente qué pruebas fueron simuladas.
+### 4 · Cierra la práctica
+Si no quieres conservar los chats de prueba, elimínalos desde la cuenta correspondiente antes de revocar su token. Revoca las claves temporales, cierra las sesiones y detén el túnel. Retira el inicio automático si lo habilitaste para el ejercicio. En un equipo compartido acuerda con el docente la retirada de los datos privados. No borres carpetas ajenas ni subas el registro.
+?La web de Pages abre, pero nadie recibe respuestas. ¿Qué compruebas primero?|LM Studio, pasarela y túnel, en ese orden.|El color del botón.|Cambiar de cuenta de GitHub.|1|Aísla el fallo desde el servicio local hasta la conexión pública. Una interfaz accesible no demuestra que la IA esté funcionando.
+=Tu memoria distingue pruebas reales y simuladas, no contiene secretos y otra persona puede seguir tu explicación.
+@glosario|Glosario|Palabras que vas a encontrar|0
+!gloss
+@ayuda|Ayuda|Si algo falla, empieza aquí|0
+Comienza por el primer paso que no dé el resultado esperado. Cambia una sola cosa y repite la prueba. No compartas capturas que muestren tokens o conversaciones reales.
+!help
+## Referencias oficiales
+Las pantallas cambian con las versiones. Usa estas referencias para contrastar opciones y límites antes de publicar.
+1 **LM Studio** · [Requisitos](https://lmstudio.ai/docs/app/system-requirements) · [Listado de modelos](https://lmstudio.ai/docs/developer/rest/list) · [Servidor local](https://lmstudio.ai/docs/cli/serve/server-start) · [Carga y contexto](https://lmstudio.ai/docs/cli/local-models/load) · [Chat y estadísticas](https://lmstudio.ai/docs/developer/rest/chat) · [Ejecución sin interfaz](https://lmstudio.ai/docs/developer/core/headless) · [LM Link](https://lmstudio.ai/docs/lmlink).
+2 **Modelos** · [Gemma 3](https://ai.google.dev/gemma/docs/core/model_card_3) · [Gemma 4](https://huggingface.co/google/gemma-4-26B-A4B-it) · [Gemma 3 QAT](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) · [Gemma 4 QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF).
+3 **ngrok** · [Inicio](https://ngrok.com/docs/start) · [Opciones del agente](https://ngrok.com/docs/gateway/agent/cli) · [Límites gratuitos](https://ngrok.com/docs/pricing-limits/free-plan-limits).
+4 **GitHub** · [Qué es Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages) · [Configurar la publicación](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+5 **Inicio de sesión** · [Windows](https://support.microsoft.com/es-es/windows/experience/startup-boot/configure-startup-applications-in-windows) · [macOS](https://support.apple.com/es-es/guide/mac-help/mh15189/mac).
+6 **Código y licencias** · [Repositorio del laboratorio](https://github.com/iesataulfoargentasor/gemma-chat-aula) · [PDF.js](https://github.com/mozilla/pdf.js) · [zip.js](https://github.com/gildas-lormeau/zip.js). Las licencias de las bibliotecas se incluyen en el kit. Las fuentes tipográficas Manrope e Inter se sirven desde este sitio.

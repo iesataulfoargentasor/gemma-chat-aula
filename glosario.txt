@@ -1,0 +1,31 @@
+API|Conjunto de operaciones que ofrece un programa a otro. Gemma Chat pide respuestas a LM Studio a través de su API.
+Authtoken|Credencial privada del agente de ngrok. Identifica al propietario del túnel ante ngrok.
+Bearer|Forma de presentar una credencial en la cabecera Authorization. Quien conozca ese token puede utilizarlo, por eso debe protegerse.
+Cliente|Programa que realiza una petición. El navegador del móvil es un cliente.
+CLI y terminal|La terminal es la ventana donde escribes órdenes. Una CLI es la interfaz de un programa que acepta esas órdenes.
+Contexto|Información que el modelo puede tener en cuenta en una petición. Se mide en tokens e incluye espacio para la respuesta.
+CORS|Mecanismo del navegador para controlar si una web puede leer la respuesta de otro origen. El servidor sigue teniendo que validar la identidad.
+CPU, GPU, RAM y VRAM|La CPU ejecuta instrucciones generales. La GPU realiza muchas operaciones en paralelo. La RAM y la memoria gráfica guardan datos en uso. En Apple Silicon se comparte un conjunto de memoria.
+Cuantización y QAT|Una representación más compacta de los pesos reduce su tamaño. En QAT el entrenamiento ya tiene en cuenta esa representación.
+Dominio|Nombre de un servicio en Internet. Un dominio fijo se puede reutilizar aunque se detenga el túnel.
+GGUF y MLX|GGUF es un formato de archivo de modelos común en llama.cpp. MLX es un entorno de cálculo para Apple Silicon. Identifica qué versión concreta descargaste.
+GitHub y Pages|GitHub guarda proyectos y cambios. Pages publica archivos estáticos de un repositorio para que los abra un navegador.
+Historial|Mensajes conservados para recuperar un chat. En este proyecto se cifran en el ordenador servidor con una clave por cuenta.
+HTTP y HTTPS|Reglas para intercambiar solicitudes y respuestas. HTTPS protege el transporte hasta el servicio que termina la conexión segura.
+Inferencia|Proceso de aplicar un modelo entrenado a una entrada para obtener una respuesta.
+JSON|Formato de texto con campos y valores. En la lista de modelos, key contiene el identificador de cada modelo.
+LM Studio|Aplicación que descarga, carga y ejecuta modelos y ofrece una API local.
+Localhost|El dispositivo actual. La dirección IPv4 de retorno local usada aquí es 127.0.0.1.
+MoE|Mezcla de expertos. El modelo selecciona parte de sus bloques para procesar cada token. La memoria necesaria no se deduce solo de los parámetros activos.
+Multimodal|Capaz de procesar más de un tipo de entrada. En este proyecto se combinan texto e imágenes.
+Node.js|Entorno que permite ejecutar JavaScript fuera del navegador. Atiende las peticiones del chat en el puerto 8788.
+Origen|Combinación de protocolo, nombre de equipo y puerto. La ruta de un repositorio no forma parte del origen.
+Pasarela|Programa intermedio que comprueba la credencial y decide si la petición puede llegar al modelo o al historial.
+Puerto|Número con el que el sistema distingue procesos de red. En el laboratorio usamos 8080 para LM Studio y 8788 para la pasarela.
+Python|Lenguaje utilizado para configurar el laboratorio, generar la web y crear el panel local de usuarios.
+Repositorio y commit|El repositorio contiene el proyecto y su historial de versiones. Un commit guarda una revisión identificable de los archivos.
+Servidor|Programa que escucha peticiones y devuelve resultados. También se llama servidor al equipo que lo ejecuta.
+Token de acceso|Secreto que identifica tu cuenta en Gemma Chat. No lo compartas con compañeros ni lo confundas con el authtoken de ngrok.
+Token del modelo|Unidad de texto que procesa la IA. Puede equivaler a una palabra, parte de ella o un signo. Tokens por segundo mide la velocidad de generación.
+Túnel|Conexión entre un agente del ordenador y un servicio externo. Permite alcanzar desde Internet la aplicación local seleccionada.
+URL|Dirección completa de un recurso, incluido el protocolo, el nombre del servidor y una ruta opcional.

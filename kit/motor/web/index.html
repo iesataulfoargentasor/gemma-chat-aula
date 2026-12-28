@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#fff6ea">
+<title>Gemma · Chat</title>
+<link rel="icon" href="/gemma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/chat.css">
+<script defer src="/adjuntos.js"></script>
+<script defer src="/chat.js"></script>
+</head>
+<body>
+<section id="login" aria-label="Acceso">
+<div class="land" aria-hidden="true"></div>
+<form id="enter" autocomplete="off">
+<h1><img src="/gemma.svg" alt="">Gemma</h1>
+<p>Introduce tu token para empezar a conversar.</p>
+<div class="key"><i data-i="key"></i><input id="token" type="password" aria-label="Token de acceso" placeholder="Token de acceso" autocomplete="off" spellcheck="false" autocapitalize="off" required maxlength="160"><button type="button" class="icon" id="show" aria-label="Mostrar token"><i data-i="eye"></i></button></div>
+<button id="go" class="primary" type="submit"><span>Entrar al chat</span><i data-i="arrow"></i></button>
+<small><i data-i="lock"></i>El token solo se usa en esta pestaña.</small>
+<div id="feedback" role="alert"></div>
+</form>
+</section>
+<div id="app" hidden>
+<button id="veil" aria-label="Cerrar menú" tabindex="-1"></button>
+<aside aria-label="Menú de conversaciones" id="panel">
+<div class="brand"><img src="/gemma.svg" alt="">Gemma<button id="close" class="icon" aria-label="Ocultar menú"><i data-i="left"></i></button></div>
+<button class="primary" id="new"><i data-i="plus"></i>Nuevo chat</button>
+<div class="historyHeading"><h2>Conversaciones</h2><button class="icon" id="refresh" title="Actualizar historial" aria-label="Actualizar historial"><i data-i="again"></i></button></div>
+<nav id="history" aria-label="Conversaciones guardadas en el Mac"></nav>
+<div class="saved"><i data-i="lock"></i>Historial en el Mac</div>
+<button id="logout"><i data-i="out"></i>Cerrar sesión</button>
+</aside>
+<main id="main" class="empty">
+<header><button id="open" class="icon" aria-label="Abrir menú"><i data-i="menu"></i></button>
+<label class="model"><select id="models" aria-label="Modelo Gemma"><!--MODELOS--></select><i data-i="down"></i></label>
+<button id="theme" class="icon" aria-label="Modo oscuro"><i data-i="moon"></i></button></header>
+<section id="feed" aria-label="Mensajes" tabindex="0"><div id="thread" role="log" aria-live="polite"></div></section>
+<div id="dock">
+<div id="welcome"><img src="/gemma.svg" alt=""><h2>¿En qué puedo ayudarte?</h2></div>
+<div id="notice" role="status" hidden></div>
+<form id="composer">
+<div id="files" hidden aria-live="polite"></div>
+<div class="composerLine">
+<input type="file" id="pick" multiple hidden>
+<button type="button" class="icon" id="attach" title="Adjuntar imágenes o archivos" aria-label="Adjuntar imágenes o archivos"><i data-i="clip"></i></button>
+<textarea rows="1" id="prompt" aria-label="Mensaje" placeholder="Escribe un mensaje…" maxlength="120000"></textarea>
+<button id="send" type="submit" title="Enviar mensaje" aria-label="Enviar mensaje"><i data-i="send"></i></button></div></form>
+<small id="hint">Hasta 4 archivos · 15 MB por archivo · Imágenes, PDF, Word, Excel, PowerPoint y texto</small>
+<div id="suggest"><button><i data-i="book"></i>Explicar</button><button><i data-i="pen"></i>Redactar</button><button><i data-i="code"></i>Programar</button></div>
+</div>
+<footer>Gemma puede equivocarse. Comprueba las respuestas.</footer>
+</main>
+</div>
+<div id="dropzone"><i data-i="clip"></i>Suelta los archivos aquí</div>
+<dialog id="preview" aria-labelledby="filename"><div class="topPreview"><strong id="filename"></strong><button class="icon" id="closePreview" aria-label="Cerrar vista previa"><i data-i="x"></i></button></div><div id="detail"></div><small>Este es el contenido que recibe Gemma. Los documentos se convierten en texto y las imágenes se optimizan.</small></dialog>
+</body></html>

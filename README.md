@@ -1,0 +1,35 @@
+# Tu propio chat con IA local
+
+[Empezar el laboratorio](https://iesataulfoargentasor.github.io/gemma-chat-aula/) · [Kit de prácticas](https://iesataulfoargentasor.github.io/gemma-chat-aula/gemma-aula.zip) · [Memoria de laboratorio](https://iesataulfoargentasor.github.io/gemma-chat-aula/memoria.txt)
+
+Guía en español del IES Ataulfo Argenta. En doce capítulos montarás un chat local, compararás modelos y comprobarás con dos cuentas de prueba cómo se separan los historiales. Después podrás acceder con el móvil por ngrok y servir una segunda interfaz desde GitHub Pages.
+
+## Para el alumnado
+
+Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). En el capítulo 2 elige Windows o macOS y descarga el kit. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.11 o posterior con Tk y Node.js 22 o posterior.
+
+Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
+
+## Para el profesorado
+
+- **Sesión 1** · Recorrido de un mensaje, preparación del equipo y modelos.
+- **Sesión 2** · API, mediciones y elección justificada del modelo. [Datos del experimento](docs/mediciones.csv).
+- **Sesión 3** · Chat, cuentas, historial y documentos.
+- **Sesión 4** · Túnel y publicación con autorización del centro.
+- **Sesión 5** · Arranque, diagnóstico, entrega y cierre. [Rúbrica](https://iesataulfoargentasor.github.io/gemma-chat-aula/#entrega).
+
+Si el aula no permite túneles, realiza los capítulos 1 a 8 y documenta qué verificaciones de la entrega quedan pendientes. El ensayo simulado ayuda a distinguir un fallo de la aplicación de un problema al cargar el modelo.
+
+## Mantenimiento
+
+Edita `manual.txt`, `glosario.txt` y `ayuda.txt` para cambiar los contenidos. Las hojas de estilo y la lógica interactiva están en `docs/assets`. El código de la práctica reside en `kit`. Desde la raíz del repositorio ejecuta en macOS, o sustituye `python3` por `py -3` en Windows, las siguientes órdenes.
+
+```sh
+python3 -B kit/ensayo.py
+python3 -B construir.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Abre [la vista previa local](http://127.0.0.1:8000/). El generador reconstruye el HTML, empaqueta una lista explícita de archivos y actualiza la suma SHA-256. GitHub Pages sirve la carpeta `docs` de la rama `main`.
+
+Las fuentes Inter y Manrope y las bibliotecas PDF.js y zip.js se distribuyen con sus licencias en `docs/assets` y `kit/motor/web`, respectivamente. Los modelos se descargan por separado en LM Studio.

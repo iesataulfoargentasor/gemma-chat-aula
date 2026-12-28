@@ -1,0 +1,27 @@
+GEMMA CHAT · MEMORIA DE LABORATORIO
+Grupo y fecha ___________________________________
+
+1. Dibuja el recorrido de una pregunta desde el móvil al modelo y de vuelta.
+¿Dónde actúan 8080 y 8788? ¿Qué piezas siguen funcionando si apagas el servidor?
+
+2. Equipo, sistema, versión de LM Studio, GPU y memoria
+Modelo | formato | contexto máximo y real | tokens/s 1, 2, 3 | mediana | primer token (s) | calidad /5
+A
+B
+¿Qué sacrificas al elegir tu modelo? Justifica tu respuesta con una evidencia.
+
+3. Pruebas. Registra el resultado real y señala qué has simulado o no has podido probar.
+Sin clave / clave incorrecta / clave válida
+Azul y Verde / renovación / revocación
+Color y pedido / PDF de texto / PDF escaneado
+Mismo chat en dos interfaces / acceso desde datos móviles
+Reinicio y contexto tras recargar
+
+4. Incidencia provocada
+Qué detuve, qué esperaba, qué observé, cómo lo resolví y qué volví a comprobar.
+
+5. Privacidad y cierre
+¿Quién puede acceder a los datos del disco? ¿Qué se publica y qué se queda local?
+¿Qué servicios y cuentas he desactivado?
+
+Nunca incluyas tokens, contraseñas, archivos de configuración ni conversaciones de otras personas.

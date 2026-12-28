@@ -1,0 +1,126 @@
+'use strict';
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const root=document.documentElement;
+const store='aula-ia.gemma.v1';
+let progress={};
+try{progress=JSON.parse(localStorage.getItem(store)||'{}')||{}}catch{}
+function persist(){try{localStorage.setItem(store,JSON.stringify(progress))}catch{}}
+function selectOS(os){
+ root.dataset.platform=os;
+ all('[data-system]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.system===os));
+}
+selectOS(progress.os||(/Mac|iPhone|iPad/.test(navigator.platform)?'mac':'win'));
+all('[data-system]').forEach(b=>b.onclick=()=>{progress.os=b.dataset.system;selectOS(progress.os);persist()});
+function drawer(on){
+ document.body.classList.toggle('drawer',on);
+ $('#menu').setAttribute('aria-expanded',on);
+ $('#menu').setAttribute('aria-label',on?'Cerrar itinerario':'Abrir itinerario');
+ if(on)($('aside [aria-current]')||$('aside a')).focus();
+}
+$('#menu').onclick=()=>drawer(!document.body.classList.contains('drawer'));
+$('#shade').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);$('#menu').focus()}});
+const chapters=all('aside nav a');
+function switchPage(){
+ const id=location.hash.slice(1);
+ const article=all('article').find(x=>x.id===id)||$('#intro');
+ all('article').forEach(x=>x.classList.toggle('live',x===article));
+ all('nav a').forEach(a=>{
+  if(a.hash==='#'+article.id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current')
+ });
+ drawer(false);
+ document.title=article.querySelector('h1').innerText.replaceAll('\n',' ')+' · Aula IA';
+ const item=$('aside a[aria-current]');
+ if(item&&$('aside').clientHeight){
+  const menu=$('aside');
+  if(item.offsetTop<menu.scrollTop||item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight)
+   menu.scrollTop=Math.max(0,item.offsetTop-200);
+ }
+ if(location.hash)$('#contenido').focus({preventScroll:true});
+ window.scrollTo(0,0)
+}
+function update(){
+ let count=0;
+ chapters.forEach((a,i)=>{
+  const checked=!!progress[a.hash];
+  $(a.hash+' [data-check]').checked=checked;
+  a.classList.toggle('done',checked);
+  a.firstElementChild.textContent=checked?'✓':i+1;
+  if(checked)count++;
+ });
+ $('#progress').value=count;
+ $('#percent').textContent=Math.round(100*count/chapters.length)+' %';
+ $('#state').textContent=count+' de '+chapters.length+' capítulos completados';
+ all('[data-test]').forEach(c=>c.checked=!!progress['t'+c.dataset.test]);
+}
+all('[data-check],[data-test]').forEach(c=>c.onchange=()=>{
+ progress[c.hasAttribute('data-check')?'#'+c.closest('article').id:'t'+c.dataset.test]=c.checked;
+ persist();update();
+});
+$('#reset').onclick=()=>{if(confirm('¿Borrar las marcas y las comprobaciones guardadas en este navegador?')){progress={os:root.dataset.platform};persist();update()}};
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{drawer(false);if(a.hash===location.hash)switchPage()}));
+window.addEventListener('hashchange',switchPage);
+all('.copy').forEach(button=>button.onclick=async()=>{
+ const code=button.closest('.cmd').querySelector('code'),text=button.lastChild;
+ try{await navigator.clipboard.writeText(code.textContent);text.textContent='Copiado'}
+ catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(code);text.textContent='Usa Ctrl o ⌘ + C'}
+ setTimeout(()=>text.textContent='Copiar',2200)
+});
+const routes=[
+ 'La web de ngrok o la copia de GitHub Pages prepara la pregunta. El navegador envía el mensaje al mismo dominio de ngrok.',
+ 'El agente que has iniciado crea una conexión saliente. ngrok lleva las peticiones HTTPS hasta el puerto 8788 de tu ordenador.',
+ 'La pasarela valida el token, identifica la cuenta y recupera solo su conversación. Si falta autorización, el proceso termina aquí.',
+ 'La pasarela envía los mensajes al puerto 8080. Gemma genera la respuesta en la CPU o GPU del equipo que mantiene LM Studio abierto.',
+ 'El servidor cifra y guarda el chat en el ordenador. La respuesta vuelve al navegador. Si cierras sesión y usas el mismo token, podrás recuperarla.'
+];
+const stops=all('[data-stop]');
+let mode='normal';
+function journey(pos){
+ stops.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',pos===i);
+  b.classList.toggle('off',mode==='bad'&&i>2);
+  b.classList.toggle('block',mode==='bad'&&i===2)
+ });
+ let t=routes[pos];
+ if(mode==='local'&&pos===0)t='Abres el chat en el ordenador que sirve Gemma. El navegador puede acceder a la pasarela local directamente.';
+ if(mode==='local'&&pos===1)t='El navegador usa 127.0.0.1:8788. Esta conexión permanece dentro del equipo y no necesita un túnel.';
+ if(mode==='bad'&&pos>=2)t='HTTP 401. Sin una credencial válida, la pasarela rechaza la petición. El modelo no interviene y no se obtiene ningún historial.';
+ $('#route').textContent=t
+}
+stops.forEach((b,i)=>b.onclick=()=>journey(i));
+all('[data-trip]').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.trip;
+ all('[data-trip]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ stops[1].querySelector('b').textContent=mode==='local'?'127.0.0.1':'ngrok';
+ stops[1].querySelector('small').textContent=mode==='local'?'Conexión directa':'Transporta por HTTPS';
+ stops[4].querySelector('small').textContent=mode==='bad'?'Sin respuesta de IA':'La lees en el chat';
+ journey(mode==='bad'?2:1)
+});
+all('.quiz').forEach(q=>{
+ const buttons=[...q.querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  const ok=i+1===Number(q.dataset.right);
+  buttons.forEach(x=>x.classList.remove('correct','wrong'));
+  b.classList.add(ok?'correct':'wrong');
+  q.querySelector('.feedback').textContent=ok?'¡Correcto!':'Revisa la explicación e inténtalo otra vez.';
+  q.querySelector('.solution').classList.add('show');
+ })
+});
+const calc=all('.calc input');
+calc.forEach(inp=>inp.oninput=()=>{
+ const values=calc.map(x=>Number(x.value.trim().replace(',','.'))).sort((a,b)=>a-b);
+ $('.calc output').textContent=values.every(x=>Number.isFinite(x)&&x>0)?values[1].toLocaleString('es-ES',{maximumFractionDigits:2})+' tokens/s':'Indica tres valores positivos'
+});
+function normalized(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+$('#buscar').oninput=e=>{
+ const q=normalized(e.target.value.trim());
+ let n=0;
+ all('#glosario details').forEach(d=>{d.hidden=!normalized(d.textContent).includes(q);if(!d.hidden)n++});
+ $('#coin').textContent=n+' resultados'
+};
+let previous=[];
+window.addEventListener('beforeprint',()=>{previous=all('details').map(x=>[x,x.open,x.hidden]);previous.forEach(([x])=>{x.open=true;x.hidden=false})});
+window.addEventListener('afterprint',()=>previous.forEach(([x,o,h])=>{x.open=o;x.hidden=h}));
+$('#print').onclick=()=>window.print();
+update();journey(2);root.classList.add('js');switchPage();

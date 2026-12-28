@@ -1,0 +1,25 @@
+GEMMA AULA · IES Ataulfo Argenta
+Guía completa en https://iesataulfoargentasor.github.io/gemma-chat-aula/
+
+Extrae la carpeta del ZIP. Usa una cuenta normal del equipo.
+Necesitas Python 3.11 o posterior con Tk y Node.js 22 o superior.
+En macOS usa python3. En Windows usa py -3 en lugar de python3.
+Ejecuta cada orden en la carpeta que contiene aula.py.
+
+1. python3 ensayo.py
+   Simula los modelos y prueba el aislamiento en una carpeta temporal.
+2. Carga al menos un modelo en LM Studio. Inicia el servidor solo en 127.0.0.1:8080.
+3. python3 aula.py configurar
+   Elige los números de los modelos y guarda en privado tu token personal.
+4. python3 aula.py servir
+   Abre http://127.0.0.1:8788 y deja abierta esa terminal.
+5. En una segunda terminal ejecuta python3 aula.py probar y después python3 aula.py admin.
+6. Sigue la guía antes de publicar nada en Internet.
+
+La configuración y los chats se guardan en .gemma-aula dentro de tu carpeta personal.
+No publiques esa carpeta. Sube únicamente el contenido de publica que genera el comando pages.
+La carpeta motor/web contiene fuentes sin configurar. No abras su HTML con doble clic.
+Las muestras contienen una figura y un número de pedido ficticio.
+Ctrl+C detiene la pasarela y el túnel si se inició desde el kit.
+Para gestionar accesos en un Mac con Apple Silicon puedes compilar el panel nativo opcional.
+Este material es para prácticas con datos ficticios y supervisión docente.

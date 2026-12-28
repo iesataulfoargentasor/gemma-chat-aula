@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+privado/
+*.local
+*.key
+*.chat
+.env
+publica/
+*.app/
+build/
+*.yml
+*.log
+
+Gemma-Sesion.cmd
+Gemma-Sesion.command
