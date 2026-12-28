@@ -6,15 +6,15 @@ Guía en español del IES Ataulfo Argenta. En doce capítulos montarás un chat 
 
 ## Videoclases
 
-[Las doce lecciones de Ubuntu 22.04.5](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#videos) tienen un índice de pasos, pausa opcional, transcripción y subtítulos en español. Las pantallas son recreaciones didácticas. Cada vídeo va después de los conceptos y antes del cuestionario. El índice de vídeos permite saltar directamente al reproductor. La voz femenina sintética es Ximena Neural (`es-ES-XimenaNeural`), en castellano de España a velocidad normal. Cada paso se narra de forma continua para conservar las pausas naturales.
+Los doce capítulos de cada itinerario ([Ubuntu 22.04.5](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#videos), [Windows 11](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=win#videos) y [macOS](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=mac#videos)) tienen un índice de pasos, pausa opcional, transcripción y subtítulos en español. Las pantallas son recreaciones didácticas. Cada vídeo va después de los conceptos y antes del cuestionario. El índice de vídeos permite saltar directamente al reproductor. La voz femenina sintética es Ximena Neural (`es-ES-XimenaNeural`), en castellano de España a velocidad normal. Cada paso se narra de forma continua para conservar las pausas naturales.
 
 Para ver una clase sin conexión, descarga el MP4 y el VTT con el mismo nombre base.
 
-En `docs/videos` se encuentran los MP4, sus portadas JPG, los subtítulos WebVTT y los índices JSON. El generador incorpora las marcas de tiempo y el texto en el manual. Para sustituir una lección actualiza sus cuatro archivos y reconstruye la página.
+En `docs/videos` (Ubuntu) y sus subcarpetas `win` y `mac` se encuentran los MP4, sus portadas JPG, los subtítulos WebVTT y los índices JSON. El generador incorpora las marcas de tiempo y el texto en el manual. Para sustituir una lección actualiza sus cuatro archivos y reconstruye la página.
 
 ## Para el alumnado
 
-Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). La guía empieza con [Ubuntu 22.04.5 LTS](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar). En el capítulo 2 puedes seleccionar Windows 11 o macOS y descargar el kit. El navegador recuerda tu elección. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.10 o posterior con Tk y Node.js 22 o posterior.
+Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-aula/#intro). La guía empieza con [Ubuntu 22.04.5 LTS](https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema=ubuntu#preparar). Selecciona el sistema del servidor en la introducción o en el menú lateral. Los comandos, las descargas, los vídeos y la plantilla se adaptan al sistema elegido. El navegador recuerda tu elección. La primera prueba funciona sin descargar modelos. Necesitarás Python 3.10 o posterior con Tk y Node.js 22 o posterior.
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 

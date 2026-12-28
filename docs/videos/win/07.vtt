@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.505 --> 00:00:04.414
+¿Puede otra persona usar nuestro modelo sin ver nuestros mensajes?
+
+00:00:05.009 --> 00:00:07.785
+Vamos a probarlo con dos cuentas inventadas.
+
+00:00:08.455 --> 00:00:11.657
+Mantén la pasarela funcionando en la primera terminal.
+
+00:00:12.271 --> 00:00:15.647
+En la segunda, ejecuta la orden de administración.
+
+00:00:16.275 --> 00:00:20.568
+Si no se abre el panel, vuelve a la comprobación de Tk del capítulo dos.
+
+00:00:22.127 --> 00:00:24.152
+Pulsa Crear y escribe Azul.
+
+00:00:24.745 --> 00:00:27.538
+Copia el token y guárdalo bien identificado.
+
+00:00:28.196 --> 00:00:31.267
+Cierra el diálogo y repite el proceso con Verde.
+
+00:00:31.889 --> 00:00:33.813
+Utiliza claves distintas.
+
+00:00:34.444 --> 00:00:37.836
+Después copia cualquier frase sin información privada para
+
+00:00:37.836 --> 00:00:40.193
+sustituir el contenido del portapapeles.
+
+00:00:40.803 --> 00:00:43.834
+Tu clave personal de administrador se queda contigo.
+
+00:00:45.405 --> 00:00:49.762
+Abre una ventana normal y otra privada, o utiliza perfiles distintos.
+
+00:00:50.374 --> 00:00:54.261
+Entra en la primera con Azul y escribe que el proyecto se llama Faro.
+
+00:00:54.927 --> 00:00:58.421
+En la segunda, entra con Verde y llama al proyecto Río.
+
+00:00:59.038 --> 00:01:01.639
+Deja que Gemma conteste en ambos chats.
+
+00:01:03.173 --> 00:01:06.500
+Pulsa la flecha de actualización en los dos historiales.
+
+00:01:07.090 --> 00:01:10.890
+Busca las conversaciones en la lista, porque preguntar al
+
+00:01:10.890 --> 00:01:14.124
+modelo si conoce otro chat no demuestra que exista aislamiento.
+
+00:01:14.740 --> 00:01:16.569
+Cierra la sesión de Azul.
+
+00:01:17.192 --> 00:01:20.110
+Al volver con su token, debes recuperar Faro.
+
+00:01:20.730 --> 00:01:23.330
+Comprueba también que Verde conserva Río.
+
+00:01:24.888 --> 00:01:28.756
+Selecciona Azul en el administrador y pulsa Renovar o reactivar.
+
+00:01:29.328 --> 00:01:32.170
+Guarda la nueva clave antes de cerrar el diálogo.
+
+00:01:32.836 --> 00:01:35.019
+Sal del chat y prueba la anterior.
+
+00:01:35.605 --> 00:01:36.793
+Debe fallar.
+
+00:01:37.433 --> 00:01:40.625
+Entra ahora con la nueva y comprueba que recupera Faro.
+
+00:01:41.254 --> 00:01:44.471
+Ha cambiado la credencial, pero la cuenta es la misma.
+
+00:01:46.034 --> 00:01:47.955
+Revoca el acceso de Azul.
+
+00:01:48.565 --> 00:01:52.318
+Intenta enviar otra pregunta y comprueba que Verde aún funciona.
+
+00:01:52.919 --> 00:01:56.090
+Como vas a continuar con la misma identidad, reactiva Azul
+
+00:01:56.090 --> 00:01:57.934
+y guarda la última clave.
+
+00:01:58.529 --> 00:02:01.530
+Si fuese otra persona, crearías otra cuenta.
+
+00:02:02.189 --> 00:02:05.556
+Reutilizar la anterior le daría acceso a su historial.
+
+00:02:06.244 --> 00:02:09.467
+Nunca entregues las claves en tu memoria de prácticas.

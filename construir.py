@@ -39,7 +39,12 @@ def osview(s,commands=False):
     if len(arr)==1:arr*=3
     assert len(arr)==3, s
     return ''.join('<div data-os="'+k+'">'+(cmd(a.strip().replace('PY ',prefix),name) if commands else '<p><b>'+name+' · </b>'+fmt(a)+'</p>')+'</div>' for a,k,name,prefix in zip(arr,['win','mac','ubuntu'],['Windows · PowerShell','macOS · Terminal','Ubuntu · Bash'],['py -3 ','python3 ','python3 ']))
-kit='<a class="btn" href="gemma-aula.zip" download>'+ico('download')+'Descargar kit</a>'
+platforms={'ubuntu':'Ubuntu 22.04.5','win':'Windows 11','mac':'macOS'}
+def media_dir(os):
+    return 'videos/' if os=='ubuntu' else 'videos/'+os+'/'
+def downloads(file,ext,label):
+    return ''.join(f'<a class="btn" data-os="{os}" href="{file}-{os}.{ext}" download>{ico("download")}{label} · {name}</a>' for os,name in platforms.items())
+kit=downloads('gemma-aula','zip','Descargar kit')
 osbuttons='<div class="switch system"><button data-system="ubuntu">Ubuntu 22.04.5</button><button data-system="win">Windows 11</button><button data-system="mac">macOS</button></div>'
 flow='''<div class="trip"><div class="switch"><button data-trip="normal" aria-pressed="true">Desde Internet</button><button data-trip="local">En local</button><button data-trip="bad">Sin token</button></div><div class="stops">'''
 for i,(k,t,u) in enumerate([('pc','Navegador','Escribes tu pregunta'),('cloud','ngrok','Transporta por HTTPS'),('lock','Pasarela','Comprueba tu token'),('chip','LM Studio','Ejecuta Gemma'),('chat','Respuesta','La lees en el chat')]):
@@ -53,20 +58,25 @@ extras={'hero':'''<div class="cover"><div><div class="eyebrow">Laboratorio guiad
 'model':'<div class="model">'+''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k,v in [('Gemma 4','Familia'),('26B','Parámetros totales'),('A4B','Activos por token'),('IT','Instrucciones'),('QAT','Cuantización')])+'</div>',
 'url':'<div class="model url">'+''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k,v in [('http://','Protocolo'),('127.0.0.1','Equipo'),(':8080','Puerto'),('/api/v1/models','Ruta')])+'</div>',
 'calc':'<div class="calc"><h3>Calcula tu mediana</h3><p>Introduce tus tres velocidades en tokens/s. Los valores iniciales son un ejemplo.</p><div>'+''.join(f'<label>Prueba {i+1}<input inputmode="decimal" value="{n}" maxlength="9"></label>' for i,n in enumerate(['27,85','26,28','26,17']))+'<output aria-live="polite">26,28 tokens/s</output></div><small>La mediana es el valor central una vez ordenadas las tres mediciones.</small></div>',
-'ratio':'<div class="calc" id="comparar"><h3>¿Cuánto cambia la velocidad?</h3><p>Introduce las dos medianas obtenidas en tokens/s.</p><div><label>CPU<input inputmode="decimal" maxlength="9"></label><label>CUDA<input inputmode="decimal" maxlength="9"></label></div><output aria-live="polite">Faltan las dos mediciones.</output></div>',
+'ratio':'<div class="calc" id="comparar"><h3>¿Cuánto cambia la velocidad?</h3><p>Introduce las dos medianas obtenidas en tokens/s.</p><div><label><span id="roundA">CPU</span><input inputmode="decimal" maxlength="9"></label><label><span id="roundB">CUDA</span><input inputmode="decimal" maxlength="9"></label></div><output aria-live="polite">Faltan las dos mediciones.</output></div>',
 'bench':'''<figure><figcaption>Velocidad sostenida · tokens por segundo</figcaption>'''+''.join(f'<div class="bar"><span>{k}</span><div><i style="width:{n*2}%"></i></div><b>{str(n).replace(".",",")}</b></div>' for k,n in [('Qwen3 30B · MLX 4 bits',35.32),('Gemma 4 26B · MLX QAT',26.28),('Qwen3 30B · GGUF Q3_K_S',16.11)])+'''<small>Escala de 0 a 50 · tres repeticiones por modelo · LM Studio 0.4.32 · <a href="mediciones.csv" download>Ver las nueve mediciones</a></small></figure>''',
 'ports':lanes([('pc','Navegador','Envía el mensaje'),('lock','Puerto 8788','Valida el token'),('chip','Puerto 8080','Consulta a Gemma')]),
 'accounts':lanes(*[[('person',persona,'Token individual'),('lock','Pasarela','Identifica a '+persona),('folder',chat,'Historial privado')] for persona,chat in [('Azul','Faro'),('Verde','Río')]]),
 'attach':lanes([('file','Documento','DOCX o PDF con texto'),('pc','Navegador','Extrae el texto'),('chip','Gemma','Recibe el contenido')],[('image','Imagen','Foto o página escaneada'),('pc','Navegador','Optimiza la imagen'),('chip','Gemma con visión','Interpreta la figura')]),
 'keys':lanes([('person','Invitado','Token de Gemma'),('lock','Pasarela','Identifica su historial')],[('pc','Agente de ngrok','Authtoken de ngrok'),('cloud','Servicio ngrok','Identifica al dueño del túnel')]),
 'tree':lanes([('folder','publica','Interfaz y recursos web'),('cloud','GitHub Pages','Comparte solo estos archivos')],[('lock','.gemma-aula','Configuración e historiales'),('pc','Ordenador privado','Nunca subas esta carpeta')]),
-'template':'<a class="btn" href="memoria.txt" download>'+ico('download')+'Plantilla de memoria</a>',
+'template':downloads('memoria','txt','Plantilla de memoria'),
 'matrix':'<fieldset class="checks"><legend>Lista de comprobación</legend>'+''.join('<label><input type="checkbox" data-test="'+str(i)+'">'+t+'</label>' for i,t in enumerate(['LM Studio responde en español y 8080 es local.','El cliente autorizado obtiene 200 y el resto 401.','Azul y Verde ven historiales distintos.','La renovación conserva los mensajes y anula el token anterior.','Imagen y documento se interpretan juntos.','Las dos direcciones recuperan la misma conversación.','El dominio se conserva tras reiniciar.','He detenido el acceso de prueba y revisado las evidencias.']))+'</fieldset>'}
+for os in ('win','mac'):
+    extras[os]=f'<section data-os="{os}" class="ubuntu"><strong class="osmark">{platforms[os]}</strong>'
 for key,file in [('gloss','glosario.txt'),('help','ayuda.txt')]:
-    block='<input id="buscar" type="search" aria-label="Buscar en el glosario" placeholder="Busca un término o una definición…"><p id="coin" role="status"></p>' if key=='gloss' else '<p>'+osbuttons+'</p>'
+    block='<input id="buscar" type="search" aria-label="Buscar en el glosario" placeholder="Busca un término o una definición…"><p id="coin" role="status"></p>' if key=='gloss' else osbuttons
     for line in read(file).splitlines():
         a,b=line.split('|')
-        block+='<details><summary>'+fmt(a)+'</summary><p>'+fmt(b)+'</p>'
+        scope=next((k for label,k in [('Ubuntu ·','ubuntu'),('Windows ·','win'),('macOS ·','mac'),('AppImage','ubuntu'),('Bash','ubuntu'),('PowerShell','win'),('Zsh','mac')] if a.startswith(label)),None)
+        attr=f' data-os="{scope}"' if scope else ''
+        if a=='CUDA':attr=' data-exclude="mac"'
+        block+='<details'+attr+'><summary>'+fmt(a)+'</summary><p>'+fmt(b)+'</p>'
         if a.startswith('Autenticación'):
             block+=osview("$secreto = Read-Host 'Token interno de LM Studio' -AsSecureString\\n$env:LM_STUDIO_API_TOKEN = [System.Net.NetworkCredential]::new('', $secreto).Password|read -s 'LM_STUDIO_API_TOKEN?Token interno de LM Studio: '\\nexport LM_STUDIO_API_TOKEN|read -r -s -p 'Token interno de LM Studio: ' LM_STUDIO_API_TOKEN\\necho\\nexport LM_STUDIO_API_TOKEN",True)
         if a.startswith('401'):block+=osview('PY aula.py renovar',True)
@@ -94,6 +104,8 @@ def body(lines):
         elif s.startswith('!'):out+=extras[s[1:]]
         elif s.startswith('>'):out+=osview(s[1:],True)
         elif s.startswith('%'):out+=osview(s[1:])
+        elif s.startswith('^'):out+=cmd(s[1:],'Windows · PowerShell')
+        elif s.startswith('&'):out+=cmd(s[1:],'macOS · Terminal')
         elif s.startswith('$'):out+=cmd(s[1:],'Ubuntu · Bash')
         elif s.startswith(':bash admin-mac/'):out+=cmd(s[1:],'Solo macOS · Terminal')
         elif s.startswith(':'):out+=cmd(s[1:],'Ejemplo para leer' if s.startswith(':POST') else 'Para probar en el chat',not s.startswith(':POST'))
@@ -108,19 +120,29 @@ def body(lines):
         group=tag
     return out
 def indice_videos():
+    return '<article id="videos"><h1>Videoclases de Gemma Chat</h1>'+osbuttons+''.join(index_for(os,name) for os,name in platforms.items())+'</article>'
+
+def index_for(os,name):
+    folder=media_dir(os)
+    short=name.split()[0]
     cards=[]
     total=0
     for i,(slug,nav,_,_,_) in enumerate(chapters[:12],1):
         code=f'{i:02}'
-        item=json.loads(read('docs/videos/'+code+'.json'))
+        item=json.loads(read('docs/'+folder+code+'.json'))
         dur=round(item['duration'])
         total+=item['duration']
-        cards.append(f'''<div class="vitem"><a class="openVid" href="#video-{code}"><img width="1280" height="720" loading="lazy" src="videos/{code}.jpg" alt=""><span>{code} · {esc(nav)} · {dur//60}:{dur%60:02}</span><b>{esc(item['title'])}</b></a><div><a download="Gemma-Ubuntu-{code}.mp4" href="videos/{code}.mp4?v=ximena1" aria-label="Descargar vídeo {code} en MP4">MP4</a><a href="videos/{code}.vtt?v=ximena1" download="Gemma-Ubuntu-{code}.vtt" aria-label="Descargar subtítulos del vídeo {code}">Subtítulos</a></div></div>''')
-    return f'''<article id="videos"><div class="eyebrow">Ubuntu 22.04.5 · 12 vídeos · {round(total/60)} min</div><h1>Videoclases de Gemma Chat</h1><p>Elige una lección para ir directamente al vídeo. Si prefieres estudiar primero los conceptos, entra por el itinerario de capítulos. Puedes repetir un paso, activar la pausa automática o leer la transcripción. Para ver una clase sin conexión, guarda el MP4 y sus subtítulos en la misma carpeta.</p><div class="vgrid">'''+''.join(cards)+'</div></article>'
+        cards.append(f'''<div class="vitem"><a class="openVid" href="#video-{code}"><img width="1280" height="720" loading="lazy" src="{folder}{code}.jpg" alt=""><span>{code} · {esc(nav)} · {dur//60}:{dur%60:02}</span><b>{esc(item['title'])}</b></a><div><a download="Gemma-{short}-{code}.mp4" href="{folder}{code}.mp4?v=os3" aria-label="Descargar vídeo {code} en MP4">MP4</a><a href="{folder}{code}.vtt?v=os3" download="Gemma-{short}-{code}.vtt" aria-label="Descargar subtítulos del vídeo {code}">Subtítulos</a></div></div>''')
+    return f'''<div data-os="{os}"><div class="eyebrow">{name} · 12 vídeos · {round(total/60)} min</div><p>Elige una lección para ir directamente al vídeo. Si prefieres estudiar primero los conceptos, entra por el itinerario de capítulos. Puedes repetir un paso, activar la pausa automática o leer la transcripción. Para ver una clase sin conexión, guarda el MP4 y sus subtítulos en la misma carpeta.</p><div class="vgrid">'''+''.join(cards)+'</div></div>'
 
 def video(index):
+    versions=''.join(player(index,os,name) for os,name in platforms.items())
+    return f'<div class="lessonSet" id="video-{index+1:02}" tabindex="-1">{versions}</div>'
+
+def player(index,os,name):
+    short=name.split()[0]
     code=f'{index+1:02}'
-    prefix='videos/'+code
+    prefix=media_dir(os)+code
     m=json.loads(read('docs/'+prefix+'.json'))
     def reloj(t):return f'{int(t)//60}:{int(t)%60:02}'
     t=esc(m['title'])
@@ -128,20 +150,20 @@ def video(index):
         assert (docs/(prefix+ext)).stat().st_size>100
     items=''.join(f'<button type="button" data-time="{start}"><span>{reloj(start)}</span>{esc(step)}</button>' for start,step,_ in m['chapters'])
     paragraphs=''.join(f'<p><b>{esc(step)}. </b>{esc(words)}</p>' for _,step,words in m['chapters'])
-    return f'''<section class="lesson" id="video-{code}" tabindex="-1" aria-label="Videoclase {code} en Ubuntu">
-    <div class="lessonTop"><div><div class="eyebrow">Vídeo {code} · Ubuntu 22.04.5 · {reloj(round(m['duration']))}</div><h2>{t}</h2></div>
-    <a class="saveMP" href="{prefix}.mp4?v=ximena1" download="Gemma-Ubuntu-{code}.mp4">{ico('download')}Descargar MP4</a></div>
-    <div class="lessonBody"><video aria-label="{t}" controls playsinline preload="none" width="1280" height="720" poster="{prefix}.jpg" src="{prefix}.mp4?v=ximena1">
-    <track kind="captions" label="Español (España)" srclang="es-ES" src="{prefix}.vtt?v=ximena1">Puedes descargar el vídeo en formato MP4.</video>
+    return f'''<section class="lesson" data-os="{os}" aria-label="Videoclase {code} en {name}">
+    <div class="lessonTop"><div><div class="eyebrow">Vídeo {code} · {name} · {reloj(round(m['duration']))}</div><h2>{t}</h2></div>
+    <a class="saveMP" href="{prefix}.mp4?v=os3" download="Gemma-{short}-{code}.mp4">{ico('download')}Descargar MP4</a></div>
+    <div class="lessonBody"><video aria-label="{t}" controls playsinline preload="none" width="1280" height="720" poster="{prefix}.jpg" src="{prefix}.mp4?v=os3">
+    <track kind="captions" label="Español (España)" srclang="es-ES" src="{prefix}.vtt?v=os3">Puedes descargar el vídeo en formato MP4.</video>
     <div class="moments" role="group" aria-label="Ir a un paso de la videoclase">{items}</div></div>
-    <div class="lessonFoot"><label><input type="checkbox" class="stepPause"> Pausar al terminar cada paso</label><a href="{prefix}.vtt?v=ximena1" download="Gemma-Ubuntu-{code}.vtt">Subtítulos en español</a></div>
+    <div class="lessonFoot"><label><input type="checkbox" class="stepPause"> Pausar al terminar cada paso</label><a href="{prefix}.vtt?v=os3" download="Gemma-{short}-{code}.vtt">Subtítulos en español</a></div>
     <details><summary>Leer la transcripción</summary>{paragraphs}</details>
     <small>Guía con pantallas recreadas y voz femenina sintética en castellano de España. La interfaz puede variar con la versión instalada.</small>
     </section>'''
 
 
 save('assets/logo.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1255dc" rx="8"/><path d="M5 11 16 6l11 5-11 5zm0 5 11 5 11-5M5 21l11 5 11-5" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>')
-page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css?v=ximena1"><script defer src="assets/manual.js?v=ximena1"></script></head><body>
+page='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a montar una IA local con LM Studio, Gemma, un chat con archivos, historial privado, ngrok y GitHub Pages."><title>Gemma Chat · Aula IA</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/manual.css?v=os3"><script defer src="assets/manual.js?v=os3"></script></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a><header><div class="top"><button id="menu" aria-label="Abrir itinerario" aria-expanded="false">'''+ico('menu')+'''</button><a class="brand" href="#intro">'''+ico('book')+'''Aula IA</a><span class="school">IES Ataulfo Argenta</span><nav><a href="#intro">Guía</a><a href="#videos">Vídeos</a><a href="#glosario">Glosario</a><a href="#ayuda">Ayuda</a><button id="print" aria-label="Imprimir todo el manual" title="Imprimir todo el manual">'''+ico('printer')+'</button><a class="github" href="'+repo+'" target="_blank" rel="noopener">'+ico('code')+'''GitHub</a></nav></div></header>
 <div id="layout"><button id="shade" aria-label="Cerrar itinerario"></button><aside><div class="eyebrow">Itinerario</div><div class="count">Progreso del manual <b id="percent">0 %</b></div><progress id="progress" value="0" max="12" aria-label="Progreso"></progress><small id="state">0 de 12 capítulos</small><nav aria-label="Capítulos">'''
 for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
@@ -177,3 +199,32 @@ with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(info,data)
 save('SHA256.txt',hashlib.sha256((docs/'gemma-aula.zip').read_bytes()).hexdigest()+'  gemma-aula.zip\n')
 print(len(chapters),'secciones,',len(files),'archivos en el kit')
+
+# El paquete común sigue disponible para enlaces antiguos.
+checks=(docs/'SHA256.txt').read_text()
+for os,name in platforms.items():
+    out=docs/f'gemma-aula-{os}.zip'
+    skip={'ubuntu.py'} if os!='ubuntu' else set()
+    with zipfile.ZipFile(docs/'gemma-aula.zip') as common, zipfile.ZipFile(out,'w') as bundle:
+        for info in common.infolist():
+            file=info.filename.split('/',1)[1]
+            if file in skip or (os!='mac' and file.startswith('admin-mac/')):continue
+            data=common.read(info)
+            if file=='LEEME.txt':
+                text=data.decode()
+                text=text[:text.index('En Ubuntu y macOS')]+f'Ruta de {name} · https://iesataulfoargentasor.github.io/gemma-chat-aula/?sistema={os}#preparar\nEjecuta cada orden en la carpeta que contiene aula.py.\n\n'+text[text.index('1. python3 ensayo.py'):]
+                if os=='ubuntu':text=text.replace('1. python3 ensayo.py','Primero ejecuta python3 ubuntu.py para revisar las herramientas y la GPU.\n1. python3 ensayo.py')
+                if os!='mac':text='\n'.join(line for line in text.split('\n') if 'Apple Silicon' not in line)
+                if os=='win':text=text.replace('python3 ','py -3 ')
+                data=text.encode()
+            bundle.writestr(info,data)
+    checks+=hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n'
+    template=read('docs/memoria.txt').replace('MEMORIA DE LABORATORIO','MEMORIA DE LABORATORIO · '+name)
+    if os=='win':template=template.replace('Si trabajas con el HP Victus','Si dispones de una NVIDIA')
+    if os=='mac':
+        template=template[:template.index('Si trabajas con el HP Victus')]+"""Registra el chip, la memoria unificada, la presión de memoria y el intercambio usado.
+Ronda A ______ tokens/s    Ronda B ______ tokens/s    B ÷ A ______
+Compara dos contextos en la misma variante. Si solo puedes probar uno, explica el motivo.
+"""+template[template.index('Modelo | formato'):]
+    save(f'memoria-{os}.txt',template)
+save('SHA256.txt',checks)

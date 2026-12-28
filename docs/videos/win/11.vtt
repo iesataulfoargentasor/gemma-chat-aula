@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.516 --> 00:00:03.914
+Antes de configurar nada, piensa en la consecuencia.
+
+00:00:04.555 --> 00:00:07.719
+Cada vez que abras tu sesión de Windows 11, el servicio podrá
+
+00:00:07.719 --> 00:00:10.112
+quedar accesible desde internet.
+
+00:00:10.698 --> 00:00:14.833
+En un portátil compartido, describe el procedimiento sin activarlo.
+
+00:00:15.434 --> 00:00:18.559
+Si el motor exige una clave interna, utiliza el inicio manual
+
+00:00:18.559 --> 00:00:21.271
+y mantén la clave fuera del lanzador.
+
+00:00:22.832 --> 00:00:25.124
+Detén el túnel con Control y C.
+
+00:00:25.748 --> 00:00:29.820
+Desde PowerShell, comprueba que puedes localizar los tres programas.
+
+00:00:30.455 --> 00:00:34.113
+El último permite controlar LM Studio desde la terminal.
+
+00:00:34.736 --> 00:00:37.497
+Ejecuta la segunda orden para ver la ayuda.
+
+00:00:38.142 --> 00:00:42.121
+Si falla, revisa la configuración de LM Studio y abre otra
+
+00:00:42.121 --> 00:00:44.150
+ventana antes de repetir la prueba.
+
+00:00:45.688 --> 00:00:50.090
+En la primera terminal ejecuta el comando de inicio de sesión, sin tilde.
+
+00:00:50.726 --> 00:00:55.258
+El programa reutiliza el servidor local si está activo o intenta iniciarlo.
+
+00:00:55.910 --> 00:00:58.516
+Después arranca la pasarela y el túnel.
+
+00:00:59.150 --> 00:01:01.651
+En la segunda terminal ejecuta la prueba.
+
+00:01:02.280 --> 00:01:05.934
+Si fallan los saludos, comprueba qué modelos están cargados
+
+00:01:05.934 --> 00:01:07.515
+o disponibles bajo demanda.
+
+00:01:08.189 --> 00:01:10.377
+Detén el ensayo antes de seguir.
+
+00:01:11.895 --> 00:01:15.663
+Desde PowerShell, ejecuta el generador de la carpeta del kit.
+
+00:01:16.237 --> 00:01:20.127
+Comprueba que se ha creado el archivo de comandos que ves en pantalla.
+
+00:01:20.802 --> 00:01:24.552
+Ábrelo con doble clic y comprueba el servicio desde otra ventana.
+
+00:01:25.197 --> 00:01:27.365
+Si funciona, detén la prueba.
+
+00:01:27.974 --> 00:01:30.848
+Todavía no has activado el inicio automático.
+
+00:01:32.404 --> 00:01:34.076
+Pulsa Windows y erre.
+
+00:01:34.720 --> 00:01:38.332
+En Ejecutar copia el texto de la primera fila y pulsa Intro.
+
+00:01:38.965 --> 00:01:42.399
+En la carpeta que se abre, crea un acceso directo nuevo.
+
+00:01:43.004 --> 00:01:47.360
+Busca el archivo que acabas de probar dentro del kit y termina el asistente.
+
+00:01:48.004 --> 00:01:50.169
+Deja el original donde estaba.
+
+00:01:51.711 --> 00:01:55.034
+Guarda tu trabajo, reinicia y entra en tu sesión.
+
+00:01:55.661 --> 00:01:57.652
+Espera a que se conecte la red.
+
+00:01:58.199 --> 00:02:02.267
+Comprueba primero el servidor local y después los códigos de la pasarela.
+
+00:02:02.991 --> 00:02:05.965
+Prueba la dirección fija desde el móvil con datos.
+
+00:02:06.576 --> 00:02:10.542
+Verifica los modelos configurados y revisa el contexto cargado.
+
+00:02:11.193 --> 00:02:14.537
+La carga automática puede aplicar un ajuste diferente.
+
+00:02:16.090 --> 00:02:19.182
+Para deshacer el cambio, vuelve a la carpeta Inicio.
+
+00:02:19.820 --> 00:02:22.585
+Retira solo el acceso directo que creaste.
+
+00:02:23.248 --> 00:02:25.698
+Eso afecta a las próximas sesiones.
+
+00:02:26.323 --> 00:02:29.195
+Detén también el proceso de la consola actual.
+
+00:02:29.813 --> 00:02:33.280
+Si nadie utiliza el modelo, apaga el servidor de LM Studio
+
+00:02:33.280 --> 00:02:35.835
+y comprueba que ha cesado el acceso.

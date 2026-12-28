@@ -1,5 +1,8 @@
 @intro|Introducción|Tu propio chat con IA local|10
 !hero
+### Elige el equipo que ejecutará Gemma
+Selecciona el sistema del ordenador que hará de servidor, aunque leas el manual desde el móvil. Los comandos, las prácticas y las videoclases se ajustarán a tu elección.
+!os
 ## ¿Cómo viaja tu mensaje?
 Imagina que haces una foto de un error en Python y preguntas desde el móvil «¿En qué línea falla?». El teléfono recoge tu pregunta. El ordenador que dejaste encendido interpreta la captura y escribe la respuesta. **El modelo se ejecuta en tu ordenador**, aunque hayas abierto el chat desde otro dispositivo.
 !flow
@@ -14,7 +17,7 @@ Vas a construir un asistente para consultar apuntes de clase. El primer día tra
 La dirección de **ngrok** permite llegar al servicio de tu ordenador. La de **GitHub Pages** entrega una copia de la interfaz al navegador. Desde esa copia, la pregunta viaja directamente por el túnel. Las dos puertas de entrada utilizan la misma pasarela, los mismos modelos y el mismo historial. Si el ordenador se apaga, Pages puede seguir mostrando el formulario, pero nadie podrá conversar.
 +Local describe dónde se calcula la respuesta. Al usar el túnel, el tráfico pasa por ngrok. Para esta práctica usa mensajes y archivos ficticios. Guarda las claves en tu gestor de contraseñas y trabaja con una cuenta personal del sistema.
 ### Cómo seguir el manual
-Estudia primero los conceptos del capítulo. Justo antes del cuestionario encontrarás la videoclase de Ubuntu para practicar. Puedes pulsar un paso para repetirlo o activar la pausa automática y practicar a tu ritmo. Usa los controles del vídeo para mostrar los subtítulos. Debajo tienes la transcripción y las descargas. Los ejemplos de terminal son ilustrativos. Copia las órdenes desde el texto del manual.
+Estudia primero los conceptos del capítulo. Justo antes del cuestionario encontrarás la videoclase de tu sistema para practicar. Puedes pulsar un paso para repetirlo o activar la pausa automática y practicar a tu ritmo. Usa los controles del vídeo para mostrar los subtítulos. Debajo tienes la transcripción y las descargas. Los ejemplos de terminal son ilustrativos. Copia las órdenes desde el texto del manual.
 Cada capítulo tiene una tarea corta, una comprobación y una pregunta con explicación. Marca un capítulo al superarlo. El navegador recuerda el progreso en ese dispositivo. Puedes imprimir la guía completa o guardarla como PDF. Si una palabra te resulta nueva, abre el glosario de arriba.
 ?Si dos personas entran desde distintas webs con el mismo token, ¿qué verán?|Dos historiales separados por web.|El mismo historial.|Dos copias de LM Studio.|2|La pasarela identifica la cuenta por el token. La dirección que has abierto no determina quién eres.
 =Señala qué equipo calcula la respuesta, qué servicio transporta el mensaje y dónde se guarda la conversación.
@@ -22,13 +25,45 @@ Cada capítulo tiene una tarea corta, una comprobación y una pregunta con expli
 Vas a preparar una carpeta de trabajo y comprobar las herramientas por separado. Puedes completar todos los capítulos locales sin crear cuentas de GitHub ni de ngrok.
 ### 1 · Elige la ruta de tu equipo
 !os
+!ubuntu
 |Equipo de referencia|Primer intento razonable|Qué debes vigilar
 |Ubuntu 22.04.5 LTS · HP Victus · RTX 3060 Mobile|Gemma 3 4B IT QAT en GGUF con llama.cpp y CUDA si está disponible.|Comprueba la VRAM con `nvidia-smi`. Compara CPU y GPU en el capítulo 5.
+|Equipo más limitado|Empieza con el ensayo simulado. Prueba después un modelo pequeño compatible.|Para analizar imágenes, el modelo y su variante deben admitir visión.
+!fin
+!win
+|Equipo de referencia|Primer intento razonable|Qué debes vigilar
 |Windows 11 · 32 GB RAM · RTX 3060 de 6 GB|Gemma 3 4B IT QAT en GGUF. Usa el motor llama.cpp.|La VRAM de la gráfica y la RAM del sistema se cuentan por separado.
+|Equipo más limitado|Empieza con el ensayo simulado. Prueba después un modelo pequeño compatible.|Para analizar imágenes, el modelo y su variante deben admitir visión.
+!fin
+!mac
+|Equipo de referencia|Primer intento razonable|Qué debes vigilar
 |MacBook Air M4 · 24 GB unificados|Gemma 3 4B y después Gemma 4 26B A4B QAT. Prueba MLX.|El sistema y la GPU comparten memoria. Comprueba la presión de memoria.
 |Equipo más limitado|Empieza con el ensayo simulado. Prueba después un modelo pequeño compatible.|Para analizar imágenes, el modelo y su variante deben admitir visión.
+!fin
+
+
+
+
 %Pulsa **Ctrl + Mayús + Esc → Rendimiento** y mira Memoria y GPU.|Abre **menú Apple → Acerca de este Mac** y después Monitor de Actividad → Memoria.|Abre **Configuración → Acerca de**. Usa las comprobaciones del Victus que encontrarás debajo.
 Anota sistema, memoria disponible, gráfica y espacio en disco antes de descargar modelos.
+!win
+### Comprueba Windows 11 y el hardware
+Abre **Inicio → PowerShell** con tu cuenta habitual. Copia una línea, pégala y pulsa Intro. Mira `Caption`, `OSArchitecture` y el nombre del procesador. Los equipos Intel del aula utilizan Windows x64.
+^Get-CimInstance Win32_OperatingSystem\nGet-CimInstance Win32_Processor
+En **Administrador de tareas → Rendimiento** anota la memoria disponible y la memoria dedicada de la GPU. En el Explorador abre **Este equipo** y comprueba el espacio libre. Si hay una NVIDIA, consulta también su controlador.
+^nvidia-smi
+En `Memory-Usage`, por ejemplo, `650 MiB / 6144 MiB` indica la parte ocupada y el total de la gráfica. Si falla, consulta al docente antes de tocar los controladores. Sin NVIDIA usa el procesador y omite la ronda de CUDA.
+!fin
+!mac
+### Comprueba el chip y la memoria
+Esta práctica requiere un Mac con Apple Silicon y macOS 14 o posterior. Pulsa **Comando + Espacio**, busca **Terminal** y pulsa Intro. Pega con **Comando + V** y ejecuta una línea cada vez.
+&sw_vers -productVersion\nuname -m\nsysctl -n hw.memsize\ndf -h "$HOME"
+|Qué buscas|Cómo interpretarlo
+|Versión y arquitectura|Comprueba la versión y `arm64`. Si aparece `x86_64`, revisa el chip en Acerca de este Mac y si Terminal usa Rosetta. LM Studio para Mac requiere un chip de Apple.
+|Memoria en bytes|25.769.803.776 bytes equivalen a 24 GiB. La GPU comparte esa memoria con el sistema.
+|Columna Avail|Espacio disponible en el volumen de tu carpeta personal. Es distinto de la memoria.
+En **Monitor de Actividad → Memoria**, anota la presión de memoria y el intercambio usado en reposo. Repetirás esta observación con el modelo cargado.
+!fin
 !ubuntu
 ### Conoce el Victus antes de descargar nada
 Si el equipo aún necesita instalar paquetes o controladores, reserva una sesión adicional para la preparación.
@@ -46,8 +81,27 @@ $lsb_release -ds\nuname -m\nlscpu | grep -i 'Intel(R) Core'\nfree -h\ndf -h "$HO
 !fin
 ### 2 · Instala tres herramientas
 1 [LM Studio](https://lmstudio.ai/download) descarga y ejecuta la IA. Instala la versión para tu sistema, ábrela y completa la bienvenida. Puedes omitir la descarga automática de otro modelo.
-2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.10 o posterior con Tk. En Ubuntu tienes instrucciones detalladas a continuación. En Windows, si el instalador ofrece **Add Python to PATH**, márcalo. En el Mac usa el instalador oficial para disponer de Tk.
+2 [Python](https://www.python.org/downloads/) prepara el proyecto y abre la ventana del administrador. Usa Python 3.10 o posterior con Tk.
 3 [Node.js](https://nodejs.org/en/download) ejecuta la pasarela que atiende al navegador. Descarga una versión LTS de la serie 22 o superior. Cierra y vuelve a abrir la terminal después de instalar.
+!win
+### Instalación en Windows 11
+1 Descarga el instalador de **LM Studio para Windows x64** para el equipo Intel de referencia. Si tienes permiso, sigue el asistente y abre LM Studio desde Inicio.
+2 Instala una versión estable de [Python para Windows](https://www.python.org/downloads/windows/). Incluye Tcl/Tk y el lanzador si se ofrecen. Vuelve a abrir PowerShell y comprueba que la segunda orden abre una ventana pequeña. Ciérrala para continuar.
+^py -3 --version\npy -3 -m tkinter
+Si falta `py` pero `python --version` indica una versión compatible, usa `python` en lugar de `py -3` en todos los ejemplos y prueba `python -m tkinter`.
+3 Elige la versión LTS de **Node.js para Windows** y el instalador `.msi` de tu arquitectura. Termina el asistente con permiso y abre una nueva consola de PowerShell.
+^Get-Command node\nnode --version
+Comprueba la ruta en **Source** y una versión LTS 22 o superior. Si sale una anterior, pide ayuda al docente para revisar la ruta.
+!fin
+!mac
+### Instalación en macOS
+1 Descarga **LM Studio para Apple Silicon**. Abre la imagen de disco y arrastra el programa a **Aplicaciones**. Ábrelo desde esa carpeta.
+2 Usa el [instalador universal de Python](https://www.python.org/downloads/macos/) si te falta Python o Tk. Conserva los archivos del sistema. Abre Terminal y comprueba que la segunda orden abre la ventana de prueba. Ciérrala.
+&python3 --version\npython3 -m tkinter
+3 Instala Node.js LTS para **macOS ARM64** desde el paquete `.pkg` si lo necesitas y tienes permiso. Abre una ventana nueva y revisa las rutas y la versión.
+&command -v python3\ncommand -v node\nnode --version
+Debes obtener dos rutas y una versión LTS de Node.js 22 o superior. Si falta una ruta, revisa la instalación antes de avanzar.
+!fin
 !ubuntu
 ### Instalación en Ubuntu, paso a paso
 **LM Studio.** Abre [la descarga para Linux](https://lmstudio.ai/download?os=linux). Elige x64 y el paquete **.deb**. Ábrelo con Instalación de software y pulsa **Instalar** si tienes permiso. Busca LM Studio en Actividades y completa la bienvenida. Si el aula ya lo tiene, basta con abrirlo.
@@ -65,10 +119,11 @@ Debes ver la ruta que termina en `node-aula/bin/node` y una versión `v24.x.x`. 
 !fin
 ### 3 · Descarga y descomprime el kit
 !download
-En Windows usa **Extraer todo** en el ZIP. En Mac haz doble clic en él. En Ubuntu haz clic derecho en el ZIP y elige **Extraer aquí**. Mueve la carpeta `gemma-aula` a tu carpeta personal. Evita carpetas públicas, compartidas o sincronizadas. Abre la carpeta que contiene `aula.py`, `panel.py`, `ensayo.py` y `motor`. No trabajes dentro del ZIP.
+%En el Explorador pulsa con el botón derecho en el ZIP y elige **Extraer todo**.|En Finder haz doble clic en el archivo ZIP para descomprimirlo.|En Archivos haz clic derecho en el ZIP y elige **Extraer aquí**.
+Mueve la carpeta `gemma-aula` a tu carpeta personal. Evita carpetas públicas, compartidas o sincronizadas. Abre la carpeta que contiene `aula.py`, `panel.py`, `ensayo.py` y `motor`. No trabajes dentro del ZIP.
 %En el Explorador entra en esa carpeta. Haz clic en la barra de dirección, escribe `powershell` y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Ejecuta las órdenes de una en una.|Abre Spotlight con **Comando + Espacio**, escribe Terminal y pulsa Intro. Una terminal es una ventana que permite dar instrucciones escritas. Escribe `cd` y un espacio, arrastra la carpeta que contiene `aula.py` a la ventana y pulsa Intro. La orden `cd` cambia la carpeta de trabajo. Ejecuta las órdenes de una en una.|En Archivos, abre la carpeta que contiene `aula.py`. Haz clic derecho en un espacio vacío y elige **Abrir en una terminal**. Si usas la copia personal de Node, ejecuta `export PATH="$HOME/node-aula/bin:$PATH"` en esta terminal.
 >Get-Location\nGet-ChildItem\npy -3 --version\nnode --version\npy -3 -m tkinter|pwd\nls\npython3 --version\nnode --version\npython3 -m tkinter|pwd\nls\npython3 --version\nnode --version\npython3 -m tkinter
-La lista debe incluir `aula.py`. Debes ver las versiones y una pequeña ventana de Tk. Ciérrala para continuar. Si Windows reconoce `python` pero no `py -3`, sustituye ese prefijo por `python` después de comprobar `python --version`.
+La lista debe incluir `aula.py`. Debes ver las versiones y una pequeña ventana de Tk. Ciérrala para continuar.
 !ubuntu
 ### Tu diagnóstico del equipo
 Haz esta comprobación desde la carpeta que contiene `aula.py`. El programa solo consulta información local. No envía datos ni instala controladores.
@@ -85,13 +140,26 @@ El ensayo crea dos cuentas temporales, simula un modelo y comprueba la separaci�
 Un **modelo** es un conjunto de parámetros aprendidos. LM Studio es el programa que los carga y usa para generar respuestas. Descargar guarda los archivos en disco. Cargar ocupa memoria. Ejecutar una pregunta con el modelo cargado se llama **inferencia**.
 ### 1 · Descarga primero la variante pequeña
 1 En LM Studio abre **Discover** con el icono de lupa. Busca `gemma-3-4b-it-qat`. Compara el autor, la variante, el tamaño y los formatos. Lee las condiciones de uso del modelo.
-2 Elige **IT** para conversar. En Windows y Ubuntu busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF). En Apple Silicon busca una variante MLX compatible con tu versión. Comprueba el distintivo de visión si vas a usar fotografías.
-3 Pulsa **Download** y deja terminar la descarga. Abre **Chat**, selecciona el modelo en la parte superior y despliega las opciones de carga. Para empezar prueba 4096 u 8192 tokens de contexto y el ajuste automático de GPU.
+2 Elige **IT** para conversar. Comprueba el distintivo de visión si vas a usar fotografías.
+%Busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) para llama.cpp.|En Apple Silicon busca una variante MLX compatible en Discover. Si no está disponible, utiliza GGUF con llama.cpp y comprueba que admite imágenes.|Busca [Gemma 3 4B IT QAT GGUF](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) para llama.cpp.
+3 Pulsa **Download** y deja terminar la descarga. Abre **Chat**, selecciona el modelo en la parte superior y despliega las opciones de carga. Para empezar prueba 4096 u 8192 tokens de contexto si se puede ajustar. Deja el reparto automático de GPU cuando esté disponible.
 4 Pide «Explica con una analogía qué es una dirección IP en menos de 60 palabras». Si responde, guarda el nombre exacto de la variante y comprueba que la respuesta está en español.
 ### 2 · ¿Qué significan los nombres?
 !model
 **4B** significa unos cuatro mil millones de parámetros. En **26B A4B**, unos cuatro mil millones de los 26 mil millones participan en el procesamiento de cada token. La arquitectura MoE elige expertos para cada paso, pero sigue necesitando almacenar los pesos del modelo. **QAT** indica que el entrenamiento tuvo en cuenta la cuantización, que representa los pesos con menor precisión para reducir su tamaño.
 **GGUF** es un formato habitual de llama.cpp. **MLX** es un entorno optimizado para Apple Silicon. Una misma familia puede tener varias conversiones y cada una puede comportarse de forma distinta. En GGUF comprueba que el paquete de visión incluya el proyector compatible si lo requiere.
+!win
+### Comprueba el uso de NVIDIA desde PowerShell
+Con el portátil enchufado, retira el modelo de la memoria y ejecuta lo siguiente en otra ventana de PowerShell si dispones de NVIDIA.
+^nvidia-smi -l 1
+Anota la VRAM en reposo. En **Runtimes** comprueba que llama.cpp dispone de CUDA. Carga la variante GGUF con contexto 4096 y **GPU Offload** automático. Pide una explicación larga y observa **GPU-Util** mientras escribe. Detén el monitor con **Ctrl + C**.
+Si no cabe, reduce las capas delegadas en la GPU o el contexto, de una en una. Anota el cambio antes de medir. Si usas CPU, registra la actividad en el Administrador de tareas.
+!fin
+!mac
+### Observa el trabajo del chip de Apple
+Abre **Monitor de Actividad → Memoria** y compara la presión y el intercambio con los del capítulo 2. En **Ventana → Historial de la GPU**, observa la actividad en reposo y durante una respuesta larga. Otras aplicaciones también influyen en la gráfica.
+Con MLX los controles pueden ser distintos de los de GGUF. Si el equipo pierde fluidez, descarga de memoria los demás modelos y reduce el contexto si es ajustable. Si hace falta, vuelve al modelo de 4B.
+!fin
 !ubuntu
 ### ¿Está calculando la RTX 3060?
 **CUDA** permite al motor utilizar la gráfica NVIDIA para el cálculo. **GPU Offload** indica qué parte del modelo se carga en ella. Si el modelo no cabe entero, parte del trabajo puede quedarse en la CPU.
@@ -103,12 +171,12 @@ $watch -n 1 nvidia-smi
 +Para el primer intento usa Gemma 3 4B IT QAT con visión. El 26B es una ampliación opcional. Si falta memoria, reduce las capas en la GPU o el contexto, de una en una, y vuelve a medir. Para comparar con el máximo, haz otra ronda separada y registra el contexto que realmente se cargó.
 !fin
 ### 3 · Segundo modelo y contexto máximo
-Para reproducir el equipo de referencia busca [Gemma 4 26B A4B IT QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF). Será el modelo principal si cabe. En el equipo de aula puedes completar el recorrido con Gemma 3 4B. El kit acepta uno o dos modelos.
+Si tienes memoria suficiente, busca en Discover Gemma 4 26B A4B IT QAT. Un ejemplo en GGUF es [Gemma 4 26B A4B IT QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF). Será el modelo principal si cabe. En el equipo de aula puedes completar el recorrido con Gemma 3 4B. El kit acepta uno o dos modelos.
 |Modelo de referencia|Ventana máxima de referencia|Función en el proyecto
 |Gemma 3 4B IT QAT|131.072 tokens|Modelo ligero para las primeras pruebas.
 |Gemma 4 26B A4B QAT|262.144 tokens|Modelo principal en el M4 del ejemplo.
 El **contexto** es lo que cabe en la petición al modelo, incluidos mensajes anteriores, archivos y margen para la respuesta. Un token puede ser parte de una palabra. El historial guardado puede durar meses aunque la ventana de una petición sea limitada.
-1 Retira de la memoria el modelo actual sin eliminarlo del disco. Vuelve a cargarlo con controles manuales. Busca **Context Length** y anota el máximo que admite esa variante.
+1 Retira de la memoria el modelo actual sin eliminarlo del disco. Vuelve a cargarlo con controles manuales. Busca **Context Length** y anota el máximo que admite esa variante. Si el motor no ofrece ese control, consulta el valor real en la API del capítulo 4.
 2 Aumenta el contexto por etapas y consulta la estimación antes de cargar. Para reproducir la comparativa original usa el máximo de cada variante solo si cabe. Detente si hay errores o el sistema intercambia mucha memoria con el disco.
 3 Prueba un modelo cada vez y anota el contexto realmente cargado. Si reduces el valor, indícalo en la tabla de resultados. La opción de carga automática puede aplicar un ajuste diferente después de reiniciar.
 +El límite de contexto del modelo y el límite de la aplicación son independientes. En esta práctica el chat puede generar hasta 4096 tokens por respuesta y aplica límites adicionales a los adjuntos.
@@ -150,8 +218,25 @@ Antes de medir, escribe una hipótesis. ¿Será más rápida la RTX que la CPU c
 |A · CPU|GPU Offload a cero. Carga Gemma 3 4B con 4096 tokens.|Tres velocidades, mediana, tiempo al primer token y VRAM.
 |B · RTX 3060|Mismo modelo y contexto. Activa CUDA y el reparto automático. Comprueba la actividad.|Repite el registro y anota cuántas capas se delegaron si LM Studio lo indica.
 Ejecuta `python3 aula.py medir` en cada ronda. Si obtienes 12 y 30 tokens/s de mediana, calcula 30 ÷ 12 = 2,5. En ese ejemplo ficticio la segunda configuración genera 2,5 veces más tokens por segundo. Sustituye ambas cifras por tus resultados. Si CUDA no funciona, entrega la ronda A y el diagnóstico.
-!ratio
+
 !fin
+!win
+### Compara CPU y CUDA en Windows
+Con una NVIDIA compatible, mide el mismo GGUF en dos rondas. En ambas usa el mismo contexto de 4096 y `py -3 aula.py medir`. Entre rondas retira el modelo de la memoria.
+|Ronda|Carga|Comprueba
+|A · CPU|GPU Offload a cero.|Mediana de tres pruebas y tiempo inicial.
+|B · CUDA|Motor con CUDA y reparto automático.|Mediana, espera y VRAM con `nvidia-smi -l 1`.
+Si las medianas fueran 12 y 30 tokens/s, el cociente sería 2,5. Sustituye el ejemplo por tus valores. Si no dispones de CUDA, entrega la ronda A y el diagnóstico.
+!fin
+!mac
+### Compara dos contextos en el Mac
+Usa la misma variante, motor y pregunta. Ejecuta `python3 aula.py medir` en cada ronda y registra tres resultados, la mediana, la espera inicial y la presión de memoria.
+|Ronda|Carga|Qué debes verificar
+|A · 4096|Carga una instancia con 4096 tokens si es ajustable.|Consulta el contexto real en la API.
+|B · 8192|Retírala y vuelve a cargarla con 8192 si hay margen.|Comprueba el contexto real y el intercambio usado.
+Si el motor no permite ajustar el contexto, entrega la primera ronda con su valor real y explica la limitación. Con medianas ficticias de 12 y 15 tokens/s, el cociente sería 1,25. Una ventana mayor no garantiza más velocidad.
+!fin
+!ratio
 ### 2 · Interpreta el experimento original
 Estas son mediciones del **MacBook Air M4 con 24 GB**, no una previsión para tu equipo. En la ronda de control se usaron tres salidas de 128 tokens por variante, con contexto configurado en 262.144 tokens. Las barras muestran la mediana de ese control.
 !bench
@@ -172,7 +257,7 @@ Sitúate en la carpeta que contiene `aula.py`. Mantén LM Studio encendido en 80
 3 El kit crea `.gemma-aula` en tu carpeta personal. Allí se guardan la configuración, el servidor generado y los datos privados. La huella que sirve para validar tu clave es distinta de la clave que debes guardar.
 ### 2 · Arranca la pasarela
 >PY aula.py servir
-Debe aparecer **Sin token HTTP 401**. Es una buena señal. La pasarela acaba de verificar que rechaza una petición sin credenciales. Mientras esta terminal esté ocupada, el proceso está atendiendo peticiones. Puedes detenerlo con **Ctrl + C**, también en Mac.
+Debe aparecer **Sin token HTTP 401**. Es una buena señal. La pasarela acaba de verificar que rechaza una petición sin credenciales. Mientras esta terminal esté ocupada, el proceso está atendiendo peticiones. Puedes detenerlo con **Ctrl + C**.
 Abre [Gemma Chat local](http://127.0.0.1:8788/) desde el ordenador servidor, escribe tu token y pulsa **Entrar al chat**. En el selector elige tu primer modelo. Envía «Dame un ejemplo sencillo de clave primaria». Repite con el segundo si lo tienes.
 ### 3 · Prueba la API desde otra terminal
 %Entra otra vez en la misma carpeta con el Explorador y abre otra ventana de PowerShell desde su barra de dirección.|Pulsa **⌘ + N** dentro de Terminal y vuelve a entrar en la carpeta con `cd` y la ruta. **⌘ + T** abre otra pestaña.|Mantén la terminal A abierta. Vuelve a la carpeta del kit en Archivos y elige **Abrir en una terminal** para crear la B. Si usas Node personal, repite `export PATH="$HOME/node-aula/bin:$PATH"`.
@@ -218,16 +303,23 @@ El servidor asocia el token a un identificador interno. A cada cuenta le corresp
 ### Administración en el escritorio de Ubuntu
 Usa `python3 aula.py admin` desde la sesión gráfica del mismo usuario que ejecutó `configurar`. Si no ves la ventana, prueba `python3 -m tkinter`. Al cerrar el administrador la pasarela de la terminal A sigue activa. Puedes avanzar al capítulo 8 tras completar la comprobación de Azul y Verde.
 !fin
+!win
+### Abre el panel desde tu cuenta de Windows
+En la segunda ventana de PowerShell utiliza la misma cuenta con la que configuraste el servicio. Si no ves el panel, prueba `py -3 -m tkinter` y revisa si la ventana está detrás del navegador.
+!fin
+!mac
 ### 3 · Variante nativa para Mac con Apple Silicon
 El administrador de Python es suficiente para la práctica. El proyecto original utilizó SwiftUI y la autenticación del Mac. Para reproducirlo en macOS 14 o superior con las herramientas de desarrollo de Apple, ejecuta en Terminal, desde el kit, `xcode-select --install` si aún no están instaladas. Espera al final de la instalación y continúa.
 :bash admin-mac/compilar.sh\nopen Gemma-Aula.app
 Pulsa **Desbloquear** y usa Touch ID o la contraseña de tu Mac. El panel nativo consulta el mismo registro. Al cabo de cinco minutos sin uso se bloquea. Ese desbloqueo protege la interfaz nativa. El acceso a los archivos depende también de que protejas la sesión del sistema.
+!fin
 ?Un compañero deja el grupo y llega otra persona. ¿Qué conviene hacer?|Cambiar el alias y renovar la clave.|Revocar la cuenta anterior y crear otra.|Compartir el token personal.|2|Una renovación conserva todo el historial. Una persona distinta debe tener su propio identificador.
 =Comprueba la separación de Azul y Verde, la renovación sin pérdida de historial y el rechazo de la clave revocada. Registra los resultados sin enseñar tokens.
 @adjuntos|Imágenes y archivos|Pregunta por una imagen y un documento|20
 Un modelo con visión puede interpretar una captura. Para un documento de texto, el navegador extrae su contenido y lo incluye junto a la pregunta. Comprueba siempre la vista previa para saber qué ha recibido el sistema.
 !attach
 ### 1 · Usa las muestras del kit
+%Mantén **Ctrl** al seleccionar varios archivos en el Explorador.|Mantén **Comando** al seleccionar varios archivos en Finder.|Mantén **Ctrl** al seleccionar varios archivos en Archivos.
 1 Entra con la cuenta Azul. Abre un chat nuevo con un modelo que tenga `vision: true`. Pulsa el clip y selecciona `muestra.png` y `notas.txt` en la carpeta del kit. También puedes arrastrarlos o pegar una captura.
 2 Pulsa la tarjeta de la imagen para ampliarla. Abre ahora la del texto y comprueba el número de pedido. Prueba a retirar un adjunto con la cruz y vuélvelo a añadir.
 3 Envía esta misma pregunta con cada modelo en un chat distinto. Así evitas que uno repita lo que ya ha respondido el otro.
@@ -255,6 +347,21 @@ Hasta aquí todo ha funcionado en un solo equipo. Para llegar desde Internet usa
 2 Crea tu cuenta en [ngrok](https://dashboard.ngrok.com/signup) e instala el agente oficial siguiendo [la guía para tu sistema](https://ngrok.com/download). Abre una terminal nueva en la carpeta del kit y ejecuta `ngrok version`. Debe aparecer una versión 3 del agente.
 3 En el panel abre [Domains](https://dashboard.ngrok.com/domains) y localiza tu **dev domain**. El plan gratuito incluye un dominio de desarrollo asignado. Copia el nombre exacto de tu cuenta. No necesitas comprar un dominio. Hay cuotas y pueden cambiar.
 4 En [Your Authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) localiza la credencial del agente. No la pegues en la web de Gemma ni en una orden que quede registrada. El kit la solicitará con la entrada oculta.
+!win
+### Instala el agente de ngrok en Windows
+Desde [ngrok para Windows](https://ngrok.com/download/windows) abre **Microsoft Store** e instala el agente si tienes permiso. Abre una nueva ventana de PowerShell en la carpeta del kit.
+^Get-Command ngrok\nngrok version
+Comprueba la ruta y la versión 3. Si la tienda está bloqueada, consulta al docente o continúa en local. El kit te pedirá la credencial en el paso de vinculación.
+!fin
+!mac
+### Instala el agente de ngrok en macOS
+Si ya utilizas Homebrew y aún no tienes el agente, ejecuta esta orden.
+&brew install ngrok
+**Alternativa sin Homebrew.** Desde [ngrok para macOS](https://ngrok.com/download/mac-os) descarga la versión Apple Silicon. Extrae el archivo, crea la carpeta `ngrok-aula` en tu carpeta personal y mueve allí el ejecutable `ngrok`. Solo si usas esta alternativa, ejecuta las dos líneas siguientes y repite la segunda al abrir otra terminal.
+&chmod u+x "$HOME/ngrok-aula/ngrok"\nexport PATH="$HOME/ngrok-aula:$PATH"
+Comprueba que encuentras el programa y que la versión empieza por 3.
+&command -v ngrok\nngrok version
+!fin
 !ubuntu
 ### Instala el agente de ngrok para Linux
 Si `ngrok version` ya devuelve la versión 3, salta al paso 2. En caso contrario, en [ngrok para Linux](https://ngrok.com/download/linux?tab=install) elige **Download → x86-64** y extrae el archivo .tgz. En Archivos crea una carpeta `ngrok-aula` dentro de tu carpeta personal. Mueve a ella el ejecutable `ngrok` de la descarga oficial.
@@ -282,6 +389,7 @@ Un **repositorio** es una carpeta con historial de cambios. GitHub aloja esa car
 Crea una cuenta en [GitHub](https://github.com/signup) si aún no la tienes. Si dejaste el usuario en blanco, detén `internet`, repite `vincular` con tu dominio y tu nombre de GitHub, y pulsa Intro en el último campo para conservar el authtoken. Vuelve a ejecutar `internet`.
 Con el túnel activo, abre la terminal B en el kit.
 >PY aula.py pages
+>Get-ChildItem publica|ls publica|ls publica
 Aparecerá la carpeta `publica` con **12 archivos**. Localiza `index.html`, `chat.js`, `chat.css` y `adjuntos.js`. Comprueba en un editor que la llamada `fetch` de `chat.js` apunta a tu dominio seguido de `/v1/`. Puedes compartir el dominio, pero nunca una credencial.
 !tree
 ### 2 · Sube los archivos con el navegador
@@ -300,9 +408,12 @@ Primero debes poder arrancar y detener cada pieza a mano. Añadir la aplicación
 ### 1 · Ensaya el arranque en una terminal
 1 Comprueba que has completado `vincular` y que conoces la dirección fija. Detén `internet` para no tener dos procesos ocupando el mismo puerto.
 2 Ejecuta `lms --help`. **lms** es la herramienta de terminal de LM Studio. Si no aparece, abre LM Studio, revisa su configuración de CLI y vuelve a abrir la terminal.
+>Get-Command node,ngrok,lms|command -v node ngrok lms|command -v node ngrok lms gnome-terminal
 3 Comprueba que LM Studio permite cargar bajo demanda los modelos configurados, o deja cargados los que quieras usar. Si el servidor ya funciona en 8080, el lanzador lo reutiliza. El contexto de una carga automática puede diferir del que elegiste a mano.
 >PY aula.py sesion
-Si LM Studio está detenido, el kit intenta ejecutar `lms daemon up` y `lms server start --bind 127.0.0.1 --port 8080`. Después inicia la pasarela y el túnel. Comprueba en otra terminal las respuestas con `aula.py probar`. Detén el ensayo con Ctrl + C.
+En la terminal B, desde la carpeta del kit, utiliza la prueba de acceso.
+>PY aula.py probar
+Si LM Studio está detenido, el kit intenta ejecutar `lms daemon up` y `lms server start --bind 127.0.0.1 --port 8080`. Después inicia la pasarela y el túnel. Comprueba los códigos y los saludos. Detén el ensayo con Ctrl + C.
 ### 2 · Genera el lanzador
 !ubuntu
 ### Revisa las rutas de la sesión
@@ -312,7 +423,7 @@ Si falta `lms`, abre LM Studio y revisa su CLI. Si existe el archivo `~/.lmstudi
 !fin
 >PY lanzador.py
 %Haz doble clic en `Gemma-Sesion.cmd`. Si funciona, detén la prueba. Pulsa **Windows + R**, escribe `shell:startup` y pulsa Intro. Crea en esa carpeta un **acceso directo** al archivo .cmd que permanece dentro del kit. No muevas el original.|Haz doble clic en `Gemma-Sesion.command`. Si funciona, detén la prueba. Abre **Ajustes del Sistema → General → Ítems de inicio y extensiones**. En «Abrir al iniciar sesión» pulsa + y añade el lanzador de tu carpeta del kit.|En la carpeta del kit ejecuta `bash Gemma-Sesion.sh`. Si responde, detén la prueba con **Ctrl + C**. Copia la orden completa que imprimió `lanzador.py`, que empieza por `gnome-terminal -- /bin/bash`. Pulsa **Alt + F2**, escribe `gnome-session-properties` y pulsa Intro. En **Aplicaciones al inicio → Añadir** escribe «Gemma Aula» en Nombre y pega la orden en Comando. Guarda los cambios.
-En la instalación original de Mac se utilizó un agente de `launchd` en segundo plano. Aquí se usa una terminal visible para que puedas verla, detenerla y leer sus errores. Mantén la carpeta del kit en su ubicación y usa el mismo usuario del sistema.
+Aquí se usa una terminal visible para que puedas detenerla y leer sus errores. Mantén la carpeta del kit en su ubicación y usa el mismo usuario del sistema.
 ### 3 · Reinicia y verifica
 Guarda tus trabajos y reinicia. Inicia sesión, espera a tener conexión y observa la terminal. Desde otro dispositivo comprueba la URL, el acceso con el token anterior y una pregunta nueva con cada modelo. Revisa el contexto cargado en `/api/v1/models`. Si necesitas el máximo, carga los modelos manualmente con ese ajuste y vuelve a comprobarlo.
 ~Un dominio fijo conserva el nombre. Si el ordenador se apaga, pierde la red o entra en reposo, el servicio deja de responder. En un portátil conectado a la corriente no des por supuesto que cerrar la tapa mantendrá el servicio. Para la práctica déjala abierta y comprueba la disponibilidad desde el móvil.
@@ -327,8 +438,11 @@ Trabaja en pareja. Una persona opera el servidor y la otra se conecta como invit
 !matrix
 ### 2 · Provoca una incidencia controlada
 Con Pages abierto, detén el túnel y pide una respuesta. Observa si la interfaz sigue visible. Escribe una hipótesis antes de volver a arrancarlo. Comprueba cuál de las piezas ha fallado. Si solo trabajas en local, detén `servir` y prueba la misma pregunta directamente en LM Studio.
+### Diagnóstico desde la terminal B
+Consulta ambos puertos mientras el servicio está activo. El primero corresponde a LM Studio y el segundo a la pasarela. Comprueba que escuchan solo en la dirección local. Si detienes una pieza, revisa de nuevo qué puerto está disponible. Restáurala antes de ejecutar la última orden.
+>Get-NetTCPConnection -LocalPort 8080 -State Listen\nGet-NetTCPConnection -LocalPort 8788 -State Listen\npy -3 aula.py probar|lsof -nP -iTCP:8080 -sTCP:LISTEN\nlsof -nP -iTCP:8788 -sTCP:LISTEN\npython3 aula.py probar|ss -ltn 'sport = :8080'\nss -ltn 'sport = :8788'\npython3 aula.py probar
 ### 3 · Entrega una memoria breve
-Descarga la plantilla y ábrela con tu editor. Sustituye los huecos por tus resultados. Añade un diagrama propio con las dos direcciones, los puertos y la ubicación del historial. Explica qué parte realiza la inferencia y en qué punto se valida la identidad.
+Descarga la plantilla de tu sistema y ábrela con tu editor. Sustituye los huecos por tus resultados. Añade un diagrama propio con las dos direcciones, los puertos y la ubicación del historial. Explica qué parte realiza la inferencia y en qué punto se valida la identidad.
 !template
 |Criterio|Puntos|Evidencia esperada
 |Arquitectura|2|Recorrido correcto y distinción entre 8080 y 8788.
@@ -352,6 +466,9 @@ Las pantallas cambian con las versiones. Usa estas referencias para contrastar o
 2 **Modelos** · [Gemma 3](https://ai.google.dev/gemma/docs/core/model_card_3) · [Gemma 4](https://huggingface.co/google/gemma-4-26B-A4B-it) · [Gemma 3 QAT](https://huggingface.co/lmstudio-community/gemma-3-4B-it-qat-GGUF) · [Gemma 4 QAT](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF).
 3 **ngrok** · [Inicio](https://ngrok.com/docs/start) · [Opciones del agente](https://ngrok.com/docs/gateway/agent/cli) · [Límites gratuitos](https://ngrok.com/docs/pricing-limits/free-plan-limits).
 4 **GitHub** · [Qué es Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages) · [Configurar la publicación](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-5 **Inicio de sesión** · [Windows](https://support.microsoft.com/es-es/windows/experience/startup-boot/configure-startup-applications-in-windows) · [macOS](https://support.apple.com/es-es/guide/mac-help/mh15189/mac) · [Ubuntu](https://help.ubuntu.com/stable/ubuntu-help/startup-applications.html.en).
-6 **Código y licencias** · [Repositorio del laboratorio](https://github.com/iesataulfoargentasor/gemma-chat-aula) · [PDF.js](https://github.com/mozilla/pdf.js) · [zip.js](https://github.com/gildas-lormeau/zip.js). Las licencias de las bibliotecas se incluyen en el kit. Las fuentes tipográficas Manrope e Inter se sirven desde este sitio.
-7 **HP Victus con Ubuntu** · [LM Studio para Linux](https://lmstudio.ai/download?os=linux) · [Controladores NVIDIA en Ubuntu](https://ubuntu.com/os/docs/latest/how-to/graphical-interface/gpu-drivers/install-nvidia-drivers/) · [Tk en Jammy](https://packages.ubuntu.com/jammy/amd64/python3-tk) · [Node.js LTS](https://nodejs.org/en/download/archive/v24) · [ngrok para Linux](https://ngrok.com/download/linux?tab=install).
+### Inicio de sesión en tu equipo
+%[Windows](https://support.microsoft.com/es-es/windows/experience/startup-boot/configure-startup-applications-in-windows)|[macOS](https://support.apple.com/es-es/guide/mac-help/mh15189/mac)|[Ubuntu](https://help.ubuntu.com/stable/ubuntu-help/startup-applications.html.en).
+5 **Código y licencias** · [Repositorio del laboratorio](https://github.com/iesataulfoargentasor/gemma-chat-aula) · [PDF.js](https://github.com/mozilla/pdf.js) · [zip.js](https://github.com/gildas-lormeau/zip.js). Las licencias de las bibliotecas se incluyen en el kit. Las fuentes tipográficas Manrope e Inter se sirven desde este sitio.
+!ubuntu
+6 **HP Victus con Ubuntu** · [LM Studio para Linux](https://lmstudio.ai/download?os=linux) · [Controladores NVIDIA en Ubuntu](https://ubuntu.com/os/docs/latest/how-to/graphical-interface/gpu-drivers/install-nvidia-drivers/) · [Tk en Jammy](https://packages.ubuntu.com/jammy/amd64/python3-tk) · [Node.js LTS](https://nodejs.org/en/download/archive/v24) · [ngrok para Linux](https://ngrok.com/download/linux?tab=install).
+!fin

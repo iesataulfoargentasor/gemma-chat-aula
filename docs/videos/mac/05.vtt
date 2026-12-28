@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.489 --> 00:00:04.802
+¿Qué preferirías, un modelo que empieza enseguida o uno que termina antes?
+
+00:00:05.421 --> 00:00:09.496
+Vamos a separar el tiempo de espera del ritmo al que se genera el texto.
+
+00:00:10.131 --> 00:00:12.998
+Un token puede ser solo un fragmento de palabra.
+
+00:00:13.630 --> 00:00:16.620
+La velocidad se expresa en tokens por segundo.
+
+00:00:17.265 --> 00:00:19.922
+En nuestro chat ves la respuesta al terminar.
+
+00:00:21.432 --> 00:00:23.345
+Conecta el Mac a la corriente.
+
+00:00:23.990 --> 00:00:28.208
+Elige una sola variante y mantén el mismo motor durante toda la prueba.
+
+00:00:28.851 --> 00:00:33.466
+Si el contexto es ajustable, empieza con 4096 tokens.
+
+00:00:34.078 --> 00:00:35.920
+Anota la presión de memoria.
+
+00:00:36.543 --> 00:00:40.185
+Si el ajuste está bloqueado, mide el contexto disponible y
+
+00:00:40.185 --> 00:00:41.757
+describe esta limitación.
+
+00:00:43.338 --> 00:00:45.641
+Abre la terminal en la carpeta del kit.
+
+00:00:46.236 --> 00:00:49.763
+Ejecuta la orden y escribe el número de tu modelo cargado.
+
+00:00:50.418 --> 00:00:53.974
+El programa hace una prueba de calentamiento que no se puntúa.
+
+00:00:54.630 --> 00:00:57.660
+A continuación repite la misma tarea tres veces.
+
+00:00:58.272 --> 00:01:01.870
+Copia las velocidades, el tiempo inicial, el contexto y los
+
+00:01:01.870 --> 00:01:03.810
+tokens realmente generados.
+
+00:01:04.434 --> 00:01:07.468
+Cada salida tiene un máximo de ciento veintiocho.
+
+00:01:08.947 --> 00:01:11.874
+Si hay memoria suficiente y el motor lo permite,
+
+00:01:11.874 --> 00:01:15.374
+retira el modelo y vuelve a cargar la misma variante con ocho
+
+00:01:15.374 --> 00:01:17.256
+mil ciento noventa y dos tokens.
+
+00:01:17.875 --> 00:01:19.888
+Repite las tres mediciones.
+
+00:01:20.512 --> 00:01:23.099
+Comprueba el contexto real y la memoria.
+
+00:01:23.751 --> 00:01:26.415
+Anota también si cambia la espera inicial.
+
+00:01:27.986 --> 00:01:31.561
+Introduce los tres resultados en la calculadora del manual.
+
+00:01:32.167 --> 00:01:36.893
+Si obtuvieras doce, diecisiete y once, ¿qué valor tomarías como referencia?
+
+00:01:37.492 --> 00:01:39.252
+Ordena los tres números.
+
+00:01:39.886 --> 00:01:41.560
+El del centro es doce.
+
+00:01:42.190 --> 00:01:43.679
+Esa es la mediana.
+
+00:01:44.338 --> 00:01:48.833
+En este ejemplo, elegir solo la mejor prueba exageraría el rendimiento.
+
+00:01:50.369 --> 00:01:54.164
+Supón que obtienes doce en la primera ronda y quince en la segunda.
+
+00:01:54.788 --> 00:01:56.671
+Divide quince entre doce.
+
+00:01:57.301 --> 00:01:59.719
+El cociente es uno coma veinticinco.
+
+00:02:00.349 --> 00:02:04.964
+En este ejemplo ficticio la segunda mediana es un veinticinco por ciento mayor.
+
+00:02:05.563 --> 00:02:08.699
+El contexto por sí solo no garantiza esa mejora.
+
+00:02:09.328 --> 00:02:12.087
+Calcula ahora el resultado con tus datos.
+
+00:02:13.606 --> 00:02:16.783
+Estos datos pertenecen al Mac del proyecto original.
+
+00:02:17.442 --> 00:02:21.263
+Ninguna mediana de la ronda llegó a cincuenta tokens por segundo.
+
+00:02:21.886 --> 00:02:26.214
+El modelo con menos bits fue aquí más lento, pero cambió también el motor.
+
+00:02:26.822 --> 00:02:29.800
+No atribuyas el resultado a una sola causa.
+
+00:02:30.410 --> 00:02:32.926
+Usa tus propias mediciones para elegir.
+
+00:02:34.415 --> 00:02:37.627
+Pausa y copia el ejercicio de la biblioteca del manual en un
+
+00:02:37.627 --> 00:02:39.102
+chat nuevo por modelo.
+
+00:02:39.670 --> 00:02:42.804
+Lee las respuestas antes de comprobar la solución.
+
+00:02:43.453 --> 00:02:46.934
+El aviso cambia el viernes, pero el jueves sigue abierto.
+
+00:02:47.561 --> 00:02:49.750
+El préstamo dura catorce días.
+
+00:02:50.372 --> 00:02:52.017
+No se conoce la multa.
+
+00:02:52.653 --> 00:02:56.307
+Da el último punto si cita las fuentes y respeta el límite.

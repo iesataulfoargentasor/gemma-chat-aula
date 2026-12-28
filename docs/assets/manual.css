@@ -58,7 +58,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 
 .ubuntu{border-left:3px solid #d5e4ff;padding-left:clamp(10px,2vw,24px);margin:24px 0}
 .osmark{display:inline-block;font-size:13px;font-weight:750;color:#1642a8;letter-spacing:.02em;background:#edf3ff;border-radius:6px;padding:4px 10px}
 .ubuntu h3{margin-top:16px}
-@media print{body{font:10.5pt/1.45 Arial;color:#000}header,aside,.bottom,.copy,.switch,#shade,.buttons,#buscar,#coin,.skip{display:none!important}#layout{display:block}main{padding:0}.js article:not(.live),.js[data-platform] article [data-os][data-os],.quiz .solution,details>*,details:not([open])>*{display:block!important}article{break-before:page;margin:0}#intro{break-before:auto}.cover{display:grid;grid-template-columns:3fr 2fr}.cover h1,h1{font-size:26pt}h2,h3{font-size:16pt;break-after:avoid}.cmd,pre code,.cmd>div{color:#000;background:#fafafa}.cmd,figure,tr,.lanes,.quiz,.note,.complete,.cover{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:9pt;min-width:0}.stops{display:grid;grid-template-columns:repeat(5,1fr)}.stops button{display:flex;text-align:center}.stops button:after{display:none}.bar i,progress{print-color-adjust:exact}a{text-decoration:none}a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
+@media print{body{font:10.5pt/1.45 Arial;color:#000}header,aside,.bottom,.copy,.switch,#shade,.buttons,#buscar,#coin,.skip{display:none!important}#layout{display:block}main{padding:0}.js article:not(.live),.quiz .solution,details>*,details:not([open])>*{display:block!important}article{break-before:page;margin:0}#intro{break-before:auto}.cover{display:grid;grid-template-columns:3fr 2fr}.cover h1,h1{font-size:26pt}h2,h3{font-size:16pt;break-after:avoid}.cmd,pre code,.cmd>div{color:#000;background:#fafafa}.cmd,figure,tr,.lanes,.quiz,.note,.complete,.cover{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:9pt;min-width:0}.stops{display:grid;grid-template-columns:repeat(5,1fr)}.stops button{display:flex;text-align:center}.stops button:after{display:none}.bar i,progress{print-color-adjust:exact}a{text-decoration:none}a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
 .lesson{margin:34px 0 24px;border:1px solid #d5e0f2;border-radius:20px;box-shadow:0 6px 24px #204a8d09;padding:20px;background:#fff}
 .lessonTop,.lessonFoot,.lessonFoot label,.saveMP{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .lessonTop,.lessonFoot{justify-content:space-between}
@@ -91,3 +91,9 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 
 @media(max-width:440px){.top nav{gap:9px;font-size:12px}.top .brand{gap:4px;font-size:16px}.top{padding:0 10px}#menu{margin-right:7px}.brand svg{width:21px}}
 @media(max-width:350px){.top #print{display:none}}
 @media print{#videos{display:none!important}}
+
+.lessonSet{display:flow-root}
+.lessonSet .lesson{margin-top:20px}
+#videos>.system{margin-bottom:20px}
+@media print{.lessonSet,.system{display:none!important}}
+.js[data-platform="mac"] [data-exclude="mac"]{display:none!important}

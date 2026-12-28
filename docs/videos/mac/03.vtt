@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.497 --> 00:00:03.194
+Hoy vas a comprobar tres cosas diferentes.
+
+00:00:03.830 --> 00:00:06.500
+Descargar un modelo guarda sus archivos.
+
+00:00:07.159 --> 00:00:09.585
+Cargarlo coloca sus datos en memoria.
+
+00:00:10.222 --> 00:00:13.681
+Cuando escribes una pregunta y el modelo calcula la respuesta,
+
+00:00:13.681 --> 00:00:15.736
+estás haciendo una inferencia.
+
+00:00:16.354 --> 00:00:18.515
+Empecemos por el modelo pequeño.
+
+00:00:20.062 --> 00:00:24.065
+Abre la lupa de LM Studio y busca el modelo pequeño del manual.
+
+00:00:24.672 --> 00:00:30.218
+En un Mac con chip de Apple, busca una variante de instrucciones en formato MLX.
+
+00:00:30.814 --> 00:00:34.606
+Comprueba el autor, la licencia y el soporte para imágenes.
+
+00:00:35.229 --> 00:00:39.859
+Si no encuentras una compatible, puedes empezar con el formato GGUF.
+
+00:00:40.504 --> 00:00:41.708
+Descárgala.
+
+00:00:43.314 --> 00:00:45.764
+En el chat, abre los ajustes de carga.
+
+00:00:46.388 --> 00:00:50.699
+El contexto es el espacio disponible para la conversación y su respuesta.
+
+00:00:51.354 --> 00:00:56.573
+Si el motor permite elegirlo, empieza con 4096 unidades de texto.
+
+00:00:57.188 --> 00:01:00.639
+Comprueba la memoria estimada y carga solo una instancia.
+
+00:01:01.271 --> 00:01:03.915
+Después consultarás el contexto real.
+
+00:01:05.436 --> 00:01:09.102
+Abre un chat nuevo y pide una explicación breve en español.
+
+00:01:09.759 --> 00:01:13.175
+Comprueba si la respuesta respeta el idioma, la longitud y
+
+00:01:13.175 --> 00:01:14.699
+el ejemplo que le has pedido.
+
+00:01:15.301 --> 00:01:18.648
+Si falla ya en esta pantalla, revisa la carga del modelo
+
+00:01:18.648 --> 00:01:20.841
+antes de configurar la aplicación web.
+
+00:01:22.313 --> 00:01:25.307
+Abre el Monitor de Actividad y selecciona Memoria.
+
+00:01:25.963 --> 00:01:29.034
+Compara los valores antes y después de cargar Gemma.
+
+00:01:29.678 --> 00:01:32.926
+Desde el menú Ventana, abre el historial de la gráfica.
+
+00:01:33.575 --> 00:01:37.552
+Pide una respuesta larga y observa la actividad durante la generación.
+
+00:01:38.208 --> 00:01:41.990
+El gráfico incluye también el trabajo de otras aplicaciones.
+
+00:01:43.526 --> 00:01:47.014
+Si sube mucho la presión de memoria o el Mac deja de responder
+
+00:01:47.014 --> 00:01:49.416
+con fluidez, retira los demás modelos.
+
+00:01:49.992 --> 00:01:53.197
+Prueba con un contexto menor si aparece esa opción.
+
+00:01:53.851 --> 00:01:55.696
+Repite la misma pregunta.
+
+00:01:56.305 --> 00:02:00.440
+Si sigue sin caber, utiliza el modelo pequeño y documenta el límite.
+
+00:02:02.000 --> 00:02:05.528
+Si queda memoria, prueba el segundo modelo por separado.
+
+00:02:06.160 --> 00:02:09.152
+Aunque active solo parte de sus parámetros en cada paso,
+
+00:02:09.152 --> 00:02:11.773
+necesita almacenar muchos más pesos.
+
+00:02:12.335 --> 00:02:16.754
+Sube el contexto por etapas y registra el valor que realmente has cargado.
+
+00:02:17.387 --> 00:02:21.873
+Si el portátil se queda sin memoria, sigue la práctica con el modelo pequeño.

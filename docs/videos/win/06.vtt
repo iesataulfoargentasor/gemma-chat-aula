@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.746
+Ya tenemos un modelo funcionando.
+
+00:00:03.381 --> 00:00:06.940
+Ahora vamos a añadir el chat que verán los usuarios y una
+
+00:00:06.940 --> 00:00:09.423
+comprobación de identidad antes de cada consulta.
+
+00:00:10.083 --> 00:00:14.508
+Deja en marcha el servidor de LM Studio en el puerto 8080.
+
+00:00:15.129 --> 00:00:17.523
+Abre una terminal en la carpeta del kit.
+
+00:00:18.121 --> 00:00:19.922
+La llamaremos terminal A.
+
+00:00:21.454 --> 00:00:25.325
+Ejecuta la orden de configuración y lee tus identificadores.
+
+00:00:25.939 --> 00:00:30.319
+Si solo tienes el modelo pequeño y aparece en primer lugar, escribe uno.
+
+00:00:30.908 --> 00:00:34.785
+Si dispones de dos, puedes elegir ambos separados por una coma.
+
+00:00:35.431 --> 00:00:38.020
+El primero que escribas será el principal.
+
+00:00:38.617 --> 00:00:40.880
+La numeración depende de tu equipo.
+
+00:00:42.378 --> 00:00:46.029
+En la primera configuración aparece tu clave personal de Gemma.
+
+00:00:46.655 --> 00:00:49.981
+Guárdala ahora en un gestor de contraseñas y cierra la ventana
+
+00:00:49.981 --> 00:00:51.521
+para que no quede visible.
+
+00:00:52.199 --> 00:00:55.186
+El kit guarda una huella para comprobar la clave.
+
+00:00:55.824 --> 00:00:58.388
+Esa huella no sirve para iniciar sesión.
+
+00:00:59.051 --> 00:01:02.313
+Mantén privada toda la carpeta que aparece en pantalla.
+
+00:01:03.904 --> 00:01:07.122
+Abre de nuevo la terminal en el kit y ejecuta servir.
+
+00:01:07.706 --> 00:01:12.113
+Si utilizas Node en tu carpeta personal, recuerda preparar su ruta.
+
+00:01:12.727 --> 00:01:17.388
+Cuando veas el código 401 sin token, deja la ventana abierta.
+
+00:01:18.015 --> 00:01:22.440
+La pasarela acaba de verificar que rechaza una petición sin credenciales.
+
+00:01:23.993 --> 00:01:27.203
+Abre esta dirección en el navegador del mismo ordenador.
+
+00:01:27.805 --> 00:01:30.943
+Introduce el token de Gemma y pulsa Entrar al chat.
+
+00:01:31.536 --> 00:01:33.256
+Elige el primer modelo.
+
+00:01:33.890 --> 00:01:37.262
+Pide un ejemplo de clave primaria y espera la respuesta.
+
+00:01:37.888 --> 00:01:42.326
+Si has configurado otro modelo, selecciónalo y repite en un chat nuevo.
+
+00:01:43.844 --> 00:01:48.126
+En el Explorador, abre otra ventana de PowerShell desde la carpeta del kit.
+
+00:01:48.687 --> 00:01:51.928
+Ejecuta probar y pega tu token cuando se solicite.
+
+00:01:52.585 --> 00:01:54.312
+Es normal que no se vea.
+
+00:01:54.968 --> 00:01:57.928
+Las dos primeras pruebas deben ser rechazadas.
+
+00:01:58.535 --> 00:02:02.759
+Las siguientes deben aceptar el token y devolver un saludo por cada modelo.
+
+00:02:03.414 --> 00:02:05.912
+Anota los códigos sin copiar claves.
+
+00:02:07.468 --> 00:02:09.983
+Localiza estas piezas con tu editor.
+
+00:02:10.560 --> 00:02:13.689
+Sigue la petición desde el navegador hasta el historial.
+
+00:02:14.367 --> 00:02:17.256
+¿Dónde buscarías un problema de identificación?
+
+00:02:17.869 --> 00:02:21.156
+Prueba el pequeño cambio de saludo que propone el manual.
+
+00:02:21.770 --> 00:02:24.734
+Para verlo, detén la pasarela, repite la configuración con
+
+00:02:24.734 --> 00:02:27.439
+los mismos modelos y vuelve a servir.

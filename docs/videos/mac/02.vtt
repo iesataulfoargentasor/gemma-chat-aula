@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.509 --> 00:00:03.318
+Abre la búsqueda del Mac con Comando y Espacio.
+
+00:00:03.960 --> 00:00:06.195
+Escribe Terminal y pulsa Intro.
+
+00:00:06.828 --> 00:00:09.504
+Copia las órdenes del manual de una en una.
+
+00:00:10.144 --> 00:00:13.126
+Comprueba que tienes la versión catorce o posterior del
+
+00:00:13.126 --> 00:00:14.732
+sistema y un chip de Apple.
+
+00:00:15.337 --> 00:00:19.786
+Si la arquitectura no coincide, revisa Acerca de este Mac con el profesor.
+
+00:00:21.286 --> 00:00:23.997
+En el menú de Apple, abre Acerca de este Mac.
+
+00:00:24.588 --> 00:00:26.476
+Anota el chip y la memoria.
+
+00:00:27.112 --> 00:00:30.035
+La primera orden muestra esa memoria en bytes.
+
+00:00:30.586 --> 00:00:33.661
+La segunda consulta el espacio libre en el disco.
+
+00:00:34.273 --> 00:00:39.003
+Fíjate en la columna de espacio disponible y reserva sitio para las descargas.
+
+00:00:40.594 --> 00:00:42.523
+Busca el Monitor de Actividad.
+
+00:00:43.212 --> 00:00:46.335
+En la pestaña Memoria, registra el color de la gráfica de
+
+00:00:46.335 --> 00:00:49.961
+presión y el intercambio usado antes de cargar el modelo.
+
+00:00:50.598 --> 00:00:53.545
+El procesador y la gráfica comparten la memoria.
+
+00:00:54.196 --> 00:00:58.363
+Más adelante repetirás la observación mientras se genera una respuesta.
+
+00:00:59.919 --> 00:01:04.633
+Descarga LM Studio para equipos con chip de Apple desde su página oficial.
+
+00:01:05.292 --> 00:01:09.028
+Abre la imagen de disco y arrastra el programa a Aplicaciones.
+
+00:01:09.666 --> 00:01:12.726
+Ábrelo desde esa carpeta y completa la bienvenida.
+
+00:01:13.390 --> 00:01:16.939
+Espera al siguiente capítulo para descargar tu primer modelo.
+
+00:01:18.484 --> 00:01:21.508
+La primera orden comprueba la versión de Python.
+
+00:01:22.173 --> 00:01:24.934
+Necesitas la tres punto diez o posterior.
+
+00:01:25.571 --> 00:01:27.498
+Ejecuta la segunda orden.
+
+00:01:28.112 --> 00:01:31.692
+Si aparece una ventana pequeña, la biblioteca gráfica del
+
+00:01:31.692 --> 00:01:32.911
+administrador funciona.
+
+00:01:33.552 --> 00:01:35.325
+Ciérrala para continuar.
+
+00:01:36.854 --> 00:01:40.902
+Si falta Python o la ventana no aparece, consulta al profesor.
+
+00:01:41.497 --> 00:01:45.164
+El instalador oficial para Mac incluye la biblioteca gráfica.
+
+00:01:45.813 --> 00:01:50.509
+Después de instalarlo, abre otra ventana de Terminal y repite las dos pruebas.
+
+00:01:51.120 --> 00:01:53.662
+Evita modificar el Python del sistema.
+
+00:01:55.218 --> 00:01:58.404
+Node ejecuta la pasarela que atiende al navegador.
+
+00:01:59.007 --> 00:02:01.727
+Si aún no tienes una versión de soporte prolongado,
+
+00:02:01.727 --> 00:02:06.582
+veintidós o superior, utiliza el instalador oficial para Mac con chip de Apple.
+
+00:02:07.191 --> 00:02:11.231
+Sigue el asistente con permiso y abre una ventana nueva de Terminal.
+
+00:02:12.800 --> 00:02:17.201
+Estas dos primeras órdenes indican dónde encuentra la terminal cada programa.
+
+00:02:17.833 --> 00:02:21.790
+Si falta una de las rutas, revisa la instalación antes de seguir.
+
+00:02:22.362 --> 00:02:24.868
+Comprueba después la versión de Node.
+
+00:02:25.454 --> 00:02:28.075
+Puede ser diferente a la que ves en el ejemplo.
+
+00:02:29.654 --> 00:02:33.073
+Descarga el kit, descomprímelo con doble clic y mueve la
+
+00:02:33.073 --> 00:02:34.935
+carpeta a tu espacio personal.
+
+00:02:35.568 --> 00:02:38.696
+En el Finder busca los archivos que ves en pantalla.
+
+00:02:39.346 --> 00:02:43.041
+En Terminal escribe las letras ce y de, deja un espacio,
+
+00:02:43.041 --> 00:02:46.847
+arrastra la carpeta que contiene esos archivos y pulsa Intro.
+
+00:02:48.371 --> 00:02:50.797
+Comprueba que estás dentro de la carpeta de la práctica y
+
+00:02:50.797 --> 00:02:53.108
+revisa el listado de archivos.
+
+00:02:53.820 --> 00:02:55.602
+Lanza ahora el ensayo.
+
+00:02:56.231 --> 00:02:59.494
+Simula el modelo y dos usuarios sin publicar nada.
+
+00:03:00.124 --> 00:03:04.785
+Si llega al cuarto control y lees ensayo superado, puedes continuar con Gemma.

@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.489 --> 00:00:04.802
+¿Qué preferirías, un modelo que empieza enseguida o uno que termina antes?
+
+00:00:05.421 --> 00:00:09.496
+Vamos a separar el tiempo de espera del ritmo al que se genera el texto.
+
+00:00:10.131 --> 00:00:12.998
+Un token puede ser solo un fragmento de palabra.
+
+00:00:13.630 --> 00:00:16.620
+La velocidad se expresa en tokens por segundo.
+
+00:00:17.265 --> 00:00:19.922
+En nuestro chat ves la respuesta al terminar.
+
+00:00:21.430 --> 00:00:25.049
+Enchufa el portátil, cierra las aplicaciones exigentes y
+
+00:00:25.049 --> 00:00:27.015
+elige una única variante de Gemma.
+
+00:00:27.630 --> 00:00:30.745
+Escribe qué esperas que ocurra al activar la gráfica.
+
+00:00:31.393 --> 00:00:35.533
+En la primera ronda carga una sola instancia con el contexto indicado.
+
+00:00:36.193 --> 00:00:38.907
+Pon a cero las capas delegadas en la gráfica.
+
+00:00:39.557 --> 00:00:41.826
+Mantén activo el servidor local.
+
+00:00:43.386 --> 00:00:45.689
+Abre la terminal en la carpeta del kit.
+
+00:00:46.284 --> 00:00:49.811
+Ejecuta la orden y escribe el número de tu modelo cargado.
+
+00:00:50.466 --> 00:00:54.021
+El programa hace una prueba de calentamiento que no se puntúa.
+
+00:00:54.678 --> 00:00:57.708
+A continuación repite la misma tarea tres veces.
+
+00:00:58.320 --> 00:01:01.918
+Copia las velocidades, el tiempo inicial, el contexto y los
+
+00:01:01.918 --> 00:01:03.858
+tokens realmente generados.
+
+00:01:04.482 --> 00:01:07.516
+Cada salida tiene un máximo de ciento veintiocho.
+
+00:01:09.019 --> 00:01:12.775
+Retira el modelo de memoria y vuelve a cargar la misma variante.
+
+00:01:13.422 --> 00:01:17.906
+Conserva el contexto y activa el motor con CUDA y el reparto automático.
+
+00:01:18.523 --> 00:01:22.645
+Repite el comando de medición y observa la gráfica desde otra terminal.
+
+00:01:23.259 --> 00:01:26.563
+Si no está disponible, explica el fallo y entrega las mediciones
+
+00:01:26.563 --> 00:01:28.234
+de la primera ronda.
+
+00:01:29.762 --> 00:01:33.337
+Introduce los tres resultados en la calculadora del manual.
+
+00:01:33.943 --> 00:01:38.669
+Si obtuvieras doce, diecisiete y once, ¿qué valor tomarías como referencia?
+
+00:01:39.268 --> 00:01:41.028
+Ordena los tres números.
+
+00:01:41.662 --> 00:01:43.336
+El del centro es doce.
+
+00:01:43.966 --> 00:01:45.455
+Esa es la mediana.
+
+00:01:46.114 --> 00:01:50.609
+En este ejemplo, elegir solo la mejor prueba exageraría el rendimiento.
+
+00:01:52.139 --> 00:01:55.222
+Imagina que al activar la gráfica obtienes treinta.
+
+00:01:55.852 --> 00:01:57.747
+Divide treinta entre doce.
+
+00:01:58.364 --> 00:02:01.953
+El resultado es dos coma cinco veces la velocidad inicial.
+
+00:02:02.571 --> 00:02:05.224
+Haz ahora el cálculo con tus dos medianas.
+
+00:02:05.850 --> 00:02:09.063
+Las cifras del ejemplo no son mediciones de tu equipo.
+
+00:02:09.604 --> 00:02:13.625
+Para estudiar el contexto máximo, realiza otra ronda separada.
+
+00:02:15.166 --> 00:02:18.343
+Estos datos pertenecen al Mac del proyecto original.
+
+00:02:19.002 --> 00:02:22.823
+Ninguna mediana de la ronda llegó a cincuenta tokens por segundo.
+
+00:02:23.446 --> 00:02:27.774
+El modelo con menos bits fue aquí más lento, pero cambió también el motor.
+
+00:02:28.382 --> 00:02:31.360
+No atribuyas el resultado a una sola causa.
+
+00:02:31.971 --> 00:02:34.486
+Usa tus propias mediciones para elegir.
+
+00:02:35.975 --> 00:02:39.187
+Pausa y copia el ejercicio de la biblioteca del manual en un
+
+00:02:39.187 --> 00:02:40.662
+chat nuevo por modelo.
+
+00:02:41.230 --> 00:02:44.364
+Lee las respuestas antes de comprobar la solución.
+
+00:02:45.013 --> 00:02:48.494
+El aviso cambia el viernes, pero el jueves sigue abierto.
+
+00:02:49.121 --> 00:02:51.310
+El préstamo dura catorce días.
+
+00:02:51.932 --> 00:02:53.577
+No se conoce la multa.
+
+00:02:54.213 --> 00:02:57.867
+Da el último punto si cita las fuentes y respeta el límite.

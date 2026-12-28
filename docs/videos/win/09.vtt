@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.518 --> 00:00:03.357
+Antes de publicar nada, comprueba los códigos de acceso y la
+
+00:00:03.357 --> 00:00:05.852
+separación de cuentas en local.
+
+00:00:06.486 --> 00:00:11.054
+Si el centro no permite túneles, utiliza el recorrido local de la prueba final.
+
+00:00:11.708 --> 00:00:15.286
+El agente de ngrok establece la conexión desde el portátil.
+
+00:00:15.862 --> 00:00:19.245
+La dirección pública debe llegar a la pasarela protegida.
+
+00:00:19.938 --> 00:00:22.207
+Deja el motor en la dirección local.
+
+00:00:23.759 --> 00:00:26.723
+Crea tu cuenta de ngrok desde el enlace del manual.
+
+00:00:27.357 --> 00:00:31.295
+En el panel de dominios localiza el dominio de desarrollo asignado.
+
+00:00:31.922 --> 00:00:34.635
+Copia el nombre exacto sin añadir rutas.
+
+00:00:35.246 --> 00:00:39.375
+La credencial del agente se encuentra en la sección indicada en el manual.
+
+00:00:39.995 --> 00:00:41.510
+Guárdala en privado.
+
+00:00:42.125 --> 00:00:45.923
+Para entrar en el chat desde el móvil usarás la clave de Gemma de Azul.
+
+00:00:47.503 --> 00:00:51.215
+Desde la página oficial para Windows, abre el enlace de
+
+00:00:51.215 --> 00:00:54.008
+Microsoft Store e instala el agente si tienes permiso.
+
+00:00:54.576 --> 00:00:57.928
+Abre de nuevo PowerShell dentro de la carpeta de la práctica.
+
+00:00:58.599 --> 00:01:02.446
+Comprueba que encuentra el programa y que la versión empieza por tres.
+
+00:01:03.075 --> 00:01:05.709
+Deja la credencial para el paso siguiente.
+
+00:01:07.316 --> 00:01:09.726
+Detén la pasarela con Control y C.
+
+00:01:10.346 --> 00:01:11.859
+Ejecuta vincular.
+
+00:01:12.458 --> 00:01:16.409
+Escribe el dominio, después tu usuario de GitHub sin la arroba.
+
+00:01:17.014 --> 00:01:19.777
+Si aún no tienes cuenta, déjalo en blanco.
+
+00:01:20.414 --> 00:01:24.040
+Cuando el programa lo solicite, pega la credencial del agente.
+
+00:01:24.698 --> 00:01:26.455
+No verás los caracteres.
+
+00:01:27.086 --> 00:01:31.447
+En el siguiente capítulo podrás añadir tu usuario sin cambiar esta clave.
+
+00:01:33.015 --> 00:01:36.733
+La orden que ves inicia la pasarela, comprueba el rechazo
+
+00:01:36.733 --> 00:01:38.257
+sin token y conecta el túnel.
+
+00:01:38.855 --> 00:01:40.896
+Mantén abierta esa terminal.
+
+00:01:41.543 --> 00:01:44.661
+Si falla, comprueba que el agente está instalado,
+
+00:01:44.661 --> 00:01:47.430
+que el dominio pertenece a tu cuenta y que no tienes otra
+
+00:01:47.430 --> 00:01:49.025
+copia usando el puerto.
+
+00:01:50.553 --> 00:01:54.340
+Apaga la conexión wifi del teléfono para probar desde otra red.
+
+00:01:54.836 --> 00:01:57.535
+Sustituye el ejemplo por tu dirección real y comprueba el
+
+00:01:57.535 --> 00:01:59.782
+dominio antes de continuar.
+
+00:02:00.383 --> 00:02:02.619
+Entra con el último token de Azul.
+
+00:02:03.193 --> 00:02:07.745
+Abre Faro, escribe un mensaje y actualiza la conversación en el portátil.
+
+00:02:08.405 --> 00:02:10.713
+Debes encontrar el mismo mensaje.
+
+00:02:12.294 --> 00:02:15.766
+En otra pestaña abre la ruta de modelos sin credenciales.
+
+00:02:16.369 --> 00:02:17.951
+Comprueba el rechazo.
+
+00:02:18.550 --> 00:02:22.810
+Si aparece el aviso inicial del proveedor, verifica primero la dirección.
+
+00:02:23.453 --> 00:02:26.545
+Detén el proceso y comprueba que ya no hay servicio.
+
+00:02:27.164 --> 00:02:30.827
+Vuelve a lanzar la misma orden y abre el enlace que guardaste.
+
+00:02:31.488 --> 00:02:35.411
+Si todo funciona, conserva la dirección para el siguiente paso.

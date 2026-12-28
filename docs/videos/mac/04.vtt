@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.499 --> 00:00:03.458
+Ya puedes hablar con Gemma desde LM Studio.
+
+00:00:04.109 --> 00:00:07.004
+¿Cómo podría hacerle una pregunta otro programa?
+
+00:00:07.612 --> 00:00:09.392
+Para eso existe la API.
+
+00:00:10.026 --> 00:00:13.235
+Es un acuerdo sobre qué dirección usar, cómo enviar los datos
+
+00:00:13.235 --> 00:00:15.254
+y dónde buscar la respuesta.
+
+00:00:15.872 --> 00:00:18.560
+Primero la comprobaremos dentro del portátil.
+
+00:00:20.090 --> 00:00:21.938
+Abre la sección Developer.
+
+00:00:22.539 --> 00:00:26.643
+Si no la encuentras, revisa el nivel de interfaz de LM Studio.
+
+00:00:27.282 --> 00:00:30.407
+Detén el servidor si ya está activo en otro puerto.
+
+00:00:31.038 --> 00:00:32.973
+Escribe 8080.
+
+00:00:33.599 --> 00:00:37.614
+Deja desactivadas las dos opciones de red que aparecen en la imagen.
+
+00:00:38.269 --> 00:00:41.151
+Inicia el servidor y mantén cargado el modelo.
+
+00:00:42.712 --> 00:00:45.616
+La primera parte identifica este mismo equipo.
+
+00:00:46.245 --> 00:00:50.324
+El número después de los dos puntos indica a qué programa queremos llegar.
+
+00:00:50.936 --> 00:00:52.889
+La última parte es la ruta.
+
+00:00:53.524 --> 00:00:56.608
+En este ejemplo pedimos el inventario de modelos.
+
+00:00:57.187 --> 00:01:01.143
+Desde el móvil, esa misma dirección apuntaría al propio teléfono.
+
+00:01:02.700 --> 00:01:04.633
+Pega la orden en la terminal.
+
+00:01:05.290 --> 00:01:07.880
+Recibirás datos con nombres y valores.
+
+00:01:08.499 --> 00:01:12.503
+Localiza el identificador de tu modelo, el contexto máximo
+
+00:01:12.503 --> 00:01:13.649
+y la capacidad de visión.
+
+00:01:14.256 --> 00:01:16.645
+Busca ahora las instancias cargadas.
+
+00:01:17.243 --> 00:01:21.868
+Si la lista está vacía, el archivo está descargado, pero falta cargarlo.
+
+00:01:22.505 --> 00:01:25.789
+En cada instancia puedes consultar el contexto real.
+
+00:01:27.342 --> 00:01:31.081
+En Terminal, mira la columna final con el nombre de la conexión.
+
+00:01:31.665 --> 00:01:34.607
+Comprueba que el puerto ocho mil ochenta escucha en la
+
+00:01:34.607 --> 00:01:37.013
+dirección local de la primera fila del ejemplo.
+
+00:01:37.675 --> 00:01:41.602
+Si escucha en todas las interfaces, detén el servidor y revisa
+
+00:01:41.602 --> 00:01:43.604
+los ajustes de red antes de continuar.
+
+00:01:44.203 --> 00:01:46.989
+No necesitas abrir ningún puerto del rúter.
+
+00:01:48.503 --> 00:01:52.561
+Consultar una lista y enviar una pregunta son operaciones distintas.
+
+00:01:53.187 --> 00:01:55.165
+La primera solicita datos.
+
+00:01:55.765 --> 00:01:59.652
+La segunda incluye el modelo y los mensajes que tiene que procesar.
+
+00:02:00.289 --> 00:02:03.300
+Si no obtienes respuesta, comprueba que el puerto coincida
+
+00:02:03.300 --> 00:02:05.610
+y que el servidor esté encendido.
+
+00:02:06.194 --> 00:02:10.577
+Si pide credenciales, conserva la protección y sigue la sección de ayuda.

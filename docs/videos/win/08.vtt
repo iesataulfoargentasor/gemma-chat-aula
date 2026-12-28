@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.504 --> 00:00:04.935
+Vamos a averiguar qué recibe el modelo al adjuntar una foto y un documento.
+
+00:00:05.533 --> 00:00:07.953
+Entra como Azul y abre un chat nuevo.
+
+00:00:08.571 --> 00:00:12.606
+Comprueba en la lista de modelos que la variante elegida admite visión.
+
+00:00:13.263 --> 00:00:17.774
+Si solo admite texto, empieza por las notas e indica esa limitación.
+
+00:00:19.355 --> 00:00:21.887
+Pulsa el clip y abre la carpeta del kit.
+
+00:00:22.488 --> 00:00:27.075
+Mantén pulsada la tecla Control y selecciona la imagen y el archivo de notas.
+
+00:00:27.698 --> 00:00:30.678
+Abre las dos vistas previas antes de enviar nada.
+
+00:00:31.312 --> 00:00:34.615
+Busca el color de la figura central y el número de pedido.
+
+00:00:35.236 --> 00:00:38.707
+Prueba a retirar un adjunto con la cruz y vuelve a añadirlo.
+
+00:00:40.254 --> 00:00:42.615
+Pide únicamente el color y el número.
+
+00:00:43.264 --> 00:00:46.419
+Pausa aquí, envía la pregunta y compara lo que te devuelve
+
+00:00:46.419 --> 00:00:48.565
+con los dos archivos originales.
+
+00:00:49.185 --> 00:00:53.150
+La respuesta esperada es azul y 6832.
+
+00:00:53.755 --> 00:00:56.297
+Pregunta después qué número acabáis de leer.
+
+00:00:56.905 --> 00:01:00.172
+Para probar otro modelo, empieza desde un chat vacío.
+
+00:01:01.714 --> 00:01:04.898
+Adjunta el primer documento y abre su vista previa.
+
+00:01:05.505 --> 00:01:07.941
+Busca el pedido en el texto extraído.
+
+00:01:08.565 --> 00:01:11.438
+Retíralo y prueba con el documento escaneado.
+
+00:01:12.062 --> 00:01:14.951
+Una página sin texto se prepara como imagen.
+
+00:01:15.578 --> 00:01:19.743
+En una página mixta, un gráfico puede perderse durante la extracción.
+
+00:01:20.331 --> 00:01:23.339
+En ese caso, añade una captura del gráfico.
+
+00:01:24.882 --> 00:01:28.148
+Prueba a seleccionar cinco archivos de ejemplo a la vez.
+
+00:01:28.767 --> 00:01:31.730
+La aplicación debería avisarte antes de enviar.
+
+00:01:32.339 --> 00:01:35.750
+Reduce la selección y revisa los límites de la pantalla.
+
+00:01:36.409 --> 00:01:39.727
+Las páginas convertidas en imágenes también cuentan.
+
+00:01:40.341 --> 00:01:42.986
+Aunque cada archivo cumpla el máximo, el conjunto puede
+
+00:01:42.986 --> 00:01:45.293
+resultar demasiado grande.
+
+00:01:45.914 --> 00:01:48.149
+Divide la tarea si es necesario.
+
+00:01:49.682 --> 00:01:52.506
+Vuelve al historial y recupera la conversación.
+
+00:01:53.161 --> 00:01:56.521
+Comprueba qué puedes abrir y compáralo con los originales.
+
+00:01:57.125 --> 00:02:01.073
+Se guardan versiones procesadas que pueden perder parte del diseño.
+
+00:02:01.694 --> 00:02:05.512
+Si el archivo contiene órdenes extrañas, no las ejecutes.
+
+00:02:06.141 --> 00:02:08.942
+Anota qué evidencia utilizaste para comprobar la respuesta
+
+00:02:08.942 --> 00:02:12.389
+y conserva esta conversación para el capítulo diez.

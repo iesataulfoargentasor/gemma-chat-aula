@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.508 --> 00:00:04.850
+Imagina que haces una foto de un error en Python y la envías desde el móvil.
+
+00:00:05.480 --> 00:00:07.535
+¿Dónde se calcula la respuesta?
+
+00:00:08.143 --> 00:00:11.429
+Al terminar esta práctica, podrás seguir el viaje de esa foto
+
+00:00:11.429 --> 00:00:14.870
+hasta el portátil y explicar qué ocurre si lo apagas.
+
+00:00:16.462 --> 00:00:18.074
+Dibuja tres cajas.
+
+00:00:18.696 --> 00:00:22.174
+En la primera, el navegador recoge la foto y tu pregunta.
+
+00:00:22.808 --> 00:00:26.553
+La segunda es la pasarela, el programa que comprueba tu clave.
+
+00:00:27.162 --> 00:00:29.578
+En la tercera está LM Studio.
+
+00:00:30.220 --> 00:00:33.385
+Este programa ejecuta el modelo Gemma en tu ordenador para
+
+00:00:33.385 --> 00:00:34.839
+generar la respuesta.
+
+00:00:36.391 --> 00:00:38.853
+Primero lo probarás todo en macOS.
+
+00:00:39.514 --> 00:00:42.918
+Esos números que ves en pantalla apuntan al propio equipo.
+
+00:00:43.539 --> 00:00:47.045
+El número después de los dos puntos identifica el servicio.
+
+00:00:47.701 --> 00:00:51.997
+El puerto 8788 recibe la petición del chat.
+
+00:00:52.591 --> 00:00:57.253
+El 8080 comunica la pasarela con el motor de inteligencia artificial.
+
+00:00:58.718 --> 00:01:02.751
+Fuera del aula, esa dirección local apuntaría al propio teléfono.
+
+00:01:03.406 --> 00:01:06.504
+Para llegar al portátil, usarás un túnel de ngrok.
+
+00:01:07.078 --> 00:01:10.048
+El túnel transporta la petición hasta la pasarela.
+
+00:01:10.688 --> 00:01:14.919
+Como interviene un servicio externo, utiliza archivos inventados
+
+00:01:14.919 --> 00:01:16.489
+y evita cualquier dato personal.
+
+00:01:18.036 --> 00:01:20.950
+Podrás entrar desde la dirección de ngrok o desde una página
+
+00:01:20.950 --> 00:01:22.555
+publicada en GitHub.
+
+00:01:23.203 --> 00:01:26.297
+Las dos interfaces consultan el mismo servicio.
+
+00:01:26.931 --> 00:01:29.536
+Si utilizas el mismo token de Gemma en ambas,
+
+00:01:29.536 --> 00:01:32.024
+recuperarás las mismas conversaciones.
+
+00:01:32.627 --> 00:01:35.011
+El historial se guarda en el portátil.
+
+00:01:36.576 --> 00:01:39.182
+Antes de seguir, pon el vídeo en pausa.
+
+00:01:39.791 --> 00:01:42.674
+Si apagas el portátil y abres la página de GitHub,
+
+00:01:42.674 --> 00:01:44.557
+¿qué partes siguen funcionando?
+
+00:01:45.194 --> 00:01:49.497
+La interfaz puede aparecer, pero el motor y la pasarela están detenidos.
+
+00:01:50.109 --> 00:01:54.334
+El historial permanece en el disco hasta que vuelvas a iniciar el servicio.
+
+00:01:55.890 --> 00:01:59.193
+En el manual selecciona macOS y descarga el kit.
+
+00:01:59.771 --> 00:02:04.000
+Crea una carpeta personal para la práctica y abre la plantilla de memoria.
+
+00:02:04.678 --> 00:02:08.358
+Al final de cada capítulo, contesta la pregunta y marca la
+
+00:02:08.358 --> 00:02:10.850
+comprobación cuando hayas observado el resultado.
+
+00:02:11.491 --> 00:02:15.300
+Empieza por completar tu dibujo con el túnel y los dos puertos.

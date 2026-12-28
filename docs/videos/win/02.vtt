@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.503 --> 00:00:03.397
+Pulsa la tecla de Windows y busca PowerShell.
+
+00:00:04.000 --> 00:00:05.995
+Ábrelo con tu cuenta habitual.
+
+00:00:06.620 --> 00:00:09.507
+Copia las dos órdenes del manual, una cada vez.
+
+00:00:10.146 --> 00:00:13.135
+Confirma la versión de Windows y el procesador.
+
+00:00:13.737 --> 00:00:17.375
+En los portátiles con procesador Intel de sesenta y cuatro bits,
+
+00:00:17.375 --> 00:00:20.329
+elige las descargas para equis sesenta y cuatro.
+
+00:00:21.887 --> 00:00:25.977
+Abre el Administrador de tareas con Control, Mayúsculas y Escape.
+
+00:00:26.596 --> 00:00:30.996
+En Rendimiento, anota la memoria disponible y busca qué gráfica tienes.
+
+00:00:31.603 --> 00:00:34.257
+Si hay dos, mira en cuál figura NVIDIA.
+
+00:00:34.902 --> 00:00:38.656
+Abre Este equipo en el Explorador para conocer el espacio libre.
+
+00:00:39.313 --> 00:00:42.377
+El disco y la memoria son recursos distintos.
+
+00:00:43.880 --> 00:00:47.913
+Si tu equipo lleva una NVIDIA, ejecuta la orden de la pantalla.
+
+00:00:48.525 --> 00:00:51.842
+Junto al nombre de la tarjeta verás cuánta memoria de vídeo
+
+00:00:51.842 --> 00:00:53.164
+está ocupada y el total.
+
+00:00:53.805 --> 00:00:57.827
+Si falla, consulta al profesor antes de modificar el controlador.
+
+00:00:58.441 --> 00:01:01.865
+Si no tienes esa gráfica, continúa con el procesador.
+
+00:01:03.350 --> 00:01:06.875
+Sigue el enlace del manual a la página de LM Studio.
+
+00:01:07.526 --> 00:01:11.324
+Elige Windows y el instalador que corresponda a tu procesador.
+
+00:01:11.935 --> 00:01:15.375
+Si tienes permiso, ejecútalo y sigue el asistente.
+
+00:01:16.005 --> 00:01:18.234
+Abre la aplicación desde Inicio.
+
+00:01:18.890 --> 00:01:22.122
+Deja la descarga del modelo para el capítulo siguiente.
+
+00:01:23.681 --> 00:01:26.355
+Python ejecutará el programa de la práctica.
+
+00:01:27.017 --> 00:01:29.426
+La primera orden te indica la versión.
+
+00:01:30.078 --> 00:01:33.094
+Necesitas la tres punto diez o una posterior.
+
+00:01:33.726 --> 00:01:36.595
+La segunda abre una pequeña ventana de prueba.
+
+00:01:37.239 --> 00:01:42.001
+Si aparece, ya dispones de la biblioteca gráfica para administrar los usuarios.
+
+00:01:42.617 --> 00:01:45.020
+Cierra la ventana antes de continuar.
+
+00:01:46.554 --> 00:01:50.505
+Si falta Python, utiliza el enlace oficial del manual y sigue
+
+00:01:50.505 --> 00:01:52.015
+el asistente para Windows.
+
+00:01:52.602 --> 00:01:55.853
+Incluye la biblioteca gráfica si te permite elegir.
+
+00:01:56.439 --> 00:01:58.224
+Vuelve a abrir PowerShell.
+
+00:01:58.825 --> 00:02:02.463
+Si solo funciona la orden Python, comprueba su versión y usa
+
+00:02:02.463 --> 00:02:05.860
+esa orden en lugar del lanzador que aparece en el manual.
+
+00:02:07.384 --> 00:02:11.196
+El programa que atenderá las peticiones del chat necesita Node.
+
+00:02:11.875 --> 00:02:15.255
+En la web oficial selecciona una versión de soporte prolongado,
+
+00:02:15.255 --> 00:02:16.911
+veintidós o superior.
+
+00:02:17.511 --> 00:02:20.322
+Descarga el instalador para Windows y sigue el asistente con
+
+00:02:20.322 --> 00:02:22.191
+permiso del centro.
+
+00:02:22.807 --> 00:02:25.117
+Cierra y abre de nuevo PowerShell.
+
+00:02:26.613 --> 00:02:29.885
+Pide a PowerShell que localice el ejecutable de Node.
+
+00:02:30.503 --> 00:02:32.411
+Comprueba después su versión.
+
+00:02:33.051 --> 00:02:35.769
+Si aparece una versión anterior a la que instalaste,
+
+00:02:35.769 --> 00:02:37.903
+revisa la ruta con tu profesor.
+
+00:02:38.467 --> 00:02:43.065
+Una consola que ya estaba abierta puede seguir usando los ajustes anteriores.
+
+00:02:44.653 --> 00:02:47.802
+Descarga el kit, pulsa con el botón derecho sobre el archivo
+
+00:02:47.802 --> 00:02:50.343
+comprimido y elige Extraer todo.
+
+00:02:50.982 --> 00:02:54.146
+Mueve la carpeta de la práctica a tu espacio personal.
+
+00:02:54.806 --> 00:02:57.389
+Entra hasta ver los archivos de la pantalla.
+
+00:02:58.080 --> 00:03:02.402
+En la barra de direcciones del Explorador escribe PowerShell y pulsa Intro.
+
+00:03:03.947 --> 00:03:06.635
+Comprueba la carpeta actual y su contenido.
+
+00:03:07.261 --> 00:03:10.854
+Si ves el archivo de ensayo, ejecuta la última orden.
+
+00:03:11.474 --> 00:03:16.057
+Se simulan dos usuarios y las respuestas del modelo sin publicar el servicio.
+
+00:03:16.666 --> 00:03:19.549
+Busca la confirmación de los cuatro controles.
+
+00:03:20.166 --> 00:03:23.691
+Si falla, guarda el error sin incluir datos privados.

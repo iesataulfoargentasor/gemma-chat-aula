@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.516 --> 00:00:03.914
+Antes de configurar nada, piensa en la consecuencia.
+
+00:00:04.548 --> 00:00:07.388
+Cada vez que abras tu sesión de macOS, el servicio podrá
+
+00:00:07.388 --> 00:00:09.669
+quedar accesible desde internet.
+
+00:00:10.322 --> 00:00:14.458
+En un portátil compartido, describe el procedimiento sin activarlo.
+
+00:00:15.059 --> 00:00:18.202
+Si el motor exige una clave interna, utiliza el inicio manual
+
+00:00:18.202 --> 00:00:20.893
+y mantén la clave fuera del lanzador.
+
+00:00:22.472 --> 00:00:24.764
+Detén el túnel con Control y C.
+
+00:00:25.397 --> 00:00:29.382
+Desde Terminal, comprueba que puedes localizar los tres programas.
+
+00:00:30.017 --> 00:00:33.678
+El último permite controlar LM Studio desde la terminal.
+
+00:00:34.298 --> 00:00:37.062
+Ejecuta la segunda orden para ver la ayuda.
+
+00:00:37.704 --> 00:00:41.684
+Si falla, revisa la configuración de LM Studio y abre otra
+
+00:00:41.684 --> 00:00:43.715
+ventana antes de repetir la prueba.
+
+00:00:45.256 --> 00:00:49.658
+En la primera terminal ejecuta el comando de inicio de sesión, sin tilde.
+
+00:00:50.294 --> 00:00:54.826
+El programa reutiliza el servidor local si está activo o intenta iniciarlo.
+
+00:00:55.478 --> 00:00:58.084
+Después arranca la pasarela y el túnel.
+
+00:00:58.718 --> 00:01:01.219
+En la segunda terminal ejecuta la prueba.
+
+00:01:01.848 --> 00:01:05.502
+Si fallan los saludos, comprueba qué modelos están cargados
+
+00:01:05.502 --> 00:01:07.083
+o disponibles bajo demanda.
+
+00:01:07.757 --> 00:01:09.945
+Detén el ensayo antes de seguir.
+
+00:01:11.447 --> 00:01:14.288
+Ejecuta el generador desde la carpeta del kit.
+
+00:01:14.881 --> 00:01:18.116
+Abre el Finder y busca el archivo que ves en pantalla.
+
+00:01:18.759 --> 00:01:22.883
+Haz doble clic y comprueba desde otra terminal que el servicio responde.
+
+00:01:23.517 --> 00:01:24.915
+Detén el ensayo.
+
+00:01:25.582 --> 00:01:28.598
+El inicio automático todavía no está activado.
+
+00:01:30.175 --> 00:01:33.127
+Abre los ajustes del sistema y entra en General.
+
+00:01:33.763 --> 00:01:35.650
+Busca los ítems de inicio.
+
+00:01:36.285 --> 00:01:40.825
+En la lista de programas que se abren al iniciar sesión, pulsa el botón más.
+
+00:01:41.493 --> 00:01:44.498
+Selecciona el archivo del kit que acabas de probar.
+
+00:01:45.101 --> 00:01:47.122
+Comprueba que figura en la lista.
+
+00:01:48.663 --> 00:01:51.986
+Guarda tu trabajo, reinicia y entra en tu sesión.
+
+00:01:52.613 --> 00:01:54.604
+Espera a que se conecte la red.
+
+00:01:55.151 --> 00:01:59.219
+Comprueba primero el servidor local y después los códigos de la pasarela.
+
+00:01:59.943 --> 00:02:02.917
+Prueba la dirección fija desde el móvil con datos.
+
+00:02:03.528 --> 00:02:07.494
+Verifica los modelos configurados y revisa el contexto cargado.
+
+00:02:08.145 --> 00:02:11.489
+La carga automática puede aplicar un ajuste diferente.
+
+00:02:13.043 --> 00:02:16.208
+Para deshacer el cambio, vuelve a los ítems de inicio.
+
+00:02:16.835 --> 00:02:20.297
+Selecciona el lanzador del kit y pulsa el botón menos.
+
+00:02:20.941 --> 00:02:23.193
+Esto afecta a futuras sesiones.
+
+00:02:23.834 --> 00:02:26.048
+Detén también el proceso actual.
+
+00:02:26.652 --> 00:02:30.119
+Si nadie utiliza el modelo, apaga el servidor de LM Studio
+
+00:02:30.119 --> 00:02:32.674
+y comprueba que ha cesado el acceso.

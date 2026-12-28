@@ -5,8 +5,25 @@ const store='aula-ia.gemma.v1';
 let progress={};
 try{progress=JSON.parse(localStorage.getItem(store)||'{}')||{}}catch{}
 function persist(){try{localStorage.setItem(store,JSON.stringify(progress))}catch{}}
+const readings={};
 function selectOS(os){
+ const previous=root.dataset.platform;
+ if(previous&&previous!==os){
+  all('.lesson video').forEach(v=>{if(!v.paused)v.pause()});
+  readings[previous]=all('.calc input').map(el=>el.value);
+  all('.calc input').forEach((el,i)=>{el.value=readings[os]?.[i]??el.defaultValue});
+  root.dataset.platform=os;
+  all('.calc input').forEach(el=>el.dispatchEvent(new Event('input')));
+
+ }
  root.dataset.platform=os;
+ $('#roundA').textContent=os==='mac'?'A · 4096':'CPU';
+ $('#roundB').textContent=os==='mac'?'B · 8192':'CUDA';
+ if(previous&&previous!==os){
+  $('#buscar').dispatchEvent(new Event('input'));
+  const anchor=document.getElementById(location.hash.slice(1));
+  if(anchor?.classList.contains('lessonSet'))anchor.scrollIntoView({block:'start'});
+ }
  all('[data-system]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.system===os));
 }
 const supported=['win','mac','ubuntu'];
@@ -14,9 +31,8 @@ const chosen=new URLSearchParams(location.search).get('sistema');
 if(supported.includes(chosen)){progress.os=chosen;persist()}
 selectOS(supported.includes(progress.os)?progress.os:'ubuntu');
 all('[data-system]').forEach(b=>b.onclick=()=>{progress.os=b.dataset.system;selectOS(progress.os);persist();
- if(new URLSearchParams(location.search).has('sistema')){
   const url=new URL(location.href);url.searchParams.set('sistema',progress.os);history.replaceState(null,'',url)
- }});
+ });
 function drawer(on){
  document.body.classList.toggle('drawer',on);
  $('#menu').setAttribute('aria-expanded',on);
@@ -30,7 +46,7 @@ const chapters=all('aside nav a');
 function switchPage(){
  const id=location.hash.slice(1);
  all('.lesson video').forEach(v=>{if(!v.paused)v.pause()});
- const lesson=all('.lesson').find(el=>el.id===id);
+ const lesson=all('.lessonSet').find(el=>el.id===id);
  const article=lesson?.closest('article')||all('article').find(x=>x.id===id)||$('#intro');
  all('article').forEach(x=>x.classList.toggle('live',x===article));
  all('nav a').forEach(a=>{
@@ -131,7 +147,7 @@ pair.forEach(inp=>inp.oninput=()=>{
  if(pair.every(x=>!x.value.trim()))result='Faltan las dos mediciones.';
  else if([cpu,gpu,ratio].every(x=>Number.isFinite(x)&&x>0)){
   result=cpu===gpu?'Las dos medianas coinciden.':
-   'CUDA / CPU ≈ '+format(ratio)+' × · Con CUDA se generan aproximadamente un '+format(Math.abs(ratio-1)*100)+' % '+(ratio>1?'más':'menos')+' de tokens por segundo.';
+   (root.dataset.platform==='mac'?'B / A ≈ ':'CUDA / CPU ≈ ')+format(ratio)+' × · En la segunda ronda se generan aproximadamente un '+format(Math.abs(ratio-1)*100)+' % '+(ratio>1?'más':'menos')+' de tokens por segundo.';
  }
  $('#comparar output').textContent=result;
 });
@@ -139,15 +155,16 @@ function normalized(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-
 $('#buscar').oninput=e=>{
  const q=normalized(e.target.value.trim());
  let n=0;
- all('#glosario details').forEach(d=>{d.hidden=!normalized(d.textContent).includes(q);if(!d.hidden)n++});
+ all('#glosario details').forEach(d=>{d.hidden=!normalized(d.textContent).includes(q);if(!d.hidden&&d.dataset.exclude!==root.dataset.platform&&(!d.dataset.os||d.dataset.os===root.dataset.platform))n++});
  $('#coin').textContent=n+' resultados'
 };
 let previous=[];
+$('#buscar').dispatchEvent(new Event('input'));
 window.addEventListener('beforeprint',()=>{previous=all('details').map(x=>[x,x.open,x.hidden]);previous.forEach(([x])=>{x.open=true;x.hidden=false})});
 window.addEventListener('afterprint',()=>previous.forEach(([x,o,h])=>{x.open=o;x.hidden=h}));
 $('#print').onclick=()=>window.print();
 update();journey(2);root.classList.add('js');switchPage();
-// Videoclases de Ubuntu. Un solo reproductor activo, con pausa opcional entre pasos.
+// Videoclases del sistema seleccionado. Un solo reproductor activo, con pausa opcional entre pasos.
 all('.lesson').forEach(section=>{
  const player=section.querySelector('video');
  const buttons=Array.from(section.querySelectorAll('button[data-time]'));

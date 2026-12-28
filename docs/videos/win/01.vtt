@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.508 --> 00:00:04.850
+Imagina que haces una foto de un error en Python y la envías desde el móvil.
+
+00:00:05.480 --> 00:00:07.535
+¿Dónde se calcula la respuesta?
+
+00:00:08.143 --> 00:00:11.429
+Al terminar esta práctica, podrás seguir el viaje de esa foto
+
+00:00:11.429 --> 00:00:14.870
+hasta el portátil y explicar qué ocurre si lo apagas.
+
+00:00:16.462 --> 00:00:18.074
+Dibuja tres cajas.
+
+00:00:18.696 --> 00:00:22.174
+En la primera, el navegador recoge la foto y tu pregunta.
+
+00:00:22.808 --> 00:00:26.553
+La segunda es la pasarela, el programa que comprueba tu clave.
+
+00:00:27.162 --> 00:00:29.578
+En la tercera está LM Studio.
+
+00:00:30.220 --> 00:00:33.385
+Este programa ejecuta el modelo Gemma en tu ordenador para
+
+00:00:33.385 --> 00:00:34.839
+generar la respuesta.
+
+00:00:36.389 --> 00:00:39.015
+Primero lo probarás todo en Windows 11.
+
+00:00:39.639 --> 00:00:43.043
+Esos números que ves en pantalla apuntan al propio equipo.
+
+00:00:43.664 --> 00:00:47.170
+El número después de los dos puntos identifica el servicio.
+
+00:00:47.825 --> 00:00:52.125
+El puerto 8788 recibe la petición del chat.
+
+00:00:52.716 --> 00:00:57.378
+El 8080 comunica la pasarela con el motor de inteligencia artificial.
+
+00:00:58.862 --> 00:01:02.895
+Fuera del aula, esa dirección local apuntaría al propio teléfono.
+
+00:01:03.550 --> 00:01:06.648
+Para llegar al portátil, usarás un túnel de ngrok.
+
+00:01:07.222 --> 00:01:10.192
+El túnel transporta la petición hasta la pasarela.
+
+00:01:10.832 --> 00:01:15.063
+Como interviene un servicio externo, utiliza archivos inventados
+
+00:01:15.063 --> 00:01:16.633
+y evita cualquier dato personal.
+
+00:01:18.180 --> 00:01:21.094
+Podrás entrar desde la dirección de ngrok o desde una página
+
+00:01:21.094 --> 00:01:22.699
+publicada en GitHub.
+
+00:01:23.347 --> 00:01:26.441
+Las dos interfaces consultan el mismo servicio.
+
+00:01:27.075 --> 00:01:29.680
+Si utilizas el mismo token de Gemma en ambas,
+
+00:01:29.680 --> 00:01:32.168
+recuperarás las mismas conversaciones.
+
+00:01:32.771 --> 00:01:35.155
+El historial se guarda en el portátil.
+
+00:01:36.720 --> 00:01:39.326
+Antes de seguir, pon el vídeo en pausa.
+
+00:01:39.935 --> 00:01:42.818
+Si apagas el portátil y abres la página de GitHub,
+
+00:01:42.818 --> 00:01:44.701
+¿qué partes siguen funcionando?
+
+00:01:45.338 --> 00:01:49.641
+La interfaz puede aparecer, pero el motor y la pasarela están detenidos.
+
+00:01:50.253 --> 00:01:54.478
+El historial permanece en el disco hasta que vuelvas a iniciar el servicio.
+
+00:01:56.034 --> 00:01:59.547
+En el manual selecciona Windows 11 y descarga el kit.
+
+00:02:00.098 --> 00:02:04.332
+Crea una carpeta personal para la práctica y abre la plantilla de memoria.
+
+00:02:05.009 --> 00:02:08.690
+Al final de cada capítulo, contesta la pregunta y marca la
+
+00:02:08.690 --> 00:02:11.181
+comprobación cuando hayas observado el resultado.
+
+00:02:11.823 --> 00:02:15.634
+Empieza por completar tu dibujo con el túnel y los dos puertos.

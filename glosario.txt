@@ -1,7 +1,9 @@
 API|Conjunto de operaciones que ofrece un programa a otro. Gemma Chat pide respuestas a LM Studio a través de su API.
 AppImage y .deb|La primera se abre como programa portátil con permiso de ejecución. El segundo se instala mediante el gestor de paquetes.
 Authtoken|Credencial privada del agente de ngrok. Identifica al propietario del túnel ante ngrok.
-Bash|Intérprete que ejecuta las órdenes de la terminal de Ubuntu.
+Bash|Intérprete de órdenes habitual en Ubuntu.
+PowerShell|Consola e intérprete de órdenes usado en el itinerario de Windows 11.
+Zsh|Intérprete habitual de Terminal en macOS.
 Bearer|Forma de presentar una credencial en la cabecera Authorization. Quien conozca ese token puede utilizarlo, por eso debe protegerse.
 CLI y terminal|La terminal es la ventana donde escribes órdenes. Una CLI es la interfaz de un programa que acepta esas órdenes.
 Cliente|Programa que realiza una petición. El navegador del móvil es un cliente.
