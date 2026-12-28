@@ -1,115 +1,115 @@
 WEBVTT
 
-00:00:00.420 --> 00:00:02.598
+00:00:00.420 --> 00:00:02.791
 Ya tenemos un modelo funcionando.
 
-00:00:02.598 --> 00:00:06.048
+00:00:02.941 --> 00:00:05.861
 Ahora vamos a añadir el chat que verán los usuarios y una
 
-00:00:06.048 --> 00:00:09.233
+00:00:05.861 --> 00:00:09.061
 comprobación de identidad antes de cada consulta.
 
-00:00:09.503 --> 00:00:13.758
-Deja encendido el servidor de LM Studio en el puerto 8080.
+00:00:09.331 --> 00:00:14.024
+Deja en marcha el servidor de LM Studio en el puerto 8080.
 
-00:00:13.758 --> 00:00:16.294
+00:00:14.174 --> 00:00:16.661
 Abre una terminal en la carpeta del kit.
 
-00:00:16.294 --> 00:00:18.209
+00:00:16.811 --> 00:00:18.578
 La llamaremos terminal A.
 
-00:00:19.199 --> 00:00:23.009
+00:00:19.568 --> 00:00:23.645
 Ejecuta la orden de configuración y lee tus identificadores.
 
-00:00:23.009 --> 00:00:27.734
+00:00:23.795 --> 00:00:28.384
 Si solo tienes el modelo pequeño y aparece en primer lugar, escribe uno.
 
-00:00:28.004 --> 00:00:31.819
+00:00:28.654 --> 00:00:32.592
 Si dispones de dos, puedes elegir ambos separados por una coma.
 
-00:00:31.819 --> 00:00:34.334
+00:00:32.742 --> 00:00:35.287
 El primero que escribas será el principal.
 
-00:00:34.334 --> 00:00:36.582
+00:00:35.437 --> 00:00:37.610
 La numeración depende de tu equipo.
 
-00:00:37.572 --> 00:00:41.452
+00:00:38.600 --> 00:00:42.329
 En la primera configuración aparece tu clave personal de Gemma.
 
-00:00:41.452 --> 00:00:45.526
+00:00:42.479 --> 00:00:45.942
 Guárdala ahora en un gestor de contraseñas y cierra la ventana
 
-00:00:45.526 --> 00:00:47.003
+00:00:45.942 --> 00:00:47.427
 para que no quede visible.
 
-00:00:47.273 --> 00:00:50.192
+00:00:47.697 --> 00:00:50.439
 El kit guarda una huella para comprobar la clave.
 
-00:00:50.192 --> 00:00:52.619
+00:00:50.589 --> 00:00:53.285
 Esa huella no sirve para iniciar sesión.
 
-00:00:52.619 --> 00:00:56.065
+00:00:53.435 --> 00:00:56.712
 Mantén privada toda la carpeta que aparece en pantalla.
 
-00:00:57.055 --> 00:01:00.259
+00:00:57.702 --> 00:01:00.931
 Abre de nuevo la terminal en el kit y ejecuta servir.
 
-00:01:00.259 --> 00:01:04.801
+00:01:01.081 --> 00:01:05.449
 Si utilizas Node en tu carpeta personal, recuerda preparar su ruta.
 
-00:01:05.071 --> 00:01:09.451
+00:01:05.719 --> 00:01:10.063
 Cuando veas el código 401 sin token, deja la ventana abierta.
 
-00:01:09.451 --> 00:01:14.417
+00:01:10.213 --> 00:01:14.709
 La pasarela acaba de verificar que rechaza una petición sin credenciales.
 
-00:01:15.407 --> 00:01:18.647
+00:01:15.699 --> 00:01:19.219
 Abre esta dirección en el navegador del mismo ordenador.
 
-00:01:18.647 --> 00:01:21.836
+00:01:19.369 --> 00:01:22.680
 Introduce el token de Gemma y pulsa Entrar al chat.
 
-00:01:21.836 --> 00:01:23.494
+00:01:22.830 --> 00:01:24.295
 Elige el primer modelo.
 
-00:01:23.764 --> 00:01:27.112
+00:01:24.565 --> 00:01:27.888
 Pide un ejemplo de clave primaria y espera la respuesta.
 
-00:01:27.112 --> 00:01:31.638
+00:01:28.038 --> 00:01:32.510
 Si has configurado otro modelo, selecciónalo y repite en un chat nuevo.
 
-00:01:32.628 --> 00:01:36.179
+00:01:33.500 --> 00:01:36.985
 Desde Archivos, abre otra terminal en la misma carpeta.
 
-00:01:36.179 --> 00:01:39.444
+00:01:37.135 --> 00:01:40.632
 Ejecuta probar y pega tu token cuando se solicite.
 
-00:01:39.444 --> 00:01:41.995
+00:01:40.782 --> 00:01:43.199
 Es normal que al pegarlo no se vea nada.
 
-00:01:42.265 --> 00:01:45.146
+00:01:43.469 --> 00:01:46.455
 Las dos primeras pruebas deben ser rechazadas.
 
-00:01:45.146 --> 00:01:49.532
+00:01:46.605 --> 00:01:50.892
 Las siguientes deben aceptar el token y devolver un saludo por cada modelo.
 
-00:01:49.532 --> 00:01:52.209
+00:01:51.042 --> 00:01:53.947
 Anota los códigos, sin copiar claves.
 
-00:01:53.199 --> 00:01:55.386
+00:01:54.937 --> 00:01:57.690
 Localiza estas piezas con tu editor.
 
-00:01:55.386 --> 00:01:58.531
+00:01:57.840 --> 00:02:00.885
 Sigue la petición desde el navegador hasta el historial.
 
-00:01:58.531 --> 00:02:01.499
+00:02:01.035 --> 00:02:04.032
 ¿Dónde buscarías un problema de identificación?
 
-00:02:01.769 --> 00:02:05.061
+00:02:04.302 --> 00:02:07.486
 Prueba el pequeño cambio de saludo que propone el manual.
 
-00:02:05.061 --> 00:02:08.801
+00:02:07.636 --> 00:02:10.800
 Para verlo, detén la pasarela, repite la configuración con
 
-00:02:08.801 --> 00:02:11.222
+00:02:10.800 --> 00:02:13.431
 los mismos modelos y vuelve a servir.

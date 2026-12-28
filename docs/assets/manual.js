@@ -30,10 +30,12 @@ const chapters=all('aside nav a');
 function switchPage(){
  const id=location.hash.slice(1);
  all('.lesson video').forEach(v=>{if(!v.paused)v.pause()});
- const article=all('article').find(x=>x.id===id)||$('#intro');
+ const lesson=all('.lesson').find(el=>el.id===id);
+ const article=lesson?.closest('article')||all('article').find(x=>x.id===id)||$('#intro');
  all('article').forEach(x=>x.classList.toggle('live',x===article));
  all('nav a').forEach(a=>{
-  if(a.hash==='#'+article.id)a.setAttribute('aria-current','page');
+  const current=lesson&&a.closest('header')?'#videos':'#'+article.id;
+  if(a.hash===current)a.setAttribute('aria-current','page');
   else a.removeAttribute('aria-current')
  });
  drawer(false);
@@ -44,8 +46,9 @@ function switchPage(){
   if(item.offsetTop<menu.scrollTop||item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight)
    menu.scrollTop=Math.max(0,item.offsetTop-200);
  }
- if(location.hash)$('#contenido').focus({preventScroll:true});
- window.scrollTo(0,0)
+ if(location.hash)(lesson||$('#contenido')).focus({preventScroll:true});
+ if(lesson)lesson.scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
 }
 function update(){
  let count=0;

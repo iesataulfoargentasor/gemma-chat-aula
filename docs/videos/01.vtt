@@ -1,109 +1,109 @@
 WEBVTT
 
-00:00:00.420 --> 00:00:04.671
+00:00:00.420 --> 00:00:04.753
 Imagina que haces una foto de un error en Python y la envías desde el móvil.
 
-00:00:04.671 --> 00:00:06.779
+00:00:04.903 --> 00:00:06.960
 ¿Dónde se calcula la respuesta?
 
-00:00:07.049 --> 00:00:10.689
+00:00:07.230 --> 00:00:11.463
 Al terminar esta práctica, podrás seguir el viaje de esa foto
 
-00:00:10.689 --> 00:00:13.729
+00:00:11.463 --> 00:00:14.152
 hasta el portátil y explicar qué ocurre si lo apagas.
 
-00:00:14.719 --> 00:00:16.151
+00:00:15.142 --> 00:00:16.665
 Dibuja tres cajas.
 
-00:00:16.151 --> 00:00:19.514
+00:00:16.815 --> 00:00:20.684
 En la primera, el navegador recoge la foto y tu pregunta.
 
-00:00:19.514 --> 00:00:23.489
+00:00:20.834 --> 00:00:24.667
 La segunda es la pasarela, el programa que comprueba tu clave.
 
-00:00:23.759 --> 00:00:26.059
+00:00:24.937 --> 00:00:27.563
 En la tercera está LM Studio.
 
-00:00:26.059 --> 00:00:29.499
+00:00:27.713 --> 00:00:30.704
 Este programa ejecuta el modelo Gemma en tu ordenador para
 
-00:00:29.499 --> 00:00:31.035
+00:00:30.704 --> 00:00:32.313
 generar la respuesta.
 
-00:00:32.025 --> 00:00:34.250
+00:00:33.303 --> 00:00:35.488
 Primero lo probarás todo en Ubuntu.
 
-00:00:34.250 --> 00:00:37.771
+00:00:35.638 --> 00:00:39.030
 Esos números que ves en pantalla apuntan al propio equipo.
 
-00:00:37.771 --> 00:00:41.499
+00:00:39.180 --> 00:00:42.712
 El número después de los dos puntos identifica el servicio.
 
-00:00:41.769 --> 00:00:45.549
+00:00:42.982 --> 00:00:47.814
 El puerto 8788 recibe la petición del chat.
 
-00:00:45.549 --> 00:00:51.713
+00:00:47.964 --> 00:00:52.785
 El 8080 comunica la pasarela con el motor de inteligencia artificial.
 
-00:00:52.703 --> 00:00:56.729
+00:00:53.775 --> 00:00:57.957
 Fuera del aula, esa dirección local apuntaría al propio teléfono.
 
-00:00:56.729 --> 00:00:59.958
+00:00:58.107 --> 00:01:01.429
 Para llegar al portátil, usarás un túnel de ngrok.
 
-00:01:00.228 --> 00:01:03.246
+00:01:01.699 --> 00:01:04.871
 El túnel transporta la petición hasta la pasarela.
 
-00:01:03.246 --> 00:01:07.513
+00:01:05.021 --> 00:01:08.644
 Como interviene un servicio externo, utiliza archivos inventados
 
-00:01:07.513 --> 00:01:09.574
+00:01:08.644 --> 00:01:11.049
 y evita cualquier dato personal.
 
-00:01:10.564 --> 00:01:14.117
+00:01:12.039 --> 00:01:15.146
 Podrás entrar desde la dirección de ngrok o desde una página
 
-00:01:14.117 --> 00:01:15.604
+00:01:15.146 --> 00:01:16.465
 publicada en GitHub.
 
-00:01:15.604 --> 00:01:18.715
+00:01:16.615 --> 00:01:19.903
 Las dos interfaces consultan el mismo servicio.
 
-00:01:18.985 --> 00:01:22.677
-Si usas el mismo token de Gemma en ambas, recuperarás las
+00:01:20.173 --> 00:01:22.707
+Si utilizas el mismo token de Gemma en ambas,
 
-00:01:22.677 --> 00:01:23.877
-mismas conversaciones.
+00:01:22.707 --> 00:01:25.132
+recuperarás las mismas conversaciones.
 
-00:01:23.877 --> 00:01:26.219
+00:01:25.282 --> 00:01:27.676
 El historial se guarda en el portátil.
 
-00:01:27.209 --> 00:01:29.078
-Antes de seguir, pausa aquí.
+00:01:28.666 --> 00:01:31.014
+Antes de seguir, pon el vídeo en pausa.
 
-00:01:29.078 --> 00:01:32.341
+00:01:31.164 --> 00:01:34.274
 Si apagas el portátil y abres la página de GitHub,
 
-00:01:32.341 --> 00:01:34.102
+00:01:34.274 --> 00:01:36.240
 ¿qué partes siguen funcionando?
 
-00:01:34.372 --> 00:01:38.670
+00:01:36.510 --> 00:01:41.214
 La interfaz puede aparecer, pero el motor y la pasarela están detenidos.
 
-00:01:38.670 --> 00:01:43.014
+00:01:41.364 --> 00:01:45.650
 El historial permanece en el disco hasta que vuelvas a iniciar el servicio.
 
-00:01:44.004 --> 00:01:47.051
+00:01:46.640 --> 00:01:49.766
 En el manual selecciona Ubuntu y descarga el kit.
 
-00:01:47.051 --> 00:01:51.814
-Reserva una carpeta personal para la práctica y abre la plantilla de memoria.
+00:01:49.916 --> 00:01:54.341
+Crea una carpeta personal para la práctica y abre la plantilla de memoria.
 
-00:01:52.084 --> 00:01:55.327
+00:01:54.611 --> 00:01:58.146
 Al final de cada capítulo, contesta la pregunta y marca la
 
-00:01:55.327 --> 00:01:58.889
+00:01:58.146 --> 00:02:01.522
 comprobación cuando hayas observado el resultado.
 
-00:01:58.889 --> 00:02:02.710
+00:02:01.672 --> 00:02:05.726
 Empieza por completar tu dibujo con el túnel y los dos puertos.
