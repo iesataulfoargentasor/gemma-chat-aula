@@ -134,6 +134,20 @@ Busca **OK** en Python y Node.js. Si Tk falla, podrás hacer el ensayo, pero nec
 >PY ensayo.py
 El ensayo crea dos cuentas temporales, simula un modelo y comprueba la separación de los chats. Al terminar retira los datos temporales. Busca **Ensayo superado** tras los cuatro controles. Este ejercicio todavía no prueba la velocidad ni la calidad del modelo.
 ~Si aparece «can't open file», comprueba la carpeta actual y el nombre del archivo. Si aparece «node no se reconoce», abre una terminal nueva o revisa la instalación de Node.js.
+!win
+### Comprueba el portátil antes de empezar
+Abre la terminal en la carpeta extraída del kit. Usa una cuenta normal y cambia `PC-03` por el número del puesto. No escribas nombres de alumnos. Para esta primera comprobación no necesitas modelos ni conexión a Internet.
+^.\Comprobar-Windows.cmd --equipo --id PC-03
+El informe revisa el equipo, Python, la ventana de Tk, Node.js y la NVIDIA. Ejecuta el ensayo con cuentas temporales y prepara un lanzador de prueba sin activarlo. Si falla, corrige el paso indicado y repite. El informe se guarda en **Gemma-Informes**, dentro de tu carpeta personal. Si no puede escribir ahí, busca `informes` en el kit.
+**OK** indica que la prueba ha pasado. **AVISO** señala una limitación. **PENDIENTE** significa que no pudo ejecutarse una comprobación. **FALLO** exige revisar el paso correspondiente. El capítulo 12 explica cómo probar la IA y el servicio real.
+!fin
+!ubuntu
+### Comprueba el portátil antes de empezar
+Abre la terminal en la carpeta extraída del kit. Usa una cuenta normal y cambia `PC-03` por el número del puesto. No escribas nombres de alumnos. Para esta primera comprobación no necesitas modelos ni conexión a Internet.
+$bash Comprobar-Ubuntu.sh --equipo --id PC-03
+El informe revisa el equipo, Python, la ventana de Tk, Node.js y la NVIDIA. Ejecuta el ensayo con cuentas temporales y prepara un lanzador de prueba sin activarlo. Si falla, corrige el paso indicado y repite. El informe se guarda en **Gemma-Informes**, dentro de tu carpeta personal. Si no puede escribir ahí, busca `informes` en el kit.
+**OK** indica que la prueba ha pasado. **AVISO** señala una limitación. **PENDIENTE** significa que no pudo ejecutarse una comprobación. **FALLO** exige revisar el paso correspondiente. El capítulo 12 explica cómo probar la IA y el servicio real.
+!fin
 ?¿Para qué sirve Node.js en este laboratorio?|Para ejecutar la pasarela.|Para descargar el modelo.|Para dar una dirección pública.|1|Python prepara los archivos, Node.js sirve la API y LM Studio hace la inferencia.
 =El ensayo termina correctamente. Has anotado tu hardware y puedes explicar qué función tiene cada herramienta.
 @modelos|Instalar los modelos|Descarga y conversa con Gemma|30
@@ -201,6 +215,18 @@ Un **GET** solicita información. Un **POST** envía datos para procesarlos. En 
 :POST /v1/chat/completions\n{\n  "model": "identificador-del-modelo",\n  "messages": [{"role": "user", "content": "Di hola"}],\n  "stream": false\n}
 La respuesta compatible con OpenAI contiene el texto en `choices[0].message.content`. El kit consulta también la API nativa `/api/v1` de LM Studio para descubrir modelos y medir el rendimiento.
 +Se presupone una cuenta de equipo individual. Si LM Studio exige su propia clave, mantenla activa. Lee la sección «Autenticación de LM Studio» en Ayuda para pasarla al proceso local. Esa clave nunca se introduce en la web del chat.
+!win
+### Prueba la respuesta real de Gemma
+Deja cargada una instancia de Gemma con su identificador predeterminado. Si tienes poca memoria, prueba el 4B y luego el 26B por separado. Deja activo el servidor local de LM Studio. Si exige una clave interna, sigue antes el apartado de autenticación en Ayuda.
+^.\Comprobar-Windows.cmd --id PC-03
+El diagnóstico monta una pasarela temporal en un puerto libre del propio equipo. Busca «Madrid» en la respuesta a una pregunta breve. Con visión, combina una copia JPEG de la imagen del kit con `notas.txt` y comprueba «azul» y «6832». La prueba usa datos ficticios. El contexto permanece tal como lo cargaste. Si sigue pendiente, revisa el servidor y los modelos en memoria.
+!fin
+!ubuntu
+### Prueba la respuesta real de Gemma
+Deja cargada una instancia de Gemma con su identificador predeterminado. Si tienes poca memoria, prueba el 4B y luego el 26B por separado. Deja activo el servidor local de LM Studio. Si exige una clave interna, sigue antes el apartado de autenticación en Ayuda.
+$bash Comprobar-Ubuntu.sh --id PC-03
+El diagnóstico monta una pasarela temporal en un puerto libre del propio equipo. Busca «Madrid» en la respuesta a una pregunta breve. Con visión, combina una copia JPEG de la imagen del kit con `notas.txt` y comprueba «azul» y «6832». La prueba usa datos ficticios. El contexto permanece tal como lo cargaste. Si sigue pendiente, revisa el servidor y los modelos en memoria.
+!fin
 ?¿Qué significa 127.0.0.1 en el móvil?|El ordenador del aula.|El propio móvil.|El servidor de GitHub.|2|Cada dispositivo tiene su propia dirección de retorno local.
 =La lista devuelve JSON, reconoces la clave de tu modelo y has comprobado que 8080 escucha solo en el equipo.
 @medir|Medir y comparar|¿Merece la pena el modelo más rápido?|25
@@ -434,6 +460,30 @@ Pulsa **Ctrl + C** en la terminal que mantiene el túnel. La ventana de este lan
 =Documenta qué arrancó al iniciar sesión y qué tuviste que volver a cargar. Si estás en el aula, describe el procedimiento sin activar el arranque automático.
 @entrega|Prueba final|Demuestra que sabes operarlo|20
 Trabaja en pareja. Una persona opera el servidor y la otra se conecta como invitada. Intercambiad los papeles. No os enviéis el authtoken de ngrok, la clave personal del titular ni los archivos de configuración.
+!win
+### Comprobación final del portátil
+Ejecuta desde la carpeta del kit las pruebas que correspondan a tu práctica. Usa el mismo código de puesto en los informes. El primer ejemplo añade el calentamiento y tres mediciones por modelo cargado a las pruebas locales.
+^.\Comprobar-Windows.cmd --medir --id PC-03
+**Si ya funciona el chat local**, deja abierta la terminal A con la pasarela y ejecuta lo siguiente en la B. Introduce el token de **Gemma** cuando se solicite. La entrada es oculta y se valida solo en el propio equipo. Nunca escribas la clave en la orden.
+^.\Comprobar-Windows.cmd --servicio --id PC-03
+**Solo con permiso y tras completar los capítulos 9 y 10**, deja el túnel en marcha y ejecuta esta última orden en la B. Si publicaste con otro nombre, añade `--repo NOMBRE`. Si trabajas solo en local, omite este paso.
+^.\Comprobar-Windows.cmd --internet --id PC-03
+La comprobación externa consulta por HTTPS el dominio configurado y GitHub Pages sin enviar tokens. Verifica el rechazo 401, la identidad de la pasarela, el permiso CORS y el destino del chat publicado. No abre un túnel ni publica archivos.
+**Revisa los resultados.** En tu carpeta personal abre **Gemma-Informes**. Cada ejecución crea un TXT distinto. Un resultado favorable solo cubre las pruebas solicitadas. Guarda el informe en privado y explica los avisos o fallos.
+**Completa la prueba manual.** Comprueba la actividad real de la GPU, valora el español, usa el panel y los PDF desde el navegador, prueba el acceso con datos móviles y repite la prueba tras reiniciar si está autorizado. El diagnóstico no modifica el inicio de sesión ni reinicia el equipo.
+!fin
+!ubuntu
+### Comprobación final del portátil
+Ejecuta desde la carpeta del kit las pruebas que correspondan a tu práctica. Usa el mismo código de puesto en los informes. El primer ejemplo añade el calentamiento y tres mediciones por modelo cargado a las pruebas locales.
+$bash Comprobar-Ubuntu.sh --medir --id PC-03
+**Si ya funciona el chat local**, deja abierta la terminal A con la pasarela y ejecuta lo siguiente en la B. Introduce el token de **Gemma** cuando se solicite. La entrada es oculta y se valida solo en el propio equipo. Nunca escribas la clave en la orden.
+$bash Comprobar-Ubuntu.sh --servicio --id PC-03
+**Solo con permiso y tras completar los capítulos 9 y 10**, deja el túnel en marcha y ejecuta esta última orden en la B. Si publicaste con otro nombre, añade `--repo NOMBRE`. Si trabajas solo en local, omite este paso.
+$bash Comprobar-Ubuntu.sh --internet --id PC-03
+La comprobación externa consulta por HTTPS el dominio configurado y GitHub Pages sin enviar tokens. Verifica el rechazo 401, la identidad de la pasarela, el permiso CORS y el destino del chat publicado. No abre un túnel ni publica archivos.
+**Revisa los resultados.** En tu carpeta personal abre **Gemma-Informes**. Cada ejecución crea un TXT distinto. Un resultado favorable solo cubre las pruebas solicitadas. Guarda el informe en privado y explica los avisos o fallos.
+**Completa la prueba manual.** Comprueba la actividad real de la GPU, valora el español, usa el panel y los PDF desde el navegador, prueba el acceso con datos móviles y repite la prueba tras reiniciar si está autorizado. El diagnóstico no modifica el inicio de sesión ni reinicia el equipo.
+!fin
 ### 1 · Justifica con pruebas lo que has construido
 !matrix
 ### 2 · Provoca una incidencia controlada

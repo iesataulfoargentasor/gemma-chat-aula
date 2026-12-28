@@ -18,6 +18,21 @@ Empieza en la [introducción](https://iesataulfoargentasor.github.io/gemma-chat-
 
 Utiliza datos ficticios. Guarda las claves en privado. Para publicar tu propio chat sube únicamente el contenido de la carpeta `publica` que genera el kit en el capítulo 10.
 
+## Diagnóstico en el aula
+
+Extrae el kit completo y abre la consola de tu sistema en la carpeta `gemma-aula`. Con Python 3.10 o posterior y Node.js LTS 22 o superior podrás hacer el ensayo local. Elige un código de puesto sin datos personales.
+
+| Kit | Preparación sin modelos | Prueba de los Gemma cargados |
+| --- | --- | --- |
+| [Windows 11](docs/gemma-aula-win.zip) | `.\Comprobar-Windows.cmd --equipo --id PC-03` | `.\Comprobar-Windows.cmd --id PC-03` |
+| [Ubuntu 22.04.5](docs/gemma-aula-ubuntu.zip) | `bash Comprobar-Ubuntu.sh --equipo --id PC-03` | `bash Comprobar-Ubuntu.sh --id PC-03` |
+
+El capítulo 4 requiere LM Studio escuchando en 127.0.0.1:8080 y una instancia cargada por modelo con el nombre predeterminado. El diagnóstico prueba el chat con una pasarela en un puerto local temporal, sin cambiar el contexto ni el historial del alumno. La prueba de visión usa una copia JPEG de `muestra.png` y los datos de `notas.txt`.
+
+En el capítulo 12 puedes añadir `--medir` para tres mediciones tras el calentamiento, `--servicio` para comprobar el token en la pasarela local ya activa y `--internet` para verificar el túnel y Pages con permiso y sin enviar credenciales. Si el repositorio de la interfaz tiene otro nombre, indica `--repo NOMBRE`. El informe no registra claves ni respuestas del modelo. Se guarda en `Gemma-Informes` dentro de la carpeta personal o en `informes` dentro del kit si no se puede escribir allí.
+
+Los códigos de salida son 0 si las comprobaciones solicitadas se completaron, incluso con avisos, 1 si hubo fallos y 2 si faltaron pruebas o los parámetros eran incorrectos. La ejecución manual sigue siendo necesaria para comprobar el navegador, los PDF, los controles de escritorio, el acceso móvil y el reinicio.
+
 ## Para el profesorado
 
 - **Sesión 1** · Recorrido de un mensaje, preparación del equipo y modelos.

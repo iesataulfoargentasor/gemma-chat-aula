@@ -186,7 +186,9 @@ for i,(slug,nav,title,minutes,lines) in enumerate(chapters):
     page+='</div></article>'
 page+=indice_videos()+'</main></div></body></html>'
 save('index.html',page)
-files=['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
+diagnostics={'win':'Comprobar-Windows.cmd','ubuntu':'Comprobar-Ubuntu.sh'}
+support=['comprobar.py','muestra-prueba.jpg']
+files=support+list(diagnostics.values())+['aula.py','panel.py','ensayo.py','lanzador.py','ubuntu.py','muestra.png','notas.txt','escaneado.pdf','prueba.pdf','LEEME.txt']+['motor/'+s for s in '__init__.py pasarela.mjs usuarios.mjs historial.mjs adjuntos.mjs empaquetar.py gestionar.py'.split()]+['motor/web/'+s for s in 'index.html chat.js chat.css adjuntos.js gemma.svg valle.svg valle-movil.svg pdf.min.mjs pdf.worker.min.mjs zip.min.mjs pdf-license.txt zip-license.txt'.split()]+['admin-mac/'+s for s in 'Editor.swift Gemma.swift Modelo.swift Vistas.swift Info.plist panel.py compilar.sh Gemma.icns'.split()]
 with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in files:
         p=root/'kit'/name
@@ -194,7 +196,10 @@ with zipfile.ZipFile(docs/'gemma-aula.zip','w',zipfile.ZIP_DEFLATED) as z:
         data=p.read_bytes()
         assert not re.search(rb'https://(?!ejemplo\.)[\w-]+\.ngrok-free\.dev|/Users/|token\.local|BEGIN PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{28}',data),name
         if not name.endswith('.min.mjs'):assert not re.search(rb'[0-9a-f]{64}',data),name
+        if name.endswith('.cmd'):
+            data=data.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
         info=zipfile.ZipInfo('gemma-aula/'+name)
+        if name==diagnostics['ubuntu']:info.external_attr=0o100755<<16
         info.compress_type=zipfile.ZIP_DEFLATED
         z.writestr(info,data)
 save('SHA256.txt',hashlib.sha256((docs/'gemma-aula.zip').read_bytes()).hexdigest()+'  gemma-aula.zip\n')
@@ -208,6 +213,8 @@ for os,name in platforms.items():
     with zipfile.ZipFile(docs/'gemma-aula.zip') as common, zipfile.ZipFile(out,'w') as bundle:
         for info in common.infolist():
             file=info.filename.split('/',1)[1]
+            if file in diagnostics.values() and diagnostics.get(os)!=file:continue
+            if file in support and os not in diagnostics:continue
             if file in skip or (os!='mac' and file.startswith('admin-mac/')):continue
             data=common.read(info)
             if file=='LEEME.txt':
@@ -216,6 +223,26 @@ for os,name in platforms.items():
                 if os=='ubuntu':text=text.replace('1. python3 ensayo.py','Primero ejecuta python3 ubuntu.py para revisar las herramientas y la GPU.\n1. python3 ensayo.py')
                 if os!='mac':text='\n'.join(line for line in text.split('\n') if 'Apple Silicon' not in line)
                 if os=='win':text=text.replace('python3 ','py -3 ')
+                if os in diagnostics:
+                    cmd='bash Comprobar-Ubuntu.sh' if os=='ubuntu' else r'.\Comprobar-Windows.cmd'
+                    text+="""\nCOMPROBAR EL PORTÁTIL · Ejecuta en la carpeta extraída. Usa una cuenta normal.
+Antes de empezar, abre la terminal del capítulo 2 y sustituye PC-03 por el número del puesto.
+"""+cmd+""" --equipo --id PC-03
+
+Después del capítulo 4, carga Gemma e inicia LM Studio solo en 127.0.0.1:8080.
+"""+cmd+""" --id PC-03
+
+Opciones adicionales
+--medir añade tres pruebas de velocidad tras un calentamiento.
+--servicio requiere la pasarela en 8788 y pide el token del chat solo en la consola local.
+--internet comprueba el túnel ya activo y Pages sin enviar claves. Solo con permiso.
+--repo NOMBRE indica otro repositorio de Pages. El predeterminado es gemma-chat.
+
+Consulta los informes TXT en Gemma-Informes dentro de tu carpeta personal.
+Un aviso indica una limitación. Pendiente significa que falta una comprobación.
+Comprueba manualmente el navegador, los PDF, el móvil, la GPU y el reinicio.
+La guía del capítulo 12 explica la prueba final. No publiques los informes.
+"""
                 data=text.encode()
             bundle.writestr(info,data)
     checks+=hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n'
